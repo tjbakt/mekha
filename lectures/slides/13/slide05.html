@@ -1,0 +1,147 @@
+<!-- ===== Слайд 5. Понятие многоуровневого управления (RU / UZ) ===== -->
+<style>
+  #s5 .def{background:#fff;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:10px;padding:12px 22px;margin:0 0 14px}
+  #s5 .def p{margin:0;font-size:21px;line-height:1.4}
+  #s5 .grid{display:grid;grid-template-columns:400px 1fr;gap:28px}
+  #s5 .pr{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 10px}
+  #s5 .pr .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--amber);color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center}
+  #s5 .pr b{display:block;font-size:20px;margin-bottom:2px}
+  #s5 .pr span{font-size:17px;line-height:1.35;color:var(--mute)}
+  #s5 .lab{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  #s5 .lab h3{margin:0 0 2px;font-size:18px}
+  #s5 .sl{display:flex;align-items:center;gap:12px;font-size:18px;margin-bottom:6px}
+  #s5 .sl input{flex:1}
+  #s5 .sl b{min-width:28px;font-size:22px;color:var(--blue)}
+  #s5 .two{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  #s5 .col h4{margin:0 0 2px;font-size:16px;text-align:center}
+  #s5 .col svg{width:100%;height:auto;display:block;background:var(--paper);border-radius:8px}
+  #s5 .m{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:6px 0 2px}
+  #s5 .m i{display:block;height:100%;background:var(--green);transition:width .3s,background .3s}
+  #s5 .m.over i{background:#b3382c}
+  #s5 .ml{font-size:14px;color:var(--mute)}
+  #s5 .st{font-size:16px;font-weight:600;margin:2px 0}
+  #s5 .st.over{color:#b3382c}
+  #s5 .st.ok{color:var(--green)}
+  #s5 .fl{font-size:14px;color:var(--mute);margin:0}
+  #s5 .nt{font-size:14px;color:var(--mute);margin:8px 0 0}
+  #s5 .bx{fill:#fff;stroke-width:2}
+  #s5 .tx{font-family:var(--font);font-size:13px;font-weight:600;fill:#14212b;text-anchor:middle}
+  #s5 .ln{stroke:var(--mute);stroke-width:1.5}
+  #s5 .dv{fill:var(--amber)}
+  @media (prefers-reduced-motion:reduce){#s5 .m i{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 5</span>
+<h2 data-t="title">Понятие многоуровневого управления</h2>
+
+<div class="def"><p data-t="def">Многоуровневое управление — организация системы в виде <b>иерархии уровней</b>: каждый уровень решает свои задачи, получает задания сверху и передаёт вверх результаты и состояние.</p></div>
+
+<div class="grid">
+  <div>
+    <div class="pr"><span class="n">1</span><div><b data-t="p1">Декомпозиция</b><span data-t="d1">Сложная задача делится на подзадачи по уровням.</span></div></div>
+    <div class="pr"><span class="n">2</span><div><b data-t="p2">Иерархия</b><span data-t="d2">Верхний уровень ставит цели, нижний их выполняет.</span></div></div>
+    <div class="pr"><span class="n">3</span><div><b data-t="p3">Разные скорости</b><span data-t="d3">Чем ниже уровень, тем быстрее цикл управления.</span></div></div>
+    <div class="pr"><span class="n">4</span><div><b data-t="p4">Обмен информацией</b><span data-t="d4">Вниз идут задания и уставки, вверх — состояние и измерения.</span></div></div>
+  </div>
+
+  <div class="lab">
+    <h3 data-t="lh">Эксперимент: один контроллер или несколько уровней?</h3>
+    <div class="sl"><span data-t="sl">Число приводов:</span><b id="s5-n">4</b><input type="range" id="s5-r" min="1" max="12" value="4" data-t-attr="aria-label:sl"></div>
+    <div class="two">
+      <div class="col"><h4 data-t="c1">Централизованное</h4><svg id="s5-a" viewBox="0 0 300 205"></svg>
+        <div class="m" id="s5-ma"><i></i></div><div class="ml" data-t="ml">Нагрузка контроллера</div>
+        <div class="st" id="s5-sa"></div><p class="fl" id="s5-fa"></p></div>
+      <div class="col"><h4 data-t="c2">Многоуровневое</h4><svg id="s5-b" viewBox="0 0 300 205"></svg>
+        <div class="m" id="s5-mb"><i></i></div><div class="ml" data-t="ml">Нагрузка контроллера</div>
+        <div class="st" id="s5-sb"></div><p class="fl" id="s5-fb"></p></div>
+    </div>
+    <p class="nt" data-t="nt">Условно: один контроллер справляется максимум с 8 приводами; локальный контроллер обслуживает 3 привода.</p>
+  </div>
+</div>
+
+<script>
+I18N.add('s5', {
+  ru: {
+    tag:'Слайд 5', title:'Понятие многоуровневого управления',
+    def:'Многоуровневое управление — организация системы в виде <b>иерархии уровней</b>: каждый уровень решает свои задачи, получает задания сверху и передаёт вверх результаты и состояние.',
+    p1:'Декомпозиция', d1:'Сложная задача делится на подзадачи по уровням.',
+    p2:'Иерархия', d2:'Верхний уровень ставит цели, нижний их выполняет.',
+    p3:'Разные скорости', d3:'Чем ниже уровень, тем быстрее цикл управления.',
+    p4:'Обмен информацией', d4:'Вниз идут задания и уставки, вверх — состояние и измерения.',
+    lh:'Эксперимент: один контроллер или несколько уровней?', sl:'Число приводов:',
+    c1:'Централизованное', c2:'Многоуровневое', ml:'Нагрузка контроллера',
+    ctl:'Контроллер', sup:'Верхний уровень',
+    ok:'Справляется', over:'Перегрузка: не хватает быстродействия', dist:'Нагрузка распределена по уровням',
+    fail:'Отказ контроллера затронет {n} из {t} приводов',
+    nt:'Условно: один контроллер справляется максимум с 8 приводами; локальный контроллер обслуживает 3 привода.'
+  },
+  uz: {
+    tag:'Slayd 5', title:'Koʻp darajali boshqaruv tushunchasi',
+    def:'Koʻp darajali boshqaruv — tizimni <b>darajalar iyerarxiyasi</b> shaklida tashkil etish: har bir daraja oʻz masalalarini hal qiladi, yuqoridan topshiriq oladi va natija hamda holatni yuqoriga uzatadi.',
+    p1:'Dekompozitsiya', d1:'Murakkab masala darajalar boʻyicha kichik masalalarga boʻlinadi.',
+    p2:'Iyerarxiya', d2:'Yuqori daraja maqsad qoʻyadi, quyi daraja uni bajaradi.',
+    p3:'Turli tezliklar', d3:'Daraja qanchalik quyi boʻlsa, boshqaruv sikli shunchalik tez.',
+    p4:'Axborot almashinuvi', d4:'Pastga topshiriq va ustavkalar, yuqoriga holat va oʻlchovlar uzatiladi.',
+    lh:'Tajriba: bitta kontrollermi yoki bir necha daraja?', sl:'Yuritmalar soni:',
+    c1:'Markazlashgan', c2:'Koʻp darajali', ml:'Kontroller yuklamasi',
+    ctl:'Kontroller', sup:'Yuqori daraja',
+    ok:'Uddalaydi', over:'Ortiqcha yuklama: tezkorlik yetishmaydi', dist:'Yuklama darajalar boʻyicha taqsimlangan',
+    fail:'Kontroller ishdan chiqsa, {t} ta yuritmadan {n} tasiga taʼsir qiladi',
+    nt:'Shartli: bitta kontroller koʻpi bilan 8 ta yuritmani uddalaydi; lokal kontroller 3 ta yuritmaga xizmat qiladi.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s5', k);
+  const CAP = 8, PER = 3;
+
+  function render() {
+    const n = +$('s5-r').value;
+    $('s5-n').textContent = n;
+
+    // --- централизованное: один контроллер ко всем приводам ---
+    const over = n > CAP;
+    let a = '<rect class="bx" x="90" y="8" width="120" height="34" rx="6" stroke="' + (over ? '#b3382c' : '#1f5fa8') + '"/>' +
+            '<text class="tx" x="150" y="30">' + T('ctl') + '</text>';
+    for (let i = 0; i < n; i++) {
+      const x = 30 + (i % 6) * 48, y = i < 6 ? 140 : 180;
+      a += '<line class="ln" x1="150" y1="42" x2="' + x + '" y2="' + (y - 7) + '"/>';
+    }
+    for (let i = 0; i < n; i++) a += '<circle class="dv" cx="' + (30 + (i % 6) * 48) + '" cy="' + (i < 6 ? 140 : 180) + '" r="7"/>';
+    $('s5-a').innerHTML = a;
+
+    // --- многоуровневое: верхний уровень + локальные контроллеры по 3 привода ---
+    const k = Math.ceil(n / PER), sp = 300 / k;
+    let b = '<rect class="bx" x="80" y="6" width="140" height="32" rx="6" stroke="#154479"/>' +
+            '<text class="tx" x="150" y="27">' + T('sup') + '</text>';
+    for (let i = 0; i < k; i++) {
+      const cx = sp * (i + .5), d = Math.min(PER, n - PER * i);
+      b += '<line class="ln" x1="150" y1="38" x2="' + cx + '" y2="82"/>' +
+           '<rect class="bx" x="' + (cx - 26) + '" y="82" width="52" height="30" rx="6" stroke="#2a8466"/>' +
+           '<text class="tx" x="' + cx + '" y="102">' + (i + 1) + '</text>';
+      for (let j = 0; j < d; j++) {
+        const x = cx + (j - (d - 1) / 2) * 18;
+        b += '<line class="ln" x1="' + cx + '" y1="112" x2="' + x + '" y2="158"/><circle class="dv" cx="' + x + '" cy="165" r="7"/>';
+      }
+    }
+    $('s5-b').innerHTML = b;
+
+    // --- нагрузка и отказ ---
+    const la = Math.min(100, n / CAP * 100), lb = Math.max(PER, k) / CAP * 100;
+    $('s5-ma').firstElementChild.style.width = la + '%';
+    $('s5-mb').firstElementChild.style.width = lb + '%';
+    $('s5-ma').classList.toggle('over', over);
+    $('s5-sa').textContent = over ? T('over') : T('ok');
+    $('s5-sa').className = 'st ' + (over ? 'over' : 'ok');
+    $('s5-sb').textContent = T('dist');
+    $('s5-sb').className = 'st ok';
+    $('s5-fa').textContent = T('fail').replace('{n}', n).replace('{t}', n);
+    $('s5-fb').textContent = T('fail').replace('{n}', Math.min(PER, n)).replace('{t}', n);
+  }
+
+  $('s5-r').addEventListener('input', render);
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

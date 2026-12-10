@@ -1,0 +1,142 @@
+<!-- ===== Слайд 12. Преимущества и ограничения многоуровневых систем (RU / UZ) ===== -->
+<style>
+  #s12 .grid{display:grid;grid-template-columns:520px 1fr;gap:24px;margin-top:2px}
+  #s12 .pool{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+  #s12 .cd{font:inherit;font-size:15px;line-height:1.3;text-align:left;cursor:grab;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink);min-height:62px}
+  #s12 .cd:hover{border-color:var(--blue)}
+  #s12 .cd.sel{border-color:var(--blue);background:#e3edf8;box-shadow:0 0 0 3px rgba(31,95,168,.2)}
+  #s12 .cd.shake{animation:s12sh .35s;border-color:#b3382c}
+  @keyframes s12sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  #s12 .st{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:15px;color:var(--mute)}
+  #s12 .st .sp{flex:1}
+  #s12 .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #s12 .col{background:#fff;border:2px dashed var(--line);border-radius:12px;padding:8px 10px;min-height:300px;cursor:pointer;transition:background .15s,border-color .15s}
+  #s12 .col.pro{border-top:6px solid #2a8466}
+  #s12 .col.con{border-top:6px solid #b3382c}
+  #s12 .col:hover,#s12 .col.over{background:#f3f8fc;border-color:var(--blue)}
+  #s12 .col h3{margin:2px 0 6px;font-size:20px}
+  #s12 .col.pro h3{color:#2a8466}
+  #s12 .col.con h3{color:#b3382c}
+  #s12 .ph{font-size:14px;color:var(--mute)}
+  #s12 .it{font-size:14px;line-height:1.3;padding:6px 9px;margin:0 0 6px;border-radius:8px}
+  #s12 .col.pro .it{background:#e7f3ee}
+  #s12 .col.con .it{background:#fbe9e7}
+  #s12 .fb{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-top:10px;min-height:68px;font-size:16px;line-height:1.35}
+  #s12 .fb.ok{border-left:6px solid #2a8466}
+  #s12 .fb.bad{border-left:6px solid #b3382c}
+  #s12 .fb.done{border-left:6px solid var(--blue);background:#e3edf8;font-weight:600}
+  #s12 .bt{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:5px 12px;border-radius:8px}
+  #s12 .bt:hover{background:var(--blue);color:#fff}
+  @media (prefers-reduced-motion:reduce){#s12 .cd.shake{animation:none}#s12 .col{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 12</span>
+<h2 data-t="title">Преимущества и ограничения многоуровневых систем</h2>
+
+<div class="grid">
+  <div>
+    <div class="pool" id="s12-pool"></div>
+    <div class="st"><span class="sp"><span data-t="lPl">Размещено:</span> <b id="s12-n">0</b> / 10 · <span data-t="lEr">Ошибок:</span> <b id="s12-e">0</b></span>
+      <button class="bt" id="s12-rst" data-t="rst">Начать заново</button></div>
+  </div>
+  <div>
+    <div class="cols">
+      <div class="col pro" id="s12-pro" data-type="pro"><h3 data-t="pro">Преимущества</h3><div class="ph" id="s12-php"></div><div id="s12-lp"></div></div>
+      <div class="col con" id="s12-con" data-type="con"><h3 data-t="con">Ограничения</h3><div class="ph" id="s12-phc"></div><div id="s12-lc"></div></div>
+    </div>
+    <div class="fb" id="s12-fb" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+I18N.add('s12', {
+  ru: {
+    tag:'Слайд 12', title:'Преимущества и ограничения многоуровневых систем',
+    pro:'Преимущества', con:'Ограничения', lPl:'Размещено:', lEr:'Ошибок:', rst:'Начать заново', ph:'Выберите карточку и нажмите на эту колонку (или перетащите карточку).',
+    a1:'Отказ локализуется: нижний уровень продолжает работать', a2:'Масштабируемость: участок добавляется без переделки всей системы', a3:'Разделение задач упрощает проектирование и отладку',
+    a4:'Быстрые контуры на нижнем уровне, медленные задачи наверху', a5:'Уровни можно обновлять независимо друг от друга',
+    l1:'Сложная интеграция: разные протоколы и системы', l2:'Задержки при передаче данных между уровнями', l3:'Выше затраты на оборудование, ПО и обслуживание',
+    l4:'Больше интерфейсов: выше риск кибератак', l5:'Нужны специалисты разных профилей',
+    xa1:'Авария на верхнем уровне или обрыв связи не останавливает ПЛК (см. слайд 9).', xa2:'Новую линию можно подключить как ещё одну ветвь иерархии.',
+    xa3:'Каждый уровень решает свою задачу и имеет понятные интерфейсы.', xa4:'Время реакции определяется нижним уровнем, а не сетью предприятия (см. слайд 11).',
+    xa5:'Например, заменить SCADA, не меняя полевое оборудование.',
+    xl1:'Нужно согласовать протоколы, форматы данных и ответственность.', xl2:'Чем выше уровень, тем больше задержка: быстрые функции там размещать нельзя.',
+    xl3:'Каждый уровень — это свои устройства, лицензии и обслуживание.', xl4:'Каждое соединение между уровнями нужно защищать.',
+    xl5:'Электроника, программирование, сети и технология производства.',
+    idle:'Выберите карточку и нажмите на колонку «Преимущества» или «Ограничения».', ok:'Верно!', bad:'Не совсем. Подумайте: это преимущество или ограничение?',
+    done:'Готово! Многоуровневая архитектура даёт надёжность и масштабируемость ценой сложности и затрат.'
+  },
+  uz: {
+    tag:'Slayd 12', title:'Koʻp darajali tizimlarning afzallik va cheklovlari',
+    pro:'Afzalliklar', con:'Cheklovlar', lPl:'Joylashtirildi:', lEr:'Xatolar:', rst:'Qaytadan boshlash', ph:'Kartochkani tanlang va ushbu ustunni bosing (yoki kartochkani sudrab olib keling).',
+    a1:'Nosozlik lokallashadi: quyi daraja ishlashda davom etadi', a2:'Masshtablanuvchanlik: uchastka butun tizimni qayta qurmasdan qoʻshiladi', a3:'Vazifalarni ajratish loyihalash va sozlashni osonlashtiradi',
+    a4:'Tezkor konturlar quyi darajada, sekin vazifalar yuqorida', a5:'Darajalarni bir-biridan mustaqil yangilash mumkin',
+    l1:'Murakkab integratsiya: turli protokol va tizimlar', l2:'Darajalar oʻrtasida maʼlumot uzatishdagi kechikishlar', l3:'Uskuna, dasturiy taʼminot va xizmat koʻrsatish xarajatlari yuqori',
+    l4:'Interfeyslar koʻp: kiberhujum xavfi yuqori', l5:'Turli profildagi mutaxassislar kerak',
+    xa1:'Yuqori darajadagi avariya yoki aloqa uzilishi PLK ni toʻxtatmaydi (9-slaydga qarang).', xa2:'Yangi liniyani iyerarxiyaning yana bir shoxi sifatida ulash mumkin.',
+    xa3:'Har bir daraja oʻz vazifasini hal qiladi va aniq interfeyslarga ega.', xa4:'Reaksiya vaqtini korxona tarmogʻi emas, quyi daraja belgilaydi (11-slaydga qarang).',
+    xa5:'Masalan, dala uskunalarini oʻzgartirmay SCADA ni almashtirish.',
+    xl1:'Protokollar, maʼlumot formatlari va masʼuliyatni kelishish kerak.', xl2:'Daraja qanchalik yuqori boʻlsa, kechikish shunchalik katta: tezkor funksiyalarni u yerga joylashtirib boʻlmaydi.',
+    xl3:'Har bir daraja — oʻz qurilmalari, litsenziyalari va xizmat koʻrsatishi.', xl4:'Darajalar oʻrtasidagi har bir ulanishni himoya qilish kerak.',
+    xl5:'Elektronika, dasturlash, tarmoqlar va ishlab chiqarish texnologiyasi.',
+    idle:'Kartochkani tanlang va «Afzalliklar» yoki «Cheklovlar» ustunini bosing.', ok:'Toʻgʻri!', bad:'Unchalik emas. Oʻylab koʻring: bu afzallikmi yoki cheklovmi?',
+    done:'Tayyor! Koʻp darajali arxitektura ishonchlilik va masshtablanuvchanlikni murakkablik va xarajatlar evaziga beradi.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s12', k);
+  const ORDER = ['a1', 'l1', 'a2', 'l2', 'a3', 'l3', 'a4', 'l4', 'a5', 'l5'];   // a — преимущество, l — ограничение
+  const typeOf = id => id[0] === 'a' ? 'pro' : 'con';
+  let placed, sel, errors, fb, shake;
+
+  function reset() { placed = {}; sel = null; errors = 0; fb = { k: 'idle' }; shake = null; render(); }
+
+  function place(id, col) {
+    if (placed[id]) return;
+    if (typeOf(id) === col) {
+      placed[id] = col; sel = null; fb = { k: 'ok', id };
+      if (Object.keys(placed).length === ORDER.length) fb = { k: 'done' };
+    } else { errors++; fb = { k: 'bad' }; shake = id; }
+    render();
+  }
+
+  function render() {
+    // карточки
+    const pool = $('s12-pool'); pool.innerHTML = '';
+    ORDER.filter(id => !placed[id]).forEach(id => {
+      const b = document.createElement('button');
+      b.className = 'cd' + (sel === id ? ' sel' : '') + (shake === id ? ' shake' : '');
+      b.textContent = T(id); b.draggable = true; b.setAttribute('aria-pressed', sel === id);
+      b.onclick = () => { sel = sel === id ? null : id; shake = null; if (sel) fb = { k: 'idle' }; render(); };
+      b.ondragstart = e => { e.dataTransfer.setData('text/plain', id); sel = id; };
+      pool.appendChild(b);
+    });
+    shake = null;
+    // колонки
+    ['pro', 'con'].forEach(c => {
+      const list = $(c === 'pro' ? 's12-lp' : 's12-lc');
+      list.innerHTML = ORDER.filter(id => placed[id] === c).map(id => '<div class="it">✓ ' + T(id) + '</div>').join('');
+      $(c === 'pro' ? 's12-php' : 's12-phc').textContent = list.children.length ? '' : T('ph');
+    });
+    $('s12-n').textContent = Object.keys(placed).length;
+    $('s12-e').textContent = errors;
+    // обратная связь
+    const f = $('s12-fb');
+    f.className = 'fb ' + (fb.k === 'ok' ? 'ok' : fb.k === 'bad' ? 'bad' : fb.k === 'done' ? 'done' : '');
+    f.textContent = fb.k === 'ok' ? T('ok') + ' ' + T('x' + fb.id) : fb.k === 'done' ? T('done') : T(fb.k === 'bad' ? 'bad' : 'idle');
+  }
+
+  ['pro', 'con'].forEach(c => {
+    const el = $('s12-' + c);
+    el.addEventListener('click', () => { if (sel) place(sel, c); });
+    el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('over'); });
+    el.addEventListener('dragleave', () => el.classList.remove('over'));
+    el.addEventListener('drop', e => { e.preventDefault(); el.classList.remove('over'); const id = e.dataTransfer.getData('text/plain'); if (id) place(id, c); });
+  });
+  $('s12-rst').onclick = reset;
+  document.addEventListener('langchange', () => render());
+  reset();
+})();
+</script>

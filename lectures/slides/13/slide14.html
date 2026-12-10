@@ -1,0 +1,156 @@
+<!-- ===== Слайд 14. Архитектура интеллектуальной системы (RU / UZ) ===== -->
+<style>
+  #s14 .grid{display:grid;grid-template-columns:650px 1fr;gap:22px;margin-top:2px}
+  #s14 .blk{cursor:pointer;outline:none}
+  #s14 .blk rect{fill:var(--c);stroke:transparent;stroke-width:4;transition:filter .15s}
+  #s14 .blk:hover rect,#s14 .blk:focus rect{filter:brightness(1.15)}
+  #s14 .blk.sel rect{stroke:#14212b}
+  #s14 .blk.act rect{stroke:#d98a0b;stroke-width:6}
+  #s14 .blk:focus-visible rect{stroke:var(--amber)}
+  #s14 .bt{font-family:var(--font);font-size:17px;font-weight:700;fill:#fff;text-anchor:middle;pointer-events:none}
+  #s14 .ar{stroke:#5b6b78;stroke-width:2.5;fill:none}
+  #s14 .al{font-family:var(--font);font-size:13px;fill:var(--mute)}
+  #s14 .ctl{display:flex;gap:8px;margin:8px 0}
+  #s14 .b{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:6px 14px;border-radius:8px}
+  #s14 .b:hover,#s14 .b.on{background:var(--blue);color:#fff}
+  #s14 .sc{background:#fff8ea;border:1px solid #f0d9a8;border-left:6px solid var(--amber);border-radius:10px;padding:8px 14px;font-size:16px;line-height:1.35;min-height:64px}
+  #s14 .sc small{display:block;color:#8a5600;font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:700}
+  #s14 .detail{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 20px}
+  #s14 .detail h3{margin:0 0 8px;font-size:23px;color:var(--blue)}
+  #s14 .r{margin:0 0 8px}
+  #s14 .r b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+  #s14 .r span.t{font-size:17px;line-height:1.4}
+  #s14 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  #s14 .chip{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--green);background:#fff;color:var(--green);padding:5px 11px;border-radius:14px}
+  #s14 .chip:hover{background:var(--green);color:#fff}
+  #s14 .tip{font-size:13px;color:var(--mute);margin:8px 0 0}
+  @media (prefers-reduced-motion:reduce){#s14 .blk rect{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 14</span>
+<h2 data-t="title">Архитектура интеллектуальной системы</h2>
+
+<div class="grid">
+  <div>
+    <svg id="s14-svg" viewBox="0 0 700 372" role="img" data-t-attr="aria-label:alt" aria-label="Блок-схема интеллектуальной системы управления" style="width:100%;height:auto;display:block"></svg>
+    <div class="ctl">
+      <button class="b" id="s14-step" data-t="step">Шаг цикла</button>
+      <button class="b" id="s14-auto" data-t="auto">Прогнать цикл</button>
+      <button class="b" id="s14-rst" data-t="rst">Сброс</button>
+    </div>
+    <div class="sc" id="s14-sc" aria-live="polite"></div>
+  </div>
+
+  <div class="detail" aria-live="polite">
+    <h3 id="s14-h"></h3>
+    <p class="r"><b data-t="lF">Функция</b><span class="t" id="s14-f"></span></p>
+    <p class="r"><b data-t="lX">Пример: манипулятор с грузом</b><span class="t" id="s14-x"></span></p>
+    <p class="r"><b data-t="lM">Методы и слайды</b><span class="chips" id="s14-m"></span></p>
+    <p class="tip" data-t="tip">Нажмите на блок схемы или пройдите цикл работы по шагам.</p>
+  </div>
+</div>
+
+<script>
+I18N.add('s14', {
+  ru: {
+    tag:'Слайд 14', title:'Архитектура интеллектуальной системы', alt:'Блок-схема интеллектуальной системы управления',
+    lF:'Функция', lX:'Пример: манипулятор с грузом', lM:'Методы и слайды', tip:'Нажмите на блок схемы или пройдите цикл работы по шагам.',
+    step:'Шаг цикла', auto:'Прогнать цикл', stop:'Остановить', rst:'Сброс', sLbl:'Шаг',
+    sP:'Восприятие', sK:'Знания', sR:'Рассуждение', sL:'Обучение', sC:'Управление', sE:'Объект и среда',
+    aMeas:'измерения', aCmd:'команды', aExp:'опыт', aKn:'знания',
+    nP:'Восприятие', fP:'Сбор и обработка данных датчиков: фильтрация, распознавание образов, оценка состояния.', xP:'Камера и датчик силы определяют положение и вес детали.',
+    nK:'Знания и модель', fK:'Хранит правила, данные и модель объекта: что известно о системе и среде.', xK:'Правила «тяжёлый груз — снизить скорость», таблица коэффициентов по массе.',
+    nR:'Рассуждение и планирование', fR:'Выбирает действия и траектории, оценивает варианты, решает задачи оптимизации.', xR:'Выбор безопасной скорости и траектории для груза неизвестной массы.',
+    nL:'Обучение и адаптация', fL:'Улучшает знания и параметры по опыту: уточняет модель, настраивает регуляторы.', xL:'После нескольких переносов система находит лучшие коэффициенты для каждой массы.',
+    nC:'Управление и исполнение', fC:'Нижние уровни: регуляторы и контроллеры замыкают быстрые контуры по заданиям сверху.', xC:'ПИД-регуляторы приводов и ПЛК (слайды 7–8).',
+    nE:'Объект и среда', fE:'Механизм с приводами и окружающая среда: груз, люди, препятствия, помехи.', xE:'Манипулятор, захват, переносимая деталь, сотрудник рядом.',
+    mFuzzy:'Нечёткая логика', mNN:'Нейронные сети', mES:'Экспертные системы', mGA:'Генетические алгоритмы', mRL:'Обучение с подкреплением', mPID:'Классические регуляторы',
+    s0:'Манипулятор подхватил неизвестный груз.', s1:'Датчики силы и тока показывают нагрузку вдвое выше расчётной.',
+    s2:'В базе знаний нет модели для такой массы: правила заданы для 1–1,5 от номинала.', s3:'Решение: снизить скорость и пересчитать коэффициенты регулятора.',
+    s4:'Нижний уровень применяет новые коэффициенты и ограничения.', s5:'Движение стало плавным, груз перенесён без раскачки.',
+    s6:'Система запоминает: для массы ×2 подходят такие коэффициенты. Знания обновлены.'
+  },
+  uz: {
+    tag:'Slayd 14', title:'Intellektual tizim arxitekturasi', alt:'Intellektual boshqaruv tizimining blok-sxemasi',
+    lF:'Vazifasi', lX:'Misol: yuk koʻtargan manipulyator', lM:'Usullar va slaydlar', tip:'Sxema blokini bosing yoki ish siklini qadamma-qadam bajaring.',
+    step:'Sikl qadami', auto:'Siklni ishga tushirish', stop:'Toʻxtatish', rst:'Tozalash', sLbl:'Qadam',
+    sP:'Idrok', sK:'Bilim', sR:'Mulohaza', sL:'Oʻrganish', sC:'Boshqaruv', sE:'Obyekt va muhit',
+    aMeas:'oʻlchovlar', aCmd:'buyruqlar', aExp:'tajriba', aKn:'bilimlar',
+    nP:'Idrok etish', fP:'Datchiklar maʼlumotlarini yigʻish va qayta ishlash: filtrlash, obrazlarni tanish, holatni baholash.', xP:'Kamera va kuch datchigi detalning joylashuvi va ogʻirligini aniqlaydi.',
+    nK:'Bilim va model', fK:'Qoidalar, maʼlumotlar va obyekt modelini saqlaydi: tizim va muhit haqida nimalar maʼlum.', xK:'«Ogʻir yuk — tezlikni kamaytirish» qoidalari, massa boʻyicha koeffitsiyentlar jadvali.',
+    nR:'Mulohaza va rejalashtirish', fR:'Harakatlar va traektoriyalarni tanlaydi, variantlarni baholaydi, optimallashtirish masalalarini yechadi.', xR:'Massasi nomaʼlum yuk uchun xavfsiz tezlik va traektoriyani tanlash.',
+    nL:'Oʻrganish va moslashish', fL:'Bilim va parametrlarni tajriba asosida yaxshilaydi: modelni aniqlashtiradi, rostlagichlarni sozlaydi.', xL:'Bir necha marta tashishdan keyin tizim har bir massa uchun eng yaxshi koeffitsiyentlarni topadi.',
+    nC:'Boshqaruv va ijro', fC:'Quyi darajalar: rostlagichlar va kontrollerlar yuqoridan kelgan topshiriqlar boʻyicha tezkor konturlarni yopadi.', xC:'Yuritmalar PID-rostlagichlari va PLK (7–8-slaydlar).',
+    nE:'Obyekt va muhit', fE:'Yuritmali mexanizm va atrof-muhit: yuk, odamlar, toʻsiqlar, xalaqitlar.', xE:'Manipulyator, tutqich, tashilayotgan detal, yonidagi xodim.',
+    mFuzzy:'Norav mantiq', mNN:'Neyron tarmoqlar', mES:'Ekspert tizimlar', mGA:'Genetik algoritmlar', mRL:'Mustahkamlovchi oʻqitish', mPID:'Klassik rostlagichlar',
+    s0:'Manipulyator nomaʼlum yukni koʻtardi.', s1:'Kuch va tok datchiklari yuklama hisobiydan ikki baravar yuqori ekanini koʻrsatadi.',
+    s2:'Bilimlar bazasida bunday massa uchun model yoʻq: qoidalar nominalning 1–1,5 baravari uchun berilgan.', s3:'Qaror: tezlikni kamaytirish va rostlagich koeffitsiyentlarini qayta hisoblash.',
+    s4:'Quyi daraja yangi koeffitsiyentlar va cheklovlarni qoʻllaydi.', s5:'Harakat silliq boʻldi, yuk tebranishsiz koʻchirildi.',
+    s6:'Tizim eslab qoladi: ×2 massa uchun mana shu koeffitsiyentlar mos. Bilimlar yangilandi.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s14', k);
+  // блоки: координаты, цвет, методы (ключ названия → слайд)
+  const B = {
+    P: { x: 20, y: 140, w: 170, h: 56, c: '#b7740a', m: [['mNN', 16], ['mFuzzy', 15]] },
+    K: { x: 265, y: 20, w: 170, h: 56, c: '#1f5fa8', m: [['mES', 17]] },
+    L: { x: 510, y: 20, w: 170, h: 56, c: '#2a8466', m: [['mNN', 16], ['mGA', 18], ['mRL', 19]] },
+    R: { x: 265, y: 140, w: 170, h: 56, c: '#154479', m: [['mFuzzy', 15], ['mES', 17], ['mGA', 18]] },
+    C: { x: 510, y: 140, w: 170, h: 56, c: '#2a7aa0', m: [['mPID', 8]] },
+    E: { x: 60, y: 300, w: 580, h: 60, c: '#5b6b78', m: [] }
+  };
+  const STEPS = ['E', 'P', 'K', 'R', 'C', 'E', 'L'];                 // блок для каждого шага сценария
+  let sel = 'R', step = -1, timer = null;
+
+  // --- схема ---
+  let s = '<defs><marker id="s14m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b78"/></marker></defs>';
+  [['M105 298V198'], ['M192 168H263'], ['M437 168H508'], ['M595 198V298'], ['M350 138V78', 1], ['M508 48H437'], ['M595 138V78']]
+    .forEach(a => s += '<path class="ar" d="' + a[0] + '" marker-end="url(#s14m)"' + (a[1] ? ' marker-start="url(#s14m)"' : '') + '/>');
+  s += '<text class="al" x="114" y="254" data-t="aMeas"></text><text class="al" x="604" y="254" data-t="aCmd"></text>' +
+       '<text class="al" x="604" y="112" data-t="aExp"></text><text class="al" x="360" y="112" data-t="aKn"></text>';
+  Object.keys(B).forEach(k => {
+    const b = B[k];
+    s += '<g class="blk" data-k="' + k + '" tabindex="0" role="button" style="--c:' + b.c + '"><rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="10"/>' +
+         '<text class="bt" x="' + (b.x + b.w / 2) + '" y="' + (b.y + b.h / 2 + 6) + '" data-t="s' + k + '"></text></g>';
+  });
+  $('s14-svg').innerHTML = s;
+  const blocks = document.querySelectorAll('#s14 .blk');
+
+  function render() {
+    blocks.forEach(g => { g.classList.toggle('sel', g.dataset.k === sel); g.classList.toggle('act', step >= 0 && STEPS[step] === g.dataset.k); });
+    $('s14-h').textContent = T('n' + sel); $('s14-f').textContent = T('f' + sel); $('s14-x').textContent = T('x' + sel);
+    const chips = $('s14-m'); chips.innerHTML = '';
+    if (!B[sel].m.length) chips.textContent = '—';
+    B[sel].m.forEach(([key, n]) => {
+      const c = document.createElement('button'); c.className = 'chip'; c.textContent = T(key) + ' → ' + n;
+      c.onclick = () => Presentation.go(n); chips.appendChild(c);
+    });
+    $('s14-sc').innerHTML = step < 0 ? '' : '<small>' + T('sLbl') + ' ' + (step + 1) + ' / ' + STEPS.length + '</small>' + T('s' + step);
+    $('s14-auto').textContent = timer ? T('stop') : T('auto'); $('s14-auto').classList.toggle('on', !!timer);
+  }
+
+  function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
+  function next() { step = (step + 1) % STEPS.length; sel = STEPS[step]; render(); }
+  function auto() {
+    if (timer) { stopAuto(); render(); return; }
+    if (step >= STEPS.length - 1) step = -1;
+    next();
+    timer = setInterval(() => { if (step >= STEPS.length - 1) { stopAuto(); render(); } else next(); }, 2600);
+    render();
+  }
+
+  blocks.forEach(g => {
+    g.addEventListener('click', () => { stopAuto(); sel = g.dataset.k; render(); });
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); stopAuto(); sel = g.dataset.k; render(); } });
+  });
+  $('s14-step').onclick = () => { stopAuto(); next(); };
+  $('s14-auto').onclick = auto;
+  $('s14-rst').onclick = () => { stopAuto(); step = -1; sel = 'R'; render(); };
+  document.addEventListener('langchange', render);
+  document.addEventListener('slidechange', e => { if (e.detail.n !== 14) { stopAuto(); render(); } });
+  render();
+})();
+</script>

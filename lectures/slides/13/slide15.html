@@ -1,0 +1,152 @@
+<!-- ===== Слайд 15. Нечёткая логика (RU / UZ) ===== -->
+<style>
+  #s15 .grid{display:grid;grid-template-columns:400px 1fr;gap:22px;margin-top:2px}
+  #s15 .stp{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;cursor:pointer;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 8px;color:var(--ink)}
+  #s15 .stp:hover,#s15 .stp.on{border-color:var(--blue)}
+  #s15 .stp.on{background:#e3edf8}
+  #s15 .stp .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--amber);color:#fff;font-weight:800;display:grid;place-items:center}
+  #s15 .stp b{display:block;font-size:18px}
+  #s15 .stp span.d{font-size:15px;line-height:1.3;color:var(--mute)}
+  #s15 .nt{background:var(--paper);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.35;margin:0 0 6px}
+  #s15 .nt b{color:var(--ink)}
+  #s15 .sim{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+  #s15 .sim h3{margin:0 0 6px;font-size:20px}
+  #s15 .pl{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-radius:8px;padding:2px;border:2px solid transparent}
+  #s15 .hl{border-color:var(--amber)!important;background:#fffaf0}
+  #s15 .pl svg{width:100%;height:auto;display:block}
+  #s15 .pl .sl{display:flex;align-items:center;gap:8px;font-size:15px}
+  #s15 .pl .sl input{flex:1}
+  #s15 .pl .sl b{min-width:44px;text-align:right;color:var(--blue)}
+  #s15 .low{display:grid;grid-template-columns:1fr 230px;gap:14px;margin-top:8px}
+  #s15 .tbw{border-radius:8px;padding:2px;border:2px solid transparent}
+  #s15 table{border-collapse:separate;border-spacing:3px;width:100%;font-size:14px;text-align:center}
+  #s15 th{font-weight:600;color:var(--mute);font-size:12px;padding:2px}
+  #s15 td{border-radius:6px;padding:3px 2px;background:#eef1f4;line-height:1.15}
+  #s15 td b{display:block;font-size:15px}
+  #s15 td small{color:var(--mute);font-size:11px}
+  #s15 .out{background:var(--paper);border-radius:10px;padding:8px 12px;border:2px solid transparent}
+  #s15 .out .u{font-size:26px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+  #s15 .out .a{font-size:15px;font-weight:600;margin:2px 0 6px}
+  #s15 .g{position:relative;height:12px;background:linear-gradient(90deg,#b3382c,#e3e8ec 50%,#2a8466);border-radius:6px;margin:6px 0 2px}
+  #s15 .g i{position:absolute;top:-4px;width:6px;height:20px;background:#14212b;border-radius:3px;transform:translateX(-3px);transition:left .15s}
+  #s15 .gl{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+  #s15 .fn{font-size:12px;color:var(--mute);margin:6px 0 0}
+  @media (prefers-reduced-motion:reduce){#s15 .g i{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 15</span>
+<h2 data-t="title">Нечёткая логика</h2>
+
+<div class="grid">
+  <div>
+    <button class="stp" data-hl="pl"><span class="n">1</span><span><b data-t="h1">Фаззификация</b><span class="d" data-t="d1">Точное число превращается в степени принадлежности: ошибка «положительная» на 0,3 и «около нуля» на 0,7.</span></span></button>
+    <button class="stp" data-hl="tbw"><span class="n">2</span><span><b data-t="h2">Нечёткие правила</b><span class="d" data-t="d2">«ЕСЛИ ошибка положительная И растёт, ТО сильно увеличить управление».</span></span></button>
+    <button class="stp" data-hl="out"><span class="n">3</span><span><b data-t="h3">Дефаззификация</b><span class="d" data-t="d3">Результаты правил объединяются в одно число для привода.</span></span></button>
+    <p class="nt"><b data-t="w1">Где применяют:</b> <span data-t="v1">климат-контроль, стиральные машины, антиблокировочные тормоза, кондиционеры.</span></p>
+    <p class="nt"><b data-t="w2">Плюсы и минусы:</b> <span data-t="v2">не нужна точная модель, правила понятны человеку; но правила и функции приходится подбирать вручную.</span></p>
+  </div>
+
+  <div class="sim">
+    <h3 data-t="sh">Нечёткий регулятор: два входа, девять правил</h3>
+    <div class="pl" id="s15-pl">
+      <div><svg id="s15-pe" viewBox="0 0 360 154" role="img"></svg>
+        <div class="sl"><span data-t="le">Ошибка e</span><input type="range" id="s15-e" min="-1" max="1" step="0.01" value="0.3" data-t-attr="aria-label:le"><b id="s15-ev"></b></div></div>
+      <div><svg id="s15-pd" viewBox="0 0 360 154" role="img"></svg>
+        <div class="sl"><span data-t="ld">Изменение Δe</span><input type="range" id="s15-d" min="-1" max="1" step="0.01" value="0.4" data-t-attr="aria-label:ld"><b id="s15-dv"></b></div></div>
+    </div>
+    <div class="low">
+      <div class="tbw" id="s15-tbw"><table id="s15-tb"></table></div>
+      <div class="out" id="s15-out"><div class="gl"><span data-t="lu">Управление u</span></div><div class="u" id="s15-u"></div><div class="a" id="s15-a"></div>
+        <div class="g"><i id="s15-gi"></i></div><div class="gl"><span>−1</span><span>0</span><span>+1</span></div></div>
+    </div>
+    <p class="fn" data-t="fn">Здесь: «И» = минимум, вывод по Сугено (взвешенное среднее выходов правил).</p>
+  </div>
+</div>
+
+<script>
+I18N.add('s15', {
+  ru: {
+    tag:'Слайд 15', title:'Нечёткая логика',
+    h1:'Фаззификация', d1:'Точное число превращается в степени принадлежности: ошибка «положительная» на 0,3 и «около нуля» на 0,7.',
+    h2:'Нечёткие правила', d2:'«ЕСЛИ ошибка положительная И растёт, ТО сильно увеличить управление».',
+    h3:'Дефаззификация', d3:'Результаты правил объединяются в одно число для привода.',
+    w1:'Где применяют:', v1:'климат-контроль, стиральные машины, антиблокировочные тормоза, кондиционеры.',
+    w2:'Плюсы и минусы:', v2:'не нужна точная модель, правила понятны человеку; но правила и функции приходится подбирать вручную.',
+    sh:'Нечёткий регулятор: два входа, девять правил', le:'Ошибка e', ld:'Изменение Δe', lu:'Управление u',
+    mN:'Отриц.', mZ:'Около 0', mP:'Полож.', rowH:'e \\ Δe',
+    a0:'сильно уменьшить', a1:'уменьшить', a2:'не менять', a3:'увеличить', a4:'сильно увеличить',
+    fn:'Здесь: «И» = минимум, вывод по Сугено (взвешенное среднее выходов правил).'
+  },
+  uz: {
+    tag:'Slayd 15', title:'Norav mantiq',
+    h1:'Fazzifikatsiya', d1:'Aniq son tegishlilik darajalariga aylanadi: xato 0,3 ga «musbat» va 0,7 ga «nolga yaqin».',
+    h2:'Norav qoidalar', d2:'«AGAR xato musbat VA oshayotgan boʻlsa, U HOLDA boshqaruvni kuchli oshirish».',
+    h3:'Defazzifikatsiya', d3:'Qoidalar natijalari yuritma uchun bitta songa birlashtiriladi.',
+    w1:'Qayerda qoʻllanadi:', v1:'iqlim nazorati, kir yuvish mashinalari, blokirovkaga qarshi tormozlar, konditsionerlar.',
+    w2:'Afzallik va kamchiliklar:', v2:'aniq model kerak emas, qoidalar inson uchun tushunarli; ammo qoida va funksiyalarni qoʻlda tanlashga toʻgʻri keladi.',
+    sh:'Norav rostlagich: ikki kirish, toʻqqiz qoida', le:'Xato e', ld:'Oʻzgarish Δe', lu:'Boshqaruv u',
+    mN:'Manfiy', mZ:'Nolga yaqin', mP:'Musbat', rowH:'e \\ Δe',
+    a0:'kuchli kamaytirish', a1:'kamaytirish', a2:'oʻzgartirmaslik', a3:'oshirish', a4:'kuchli oshirish',
+    fn:'Bu yerda: «VA» = minimum, Sugeno boʻyicha chiqarish (qoidalar chiqishlarining vaznli oʻrtachasi).'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s15', k);
+  const OUT = [[-1, -0.5, 0], [-0.5, 0, 0.5], [0, 0.5, 1]];       // таблица правил: строки e (N,Z,P), столбцы Δe (N,Z,P)
+  const COL = ['#1f5fa8', '#2a8466', '#d98a0b'];
+  const f2 = x => x.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace('-', '−');
+  const mu = x => [x <= -1 ? 1 : x < 0 ? -x : 0, Math.max(0, 1 - Math.abs(x)), x >= 1 ? 1 : x > 0 ? x : 0];
+
+  function plot(svg, x) {
+    const X = v => 20 + (v + 1) / 2 * 320, Y = m => 124 - m * 100, d = mu(x);
+    const shapes = [[[-1, 1], [0, 0]], [[-1, 0], [0, 1], [1, 0]], [[0, 0], [1, 1]]];
+    let s = '<line x1="20" x2="340" y1="124" y2="124" stroke="#9aa7b1"/>';
+    shapes.forEach((p, i) => {
+      const pts = p.map(q => X(q[0]) + ',' + Y(q[1])).join(' ');
+      s += '<polygon points="' + X(p[0][0]) + ',124 ' + pts + ' ' + X(p[p.length - 1][0]) + ',124" fill="' + COL[i] + '" fill-opacity=".18" stroke="' + COL[i] + '" stroke-width="2.5"/>';
+    });
+    [-1, 0, 1].forEach(v => s += '<text x="' + X(v) + '" y="138" font-size="11" fill="#5b6b78" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">' + (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '</text>');
+    s += '<line x1="' + X(x) + '" x2="' + X(x) + '" y1="14" y2="124" stroke="#14212b" stroke-width="2" stroke-dasharray="5 4"/>';
+    d.forEach((m, i) => { if (m > 0.005) s += '<circle cx="' + X(x) + '" cy="' + Y(m) + '" r="5" fill="' + COL[i] + '" stroke="#fff" stroke-width="2"/><text x="' + (X(x) + (x > 0.6 ? -9 : 9)) + '" y="' + (Y(m) - 6) + '" font-size="12" font-weight="700" fill="' + COL[i] + '" text-anchor="' + (x > 0.6 ? 'end' : 'start') + '" font-family="Segoe UI,Arial,sans-serif">' + f2(m) + '</text>'; });
+    ['mN', 'mZ', 'mP'].forEach((k, i) => s += '<text x="' + (i === 0 ? 20 : i === 1 ? 180 : 340) + '" y="152" font-size="12" fill="' + COL[i] + '" font-weight="700" text-anchor="' + (i === 0 ? 'start' : i === 1 ? 'middle' : 'end') + '" font-family="Segoe UI,Arial,sans-serif">' + T(k) + '</text>');
+    $(svg).innerHTML = s;
+  }
+
+  function render() {
+    const e = +$('s15-e').value, de = +$('s15-d').value, me = mu(e), md = mu(de);
+    $('s15-ev').textContent = f2(e); $('s15-dv').textContent = f2(de);
+    plot('s15-pe', e); plot('s15-pd', de);
+    // таблица правил: сила = min(μe, μΔe)
+    let sum = 0, acc = 0, h = '<tr><th>' + T('rowH') + '</th><th>' + T('mN') + '</th><th>' + T('mZ') + '</th><th>' + T('mP') + '</th></tr>';
+    for (let i = 0; i < 3; i++) {
+      h += '<tr><th>' + T(['mN', 'mZ', 'mP'][i]) + '</th>';
+      for (let j = 0; j < 3; j++) {
+        const w = Math.min(me[i], md[j]); sum += w; acc += w * OUT[i][j];
+        h += '<td style="background:rgba(31,95,168,' + (0.08 + w * 0.6).toFixed(2) + ');' + (w > 0.5 ? 'color:#fff' : '') + '"><b>' + (w > 0.005 ? f2(w) : '·') + '</b><small>' + f2(OUT[i][j]) + '</small></td>';
+      }
+      h += '</tr>';
+    }
+    $('s15-tb').innerHTML = h;
+    const u = sum ? acc / sum : 0;
+    $('s15-u').textContent = f2(u);
+    $('s15-a').textContent = T('a' + Math.round((u + 1) * 2));
+    $('s15-gi').style.left = ((u + 1) / 2 * 100) + '%';
+  }
+
+  // подсветка этапов нечёткого вывода
+  const targets = { pl: $('s15-pl'), tbw: $('s15-tbw'), out: $('s15-out') };
+  document.querySelectorAll('#s15 .stp').forEach(b => b.addEventListener('click', () => {
+    const on = !b.classList.contains('on');
+    document.querySelectorAll('#s15 .stp').forEach(x => x.classList.remove('on'));
+    Object.values(targets).forEach(t => t.classList.remove('hl'));
+    if (on) { b.classList.add('on'); targets[b.dataset.hl].classList.add('hl'); }
+  }));
+
+  $('s15-e').addEventListener('input', render);
+  $('s15-d').addEventListener('input', render);
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

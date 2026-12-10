@@ -1,0 +1,123 @@
+<!-- ===== Слайд 6. Иерархическая структура управления (RU / UZ) ===== -->
+<style>
+  #s6 .grid{display:grid;grid-template-columns:590px 1fr;gap:26px;margin-top:2px}
+  #s6 .node{cursor:pointer;outline:none}
+  #s6 .node polygon{stroke:transparent;stroke-width:4;transition:filter .15s}
+  #s6 .node:hover polygon,#s6 .node:focus polygon{filter:brightness(1.15)}
+  #s6 .node.sel polygon{stroke:#14212b}
+  #s6 .node:focus-visible polygon{stroke:var(--amber)}
+  #s6 .pt{font-family:var(--font);font-size:18px;font-weight:700;fill:#fff;text-anchor:middle;pointer-events:none}
+  #s6 .fa{stroke-width:3;fill:none;stroke-dasharray:7 7;animation:s6d 1.2s linear infinite}
+  #s6 .fa.dn{stroke:#1f5fa8}
+  #s6 .fa.up{stroke:#d98a0b;animation-direction:reverse}
+  @keyframes s6d{to{stroke-dashoffset:-28}}
+  #s6 .al{font-family:var(--font);font-size:14px;fill:var(--mute);text-anchor:middle}
+  #s6 .detail{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 22px 16px}
+  #s6 .hd{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  #s6 .hd .num{flex:none;padding:3px 14px;border-radius:14px;background:var(--blue);color:#fff;font-size:15px}
+  #s6 .hd h3{margin:0;font-size:25px;color:var(--blue)}
+  #s6 .r{margin:0 0 8px}
+  #s6 .r b{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+  #s6 .r span{font-size:19px;line-height:1.35}
+  #s6 .cb{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:13px;color:var(--mute)}
+  #s6 .cb div{flex:1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+  #s6 .r .cb,#s6 .r .cb span{font-size:13px;line-height:1.2}
+  #s6 .more{font:inherit;font-size:16px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:7px 14px;border-radius:8px;margin-top:2px}
+  #s6 .more:hover{background:var(--blue);color:#fff}
+  #s6 .tip{font-size:15px;color:var(--mute);margin:8px 0 0}
+  @media (prefers-reduced-motion:reduce){#s6 .fa{animation:none}#s6 .cb i{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 6</span>
+<h2 data-t="title">Иерархическая структура управления</h2>
+
+<div class="grid">
+  <div>
+    <svg id="s6-svg" viewBox="0 0 610 396" role="img" data-t-attr="aria-label:alt" aria-label="Пирамида из пяти уровней управления" style="width:100%;height:auto;display:block">
+      <defs>
+        <marker id="s6a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fa8"/></marker>
+        <marker id="s6b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d98a0b"/></marker>
+      </defs>
+      <g id="s6-pyr"></g>
+      <path class="fa dn" d="M538 14V380" marker-end="url(#s6a)"/>
+      <path class="fa up" d="M592 382V16" marker-end="url(#s6b)"/>
+      <text class="al" transform="translate(556 198) rotate(90)" data-t="down">Задания и уставки</text>
+      <text class="al" transform="translate(576 198) rotate(-90)" data-t="up">Состояние и данные</text>
+    </svg>
+    <p class="tip" data-t="tip">Нажмите на уровень пирамиды. Структура известна как пирамида автоматизации (близка к модели ISA-95).</p>
+  </div>
+
+  <div class="detail" aria-live="polite">
+    <div class="hd"><span class="num"><span data-t="lvl">Уровень</span> <span id="s6-no">1</span></span><h3 id="s6-h" data-t="n1">Полевой уровень</h3></div>
+    <p class="r"><b data-t="lT">Задачи</b><span id="s6-t" data-t="t1"></span></p>
+    <p class="r"><b data-t="lE">Оборудование и ПО</b><span id="s6-e" data-t="e1"></span></p>
+    <p class="r"><b data-t="lC">Цикл управления</b><span id="s6-c" data-t="c1"></span>
+      <span class="cb"><span data-t="fast">быстрее</span><span style="flex:1;display:block"><span style="display:block;height:10px;background:var(--line);border-radius:5px;overflow:hidden"><i id="s6-bar" style="display:block;height:100%;width:10%;background:var(--amber);transition:width .4s"></i></span></span><span data-t="slow">медленнее</span></span></p>
+    <p class="r"><b data-t="lX">Пример</b><span id="s6-x" data-t="x1"></span></p>
+    <button class="more" id="s6-more"><span data-t="more">Подробнее на слайде</span> <span id="s6-sl">7</span> →</button>
+  </div>
+</div>
+
+<script>
+I18N.add('s6', {
+  ru: {
+    tag:'Слайд 6', title:'Иерархическая структура управления',
+    alt:'Пирамида из пяти уровней управления', down:'Задания и уставки', up:'Состояние и данные',
+    tip:'Нажмите на уровень пирамиды. Структура известна как пирамида автоматизации (близка к модели ISA-95).',
+    lvl:'Уровень', lT:'Задачи', lE:'Оборудование и ПО', lC:'Цикл управления', lX:'Пример', fast:'быстрее', slow:'медленнее', more:'Подробнее на слайде',
+    p5:'Стратегический', p4:'Производственный', p3:'Диспетчерский (SCADA)', p2:'Локальное управление', p1:'Полевой',
+    n5:'Стратегический уровень (предприятие)', t5:'Цели предприятия, производственный план, ресурсы и финансы.', e5:'ERP-системы, бизнес-аналитика, программы планирования', c5:'дни — месяцы', x5:'Решение увеличить выпуск на 20% в следующем квартале.',
+    n4:'Производственный уровень (MES)', t4:'Запуск заказов, расписание смен, учёт производства и качества.', e4:'MES-системы, планировщики производства, программы контроля качества', c4:'минуты — часы (смена)', x4:'Расписание смены: какие заказы запускать и в каком порядке.',
+    n3:'Диспетчерский уровень (SCADA)', t3:'Наблюдение за процессом и дистанционное управление, сигнализация, архивирование данных.', e3:'SCADA-системы, HMI-панели, серверы данных и архивы', c3:'0,1–1 с', x3:'Оператор видит на экране остановку линии и меняет режим.',
+    n2:'Уровень локального управления', t2:'Управление машиной или технологическим участком: логика, последовательность, регулирование.', e2:'ПЛК, промышленные контроллеры, ЧПУ, регуляторы, промышленные сети', c2:'1–100 мс', x2:'ПЛК поддерживает скорость конвейера 0,5 м/с по заданию.',
+    n1:'Полевой уровень', t1:'Измерение физических величин и физическое воздействие на объект.', e1:'Датчики, приводы, преобразователи частоты, исполнительные механизмы', c1:'микросекунды — миллисекунды', x1:'Энкодер измеряет скорость, преобразователь частоты питает двигатель.'
+  },
+  uz: {
+    tag:'Slayd 6', title:'Boshqaruvning iyerarxik tuzilmasi',
+    alt:'Besh boshqaruv darajasidan iborat piramida', down:'Topshiriq va ustavkalar', up:'Holat va maʼlumotlar',
+    tip:'Piramida darajasini bosing. Bu tuzilma avtomatlashtirish piramidasi deb ataladi (ISA-95 modeliga yaqin).',
+    lvl:'Daraja', lT:'Vazifalar', lE:'Uskunalar va dasturlar', lC:'Boshqaruv sikli', lX:'Misol', fast:'tezroq', slow:'sekinroq', more:'Batafsil slayd',
+    p5:'Strategik', p4:'Ishlab chiqarish', p3:'Dispetcherlik (SCADA)', p2:'Lokal boshqaruv', p1:'Dala',
+    n5:'Strategik daraja (korxona)', t5:'Korxona maqsadlari, ishlab chiqarish rejasi, resurslar va moliya.', e5:'ERP tizimlari, biznes-tahlil, rejalashtirish dasturlari', c5:'kunlar — oylar', x5:'Keyingi chorakda ishlab chiqarishni 20% ga oshirish qarori.',
+    n4:'Ishlab chiqarish darajasi (MES)', t4:'Buyurtmalarni ishga tushirish, smena jadvali, ishlab chiqarish va sifat hisobi.', e4:'MES tizimlari, ishlab chiqarish rejalashtirgichlari, sifat nazorati dasturlari', c4:'daqiqalar — soatlar (smena)', x4:'Smena jadvali: qaysi buyurtmalar qaysi tartibda ishga tushiriladi.',
+    n3:'Dispetcherlik darajasi (SCADA)', t3:'Jarayonni kuzatish va masofadan boshqarish, signalizatsiya, maʼlumotlarni arxivlash.', e3:'SCADA tizimlari, HMI panellari, maʼlumotlar serverlari va arxivlar', c3:'0,1–1 s', x3:'Operator ekranda liniya toʻxtaganini koʻradi va rejimni oʻzgartiradi.',
+    n2:'Lokal boshqaruv darajasi', t2:'Mashina yoki texnologik uchastka boshqaruvi: mantiq, ketma-ketlik, rostlash.', e2:'DMK, sanoat kontrollerlari, RDB, rostlagichlar, sanoat tarmoqlari', c2:'1–100 ms', x2:'DMK konveyer tezligini 0,5 m/s topshiriq boʻyicha ushlab turadi.',
+    n1:'Dala darajasi', t1:'Fizik kattaliklarni oʻlchash va obyektga jismoniy taʼsir koʻrsatish.', e1:'Datchiklar, yuritmalar, chastota oʻzgartirgichlari, ijro mexanizmlari', c1:'mikrosekundlar — millisekundlar', x1:'Enkoder tezlikni oʻlchaydi, chastota oʻzgartirgich dvigatelni taʼminlaydi.'
+  }
+});
+
+(function () {
+  const root = document.getElementById('s6');
+  const $ = id => document.getElementById(id);
+  const COL = ['#154479', '#1f5fa8', '#2a7aa0', '#2a8466', '#b7740a'];   // сверху вниз: уровни 5..1
+  const SLIDE = { 1: 7, 2: 8, 3: 9, 4: 10, 5: 10 };                       // переход к подробным слайдам
+  const BAR = { 1: 10, 2: 30, 3: 50, 4: 75, 5: 95 };                      // условная шкала времени цикла, %
+  const cx = 250, H = 72, GAP = 6, y0 = 6, hw = y => 100 + (y - y0) * 0.39;
+  let g = '';
+  for (let i = 0; i < 5; i++) {
+    const lv = 5 - i, t = y0 + i * (H + GAP), b = t + H;
+    const p = [[cx - hw(t), t], [cx + hw(t), t], [cx + hw(b), b], [cx - hw(b), b]].map(q => q[0].toFixed(1) + ',' + q[1]).join(' ');
+    g += '<g class="node" data-k="' + lv + '" tabindex="0" role="button"><polygon points="' + p + '" fill="' + COL[i] + '"/>' +
+         '<text class="pt" x="' + cx + '" y="' + (t + 42) + '"><tspan>' + lv + ' · </tspan><tspan data-t="p' + lv + '"></tspan></text></g>';
+  }
+  $('s6-pyr').innerHTML = g;
+  const nodes = root.querySelectorAll('.node');
+  let cur = 1;
+
+  function show(k) {
+    cur = k;
+    ['h:n', 't:t', 'e:e', 'c:c', 'x:x'].forEach(s => { const [id, p] = s.split(':'); $('s6-' + id).dataset.t = p + k; });
+    $('s6-no').textContent = k;
+    $('s6-sl').textContent = SLIDE[k];
+    $('s6-bar').style.width = BAR[k] + '%';
+    nodes.forEach(n => n.classList.toggle('sel', +n.dataset.k === k));
+    I18N.apply(root);
+  }
+  nodes.forEach(n => {
+    n.addEventListener('click', () => show(+n.dataset.k));
+    n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); show(+n.dataset.k); } });
+  });
+  $('s6-more').addEventListener('click', () => Presentation.go(SLIDE[cur]));
+  show(1);
+})();
+</script>

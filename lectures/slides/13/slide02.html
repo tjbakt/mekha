@@ -1,0 +1,62 @@
+<!-- ===== Слайд 2. Цель и задачи лекции (RU / UZ) ===== -->
+<style>
+  #s2 .grid{display:grid;grid-template-columns:400px 1fr;gap:36px;margin-top:6px}
+  #s2 .goal{background:var(--blue);color:#fff;border-radius:12px;padding:28px 30px;align-self:start}
+  #s2 .goal .lbl{font-size:16px;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin:0 0 10px}
+  #s2 .goal p{font-size:23px;line-height:1.45;margin:0}
+  #s2 .tasks{display:flex;flex-direction:column;gap:12px}
+  #s2 .tasks .lbl{font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 2px}
+  #s2 .task{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+  #s2 .num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--amber);color:#fff;font-weight:800;font-size:21px;display:grid;place-items:center}
+  #s2 .task p{flex:1;margin:0;font-size:19px;line-height:1.35}
+  #s2 .go{flex:none;font:inherit;font-size:16px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:8px 14px;border-radius:8px;white-space:nowrap}
+  #s2 .go:hover{background:var(--blue);color:#fff}
+  #s2 .note{margin-top:14px;font-size:17px;color:var(--mute)}
+</style>
+
+<span class="tag" data-t="tag">Слайд 2</span>
+<h2 data-t="title">Цель и задачи лекции</h2>
+
+<div class="grid">
+  <div class="goal">
+    <p class="lbl" data-t="goalLbl">Цель</p>
+    <p data-t="goal">Сформировать у студентов целостное представление о многоуровневых и интеллектуальных системах управления мехатронными объектами и научить выбирать архитектуру и метод управления под инженерную задачу.</p>
+  </div>
+
+  <div class="tasks">
+    <p class="lbl" data-t="tasksLbl">Задачи</p>
+    <div class="task"><span class="num">1</span><p data-t="t1">Освоить понятие и иерархическую структуру многоуровневого управления</p>
+      <button class="go" data-go="5"><span data-t="sl">Слайды</span> 5–12 →</button></div>
+    <div class="task"><span class="num">2</span><p data-t="t2">Изучить функции пяти уровней: от полевого до стратегического</p>
+      <button class="go" data-go="7"><span data-t="sl">Слайды</span> 7–10 →</button></div>
+    <div class="task"><span class="num">3</span><p data-t="t3">Рассмотреть методы интеллектуального управления: нечёткую логику, нейросети, экспертные системы, генетические алгоритмы, обучение с подкреплением</p>
+      <button class="go" data-go="13"><span data-t="sl">Слайды</span> 13–20 →</button></div>
+    <div class="task"><span class="num">4</span><p data-t="t4">Научиться выбирать архитектуру и метод управления на инженерных кейсах</p>
+      <button class="go" data-go="21"><span data-t="sl">Слайды</span> 21–26 →</button></div>
+    <p class="note" data-t="note">Нажмите на кнопку, чтобы перейти к соответствующим слайдам.</p>
+  </div>
+</div>
+
+<script>
+I18N.add('s2', {
+  ru: {
+    tag:'Слайд 2', title:'Цель и задачи лекции', goalLbl:'Цель', tasksLbl:'Задачи', sl:'Слайды',
+    goal:'Сформировать у студентов целостное представление о многоуровневых и интеллектуальных системах управления мехатронными объектами и научить выбирать архитектуру и метод управления под инженерную задачу.',
+    t1:'Освоить понятие и иерархическую структуру многоуровневого управления',
+    t2:'Изучить функции пяти уровней: от полевого до стратегического',
+    t3:'Рассмотреть методы интеллектуального управления: нечёткую логику, нейросети, экспертные системы, генетические алгоритмы, обучение с подкреплением',
+    t4:'Научиться выбирать архитектуру и метод управления на инженерных кейсах',
+    note:'Нажмите на кнопку, чтобы перейти к соответствующим слайдам.'
+  },
+  uz: {
+    tag:'Slayd 2', title:'Maʼruzaning maqsad va vazifalari', goalLbl:'Maqsad', tasksLbl:'Vazifalar', sl:'Slaydlar',
+    goal:'Talabalarda mexatron obyektlarni boshqarishning koʻp darajali va intellektual tizimlari haqida yaxlit tasavvur hosil qilish hamda muhandislik masalasiga mos boshqaruv arxitekturasi va usulini tanlashga oʻrgatish.',
+    t1:'Koʻp darajali boshqaruv tushunchasi va iyerarxik tuzilmasini oʻzlashtirish',
+    t2:'Besh daraja vazifalarini oʻrganish: dala darajasidan strategik darajagacha',
+    t3:'Intellektual boshqaruv usullarini koʻrib chiqish: norav mantiq, neyron tarmoqlar, ekspert tizimlar, genetik algoritmlar, mustahkamlovchi oʻqitish',
+    t4:'Muhandislik keyslarida boshqaruv arxitekturasi va usulini tanlashni oʻrganish',
+    note:'Tegishli slaydlarga oʻtish uchun tugmani bosing.'
+  }
+});
+document.querySelectorAll('#s2 .go').forEach(b => b.addEventListener('click', () => Presentation.go(+b.dataset.go)));
+</script>

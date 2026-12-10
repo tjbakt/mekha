@@ -1,0 +1,134 @@
+<!-- ===== Слайд 20. Сравнение интеллектуальных методов (RU / UZ) ===== -->
+<style>
+  #s20 .grid{display:grid;grid-template-columns:690px 1fr;gap:20px;margin-top:2px}
+  #s20 table{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  #s20 th,#s20 td{padding:0;border-bottom:1px solid var(--line);text-align:center}
+  #s20 tr:last-child td{border-bottom:0}
+  #s20 th.m button{width:100%;height:52px;font:inherit;font-size:12.5px;font-weight:700;line-height:1.15;cursor:pointer;border:0;background:#eef2f5;color:var(--ink);padding:0 3px;border-left:1px solid var(--line)}
+  #s20 th.m button:hover{background:#dfe9f4}
+  #s20 th.m button[aria-pressed="true"]{background:var(--blue);color:#fff}
+  #s20 td.k{text-align:left;width:250px}
+  #s20 .kb{display:flex;align-items:center;gap:8px;width:100%;height:38px;font:inherit;font-size:14px;line-height:1.2;text-align:left;cursor:pointer;border:0;background:#fff;color:var(--ink);padding:0 10px}
+  #s20 .kb:hover{background:#f3f8fc}
+  #s20 .kb i{flex:none;width:18px;height:18px;border:2px solid #9aa7b1;border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;line-height:1}
+  #s20 .kb[aria-pressed="true"]{background:#fff8ea;font-weight:600}
+  #s20 .kb[aria-pressed="true"] i{background:var(--amber);border-color:var(--amber)}
+  #s20 td.d{border-left:1px solid var(--line);height:38px}
+  #s20 td.d.sel{background:#eef5fc}
+  #s20 .dots{display:inline-flex;gap:4px}
+  #s20 .dots u{width:13px;height:13px;border-radius:50%;border:2px solid #9aa7b1;box-sizing:border-box}
+  #s20 .dots u.f{background:var(--green);border-color:var(--green)}
+  #s20 .ct{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+  #s20 .lb{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-right:2px}
+  #s20 .bt{font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:5px 11px;border-radius:14px}
+  #s20 .bt:hover{background:var(--blue);color:#fff}
+  #s20 .fn{font-size:12px;color:var(--mute);margin:6px 0 0;line-height:1.3}
+  #s20 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:0 0 10px}
+  #s20 .card h3{margin:0 0 6px;font-size:17px}
+  #s20 .rk{display:grid;grid-template-columns:150px 1fr 34px;gap:8px;align-items:center;width:100%;font:inherit;font-size:13px;text-align:left;cursor:pointer;border:0;background:none;color:var(--ink);padding:3px 0}
+  #s20 .rk:hover b{text-decoration:underline}
+  #s20 .rk div{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+  #s20 .rk i{display:block;height:100%;background:#7a9fc7;border-radius:7px;transition:width .25s}
+  #s20 .rk.top i{background:var(--green)}
+  #s20 .rk span{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+  #s20 .em{font-size:13px;color:var(--mute);padding:6px 0}
+  #s20 .dt p{margin:0 0 6px;font-size:14px;line-height:1.35}
+  #s20 .dt b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+  #s20 .go{font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--green);background:#fff;color:var(--green);padding:4px 11px;border-radius:14px}
+  #s20 .go:hover{background:var(--green);color:#fff}
+  @media (prefers-reduced-motion:reduce){#s20 .rk i{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 20</span>
+<h2 data-t="title">Сравнение интеллектуальных методов</h2>
+
+<div class="grid">
+  <div>
+    <table id="s20-tb"></table>
+    <div class="ct"><span class="lb" data-t="lbS">Сценарий:</span><span id="s20-pr" style="display:contents"></span></div>
+    <p class="fn" data-t="fn">Оценки обобщённые, учебные: в конкретной задаче они зависят от реализации. Методы часто объединяют, например нейро-нечёткие системы или генетическую настройку нейросетей.</p>
+  </div>
+  <div>
+    <div class="card"><h3 data-t="rh">Что подходит под ваши критерии</h3><div id="s20-rk"></div></div>
+    <div class="card dt" aria-live="polite"><h3 id="s20-dh"></h3>
+      <p><b data-t="wn">Когда выбирать</b><span id="s20-w"></span></p>
+      <p><b data-t="lm">Ограничения</b><span id="s20-l"></span></p>
+      <p><b data-t="ex">Пример</b><span id="s20-x"></span></p>
+      <button class="go" id="s20-go"></button></div>
+  </div>
+</div>
+
+<script>
+I18N.add('s20', {
+  ru: {
+    tag:'Слайд 20', title:'Сравнение интеллектуальных методов',
+    mF:'Нечёткая логика', mN:'Нейросети', mE:'Экспертные системы', mG:'Генетические алгоритмы', mR:'Обучение с подкреплением',
+    c1:'Работает без точной модели объекта', c2:'Обходится без больших данных', c3:'Решения можно объяснить', c4:'Учится и адаптируется', c5:'Устойчив к шуму, распознаёт образы', c6:'Лёгкие вычисления в работе', c7:'Сам ищет решение (оптимизация)',
+    lbS:'Сценарий:', p1:'Диагностика с объяснениями', p2:'Распознавание деталей по камере', p3:'Самообучающийся робот', p0:'Очистить',
+    fn:'Оценки обобщённые, учебные: в конкретной задаче они зависят от реализации. Методы часто объединяют, например нейро-нечёткие системы или генетическую настройку нейросетей.',
+    rh:'Что подходит под ваши критерии', none:'Отметьте важные для задачи критерии в таблице или выберите сценарий.', wn:'Когда выбирать', lm:'Ограничения', ex:'Пример', go:'Перейти на слайд',
+    wF:'Есть опыт оператора, но нет точной модели; нужны понятные правила.', lF:'Правила и функции приходится подбирать вручную; плохо масштабируется на много входов.', xF:'Климат-контроль, мягкое торможение, управление краном.',
+    wN:'Много данных, сложные нелинейности, распознавание образов.', lN:'Нужны данные и вычисления; решения трудно объяснить.', xN:'Зрение робота, диагностика по вибрации, идентификация модели.',
+    wE:'Знания можно записать правилами; важна объяснимость.', lE:'Не учатся сами; базу правил трудно поддерживать.', xE:'Диагностика неисправностей, помощь оператору.',
+    wG:'Нужно подобрать параметры или структуру, есть модель или симулятор для оценки.', lG:'Много вычислений; результат случаен, оптимум не гарантирован.', xG:'Настройка регуляторов, планирование траекторий, расписания.',
+    wR:'Решение нужно искать пробами и ошибками, есть среда или симулятор.', lR:'Нужно много проб, риск опасных действий при обучении; безопасность трудно гарантировать.', xR:'Навигация, походка робота, управление манипулятором.'
+  },
+  uz: {
+    tag:'Slayd 20', title:'Intellektual usullarni taqqoslash',
+    mF:'Norav mantiq', mN:'Neyron tarmoqlar', mE:'Ekspert tizimlar', mG:'Genetik algoritmlar', mR:'Mustahkamlovchi oʻqitish',
+    c1:'Obyektning aniq modelisiz ishlaydi', c2:'Katta maʼlumotlarsiz ishlay oladi', c3:'Qarorlarni tushuntirish mumkin', c4:'Oʻrganadi va moslashadi', c5:'Shovqinga chidamli, obrazlarni taniydi', c6:'Ishlashda hisoblash yengil', c7:'Yechimni oʻzi izlaydi (optimallashtirish)',
+    lbS:'Stsenariy:', p1:'Tushuntirishli diagnostika', p2:'Kamera orqali detallarni tanish', p3:'Oʻzi oʻrganuvchi robot', p0:'Tozalash',
+    fn:'Baholar umumlashtirilgan, oʻquv xarakterida: aniq masalada ular amalga oshirilishiga bogʻliq. Usullar koʻpincha birlashtiriladi, masalan, neyro-norav tizimlar yoki neyron tarmoqlarni genetik sozlash.',
+    rh:'Mezonlaringizga nima mos keladi', none:'Jadvalda masala uchun muhim mezonlarni belgilang yoki stsenariyni tanlang.', wn:'Qachon tanlash kerak', lm:'Cheklovlar', ex:'Misol', go:'Slaydga oʻtish',
+    wF:'Operator tajribasi bor, lekin aniq model yoʻq; tushunarli qoidalar kerak.', lF:'Qoida va funksiyalarni qoʻlda tanlashga toʻgʻri keladi; kirishlar koʻpayganda yomon masshtablanadi.', xF:'Iqlim nazorati, yumshoq tormozlash, kranni boshqarish.',
+    wN:'Maʼlumotlar koʻp, murakkab nochiziqliliklar, obrazlarni tanish.', lN:'Maʼlumot va hisoblash kerak; qarorlarni tushuntirish qiyin.', xN:'Robot koʻrishi, tebranish boʻyicha diagnostika, model identifikatsiyasi.',
+    wE:'Bilimlarni qoidalar bilan yozish mumkin; tushuntirish muhim.', lE:'Oʻzi oʻrganmaydi; qoidalar bazasini yuritish qiyin.', xE:'Nosozliklar diagnostikasi, operatorga yordam.',
+    wG:'Parametr yoki tuzilmani tanlash kerak, baholash uchun model yoki simulyator bor.', lG:'Hisoblash koʻp; natija tasodifiy, optimum kafolatlanmagan.', xG:'Rostlagichlarni sozlash, traektoriyalarni va jadvallarni rejalashtirish.',
+    wR:'Yechimni sinab va xato qilib izlash kerak, muhit yoki simulyator bor.', lR:'Koʻp urinish kerak, oʻqitishda xavfli harakatlar xavfi bor; xavfsizlikni kafolatlash qiyin.', xR:'Navigatsiya, robot yurishi, manipulyatorni boshqarish.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s20', k);
+  const M = ['F', 'N', 'E', 'G', 'R'], SL = { F: 15, N: 16, E: 17, G: 18, R: 19 };
+  // оценки 0–3: порядок методов F, N, E, G, R
+  const RATE = { c1: [3, 2, 3, 2, 1], c2: [3, 1, 3, 2, 1], c3: [3, 1, 3, 2, 1], c4: [1, 3, 0, 2, 3], c5: [2, 3, 1, 2, 2], c6: [3, 2, 3, 1, 2], c7: [0, 1, 0, 3, 3] };
+  const CR = Object.keys(RATE), PRE = { p1: ['c2', 'c3'], p2: ['c4', 'c5'], p3: ['c4', 'c7'] };
+  const on = new Set(); let sel = 'N';
+
+  Object.keys(PRE).concat('p0').forEach(k => {
+    const b = document.createElement('button'); b.className = 'bt'; b.dataset.k = k;
+    b.onclick = () => { on.clear(); (PRE[k] || []).forEach(c => on.add(c)); render(); };
+    $('s20-pr').appendChild(b);
+  });
+  $('s20-go').onclick = () => Presentation.go(SL[sel]);
+
+  function render() {
+    // таблица
+    let h = '<tr><td class="k"></td>' + M.map(m => '<th class="m"><button data-m="' + m + '" aria-pressed="' + (m === sel) + '">' + T('m' + m) + '</button></th>').join('') + '</tr>';
+    CR.forEach(c => {
+      h += '<tr><td class="k"><button class="kb" data-c="' + c + '" aria-pressed="' + on.has(c) + '"><i>' + (on.has(c) ? '✓' : '') + '</i><span>' + T(c) + '</span></button></td>' +
+           M.map((m, i) => '<td class="d' + (m === sel ? ' sel' : '') + '"><span class="dots">' + [1, 2, 3].map(n => '<u class="' + (n <= RATE[c][i] ? 'f' : '') + '"></u>').join('') + '</span></td>').join('') + '</tr>';
+    });
+    $('s20-tb').innerHTML = h;
+    $('s20-tb').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { sel = b.dataset.m; render(); });
+    $('s20-tb').querySelectorAll('[data-c]').forEach(b => b.onclick = () => { on.has(b.dataset.c) ? on.delete(b.dataset.c) : on.add(b.dataset.c); render(); });
+    document.querySelectorAll('#s20-pr .bt').forEach(b => b.textContent = T(b.dataset.k));
+
+    // рейтинг методов по отмеченным критериям
+    const rk = $('s20-rk');
+    if (!on.size) rk.innerHTML = '<div class="em">' + T('none') + '</div>';
+    else {
+      const max = 3 * on.size, sc = M.map((m, i) => ({ m, s: [...on].reduce((a, c) => a + RATE[c][i], 0) })).sort((a, b) => b.s - a.s);
+      rk.innerHTML = sc.map((x, i) => '<button class="rk' + (x.s === sc[0].s ? ' top' : '') + '" data-m="' + x.m + '"><b>' + T('m' + x.m) + '</b><div><i style="width:' + (x.s / max * 100) + '%"></i></div><span>' + x.s + '</span></button>').join('');
+      rk.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { sel = b.dataset.m; render(); });
+    }
+    // подробности выбранного метода
+    $('s20-dh').textContent = T('m' + sel); $('s20-w').textContent = T('w' + sel); $('s20-l').textContent = T('l' + sel); $('s20-x').textContent = T('x' + sel);
+    $('s20-go').textContent = T('go') + ' ' + SL[sel] + ' →';
+  }
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

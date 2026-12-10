@@ -1,0 +1,107 @@
+<!-- ===== Слайд 1. Титульный (RU / UZ) ===== -->
+<style>
+  #s1{padding:0;background:linear-gradient(135deg,#f7f9fb 0%,#e8eef4 100%)}
+  #s1 .wrap{display:grid;grid-template-columns:1fr 470px;gap:30px;height:100%;padding:56px 64px}
+  #s1 .left{display:flex;flex-direction:column;justify-content:center}
+  #s1 .kicker{font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:600;margin:0 0 18px}
+  #s1 h1{max-width:15ch}
+  #s1 .sub{font-size:26px;color:var(--mute);margin:0 0 36px;max-width:30ch}
+  #s1 .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:20px;margin-bottom:34px}
+  #s1 .meta dt{color:var(--mute)}
+  #s1 .meta dd{margin:0;font-weight:600}
+  #s1 .right{display:flex;align-items:center}
+  #s1 svg{width:100%;height:auto;overflow:visible}
+  #s1 .lv{cursor:pointer;transition:transform .2s}
+  #s1 .lv rect{fill:var(--c);transition:filter .2s}
+  #s1 .lv text{fill:#fff;font-size:19px;font-weight:600;font-family:var(--font)}
+  #s1 .lv:hover,#s1 .lv:focus{transform:translateX(8px);outline:none}
+  #s1 .lv:hover rect,#s1 .lv:focus rect{filter:brightness(1.15)}
+  #s1 .flow{stroke:var(--amber);stroke-width:3;stroke-dasharray:6 8;fill:none;animation:dash 1.2s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-28}}
+  #s1 .hint{font-size:17px;color:var(--mute);margin:10px 0 0;text-align:center;min-height:24px}
+  @media (prefers-reduced-motion:reduce){#s1 .flow{animation:none}}
+</style>
+
+<div class="wrap">
+  <div class="left">
+    <p class="kicker" data-t="kicker">Основы мехатроники · Лекция</p>
+    <h1 data-t="title">Многоуровневые и интеллектуальные системы управления</h1>
+    <p class="sub" data-t="sub">От полевого уровня до стратегического планирования и искусственного интеллекта</p>
+
+<!--    <dl class="meta">-->
+<!--      <dt data-t="m1">Лектор</dt><dd data-t="v1">Ф.И.О. преподавателя</dd>-->
+<!--      <dt data-t="m2">Кафедра</dt><dd data-t="v2">Название кафедры</dd>-->
+<!--      <dt data-t="m3">Объём</dt><dd data-t="v3">2 академических часа (80 минут)</dd>-->
+<!--      <dt data-t="m4">Год</dt><dd>2026</dd>-->
+<!--    </dl>-->
+
+    <div><button class="btn" id="s1-start" data-t="start">Начать лекцию →</button></div>
+  </div>
+
+  <div class="right">
+    <div style="width:100%">
+      <svg viewBox="0 0 470 420" role="img" data-t-attr="aria-label:alt" aria-label="Пять уровней управления">
+        <path class="flow" d="M440 390 V30"/>
+        <g class="lv" tabindex="0" data-t-attr="data-hint:h5" style="--c:#154479">
+          <rect x="120" y="10" width="270" height="62" rx="8"/><text x="255" y="47" text-anchor="middle" data-t="l5">Стратегический</text></g>
+        <g class="lv" tabindex="0" data-t-attr="data-hint:h4" style="--c:#1f5fa8">
+          <rect x="85" y="92" width="305" height="62" rx="8"/><text x="237" y="129" text-anchor="middle" data-t="l4">Производственный</text></g>
+        <g class="lv" tabindex="0" data-t-attr="data-hint:h3" style="--c:#2a7aa0">
+          <rect x="50" y="174" width="340" height="62" rx="8"/><text x="220" y="211" text-anchor="middle" data-t="l3">Диспетчерский (SCADA)</text></g>
+        <g class="lv" tabindex="0" data-t-attr="data-hint:h2" style="--c:#2a8466">
+          <rect x="15" y="256" width="375" height="62" rx="8"/><text x="202" y="293" text-anchor="middle" data-t="l2">Локальное управление</text></g>
+        <g class="lv" tabindex="0" data-t-attr="data-hint:h1" style="--c:#b7740a">
+          <rect x="0" y="338" width="390" height="62" rx="8"/><text x="195" y="375" text-anchor="middle" data-t="l1">Полевой уровень</text></g>
+      </svg>
+      <p class="hint" id="s1-hint" data-t="hint">Наведите на уровень, чтобы увидеть его роль</p>
+    </div>
+  </div>
+</div>
+
+<script>
+I18N.add('s1', {
+  ru: {
+    kicker:'Основы мехатроники · Лекция',
+    title:'Многоуровневые и интеллектуальные системы управления',
+    sub:'От полевого уровня до стратегического планирования и искусственного интеллекта',
+    m1:'Лектор', v1:'Ф.И.О. преподавателя', m2:'Кафедра', v2:'Название кафедры',
+    m3:'Объём', v3:'2 академических часа (80 минут)', m4:'Год',
+    start:'Начать лекцию →',
+    alt:'Пять уровней управления: от полевого до стратегического',
+    l5:'Стратегический', l4:'Производственный', l3:'Диспетчерский (SCADA)', l2:'Локальное управление', l1:'Полевой уровень',
+    h5:'5. Стратегический: цели предприятия, планирование',
+    h4:'4. Производственный: MES, управление производством',
+    h3:'3. Диспетчерский: SCADA, визуализация и контроль',
+    h2:'2. Локальное управление: ПЛК, контроллеры, регуляторы',
+    h1:'1. Полевой: датчики, приводы, исполнительные устройства',
+    hint:'Наведите на уровень, чтобы увидеть его роль'
+  },
+  uz: {
+    kicker:'Mexatronika asoslari · Maʼruza',
+    title:'Koʻp darajali va intellektual boshqaruv tizimlari',
+    sub:'Dala darajasidan strategik rejalashtirish va sunʼiy intellektgacha',
+    m1:'Maʼruzachi', v1:'Oʻqituvchining F.I.Sh.', m2:'Kafedra', v2:'Kafedra nomi',
+    m3:'Hajmi', v3:'2 akademik soat (80 daqiqa)', m4:'Yil',
+    start:'Maʼruzani boshlash →',
+    alt:'Besh boshqaruv darajasi: dala darajasidan strategik darajagacha',
+    l5:'Strategik', l4:'Ishlab chiqarish', l3:'Dispetcherlik (SCADA)', l2:'Lokal boshqaruv', l1:'Dala darajasi',
+    h5:'5. Strategik: korxona maqsadlari, rejalashtirish',
+    h4:'4. Ishlab chiqarish: MES, ishlab chiqarishni boshqarish',
+    h3:'3. Dispetcherlik: SCADA, vizuallashtirish va nazorat',
+    h2:'2. Lokal boshqaruv: PLK, kontrollerlar, rostlagichlar',
+    h1:'1. Dala darajasi: datchiklar, yuritmalar, ijro qurilmalari',
+    hint:'Daraja rolini koʻrish uchun ustiga olib boring'
+  }
+});
+
+(function () {
+  const hint = document.getElementById('s1-hint');
+  document.querySelectorAll('#s1 .lv').forEach(g => {
+    const show = () => hint.textContent = g.dataset.hint;
+    const hide = () => hint.textContent = I18N.t('s1', 'hint');
+    g.addEventListener('mouseenter', show); g.addEventListener('focus', show);
+    g.addEventListener('mouseleave', hide); g.addEventListener('blur', hide);
+  });
+  document.getElementById('s1-start').addEventListener('click', () => Presentation.next());
+})();
+</script>

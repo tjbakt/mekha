@@ -1,0 +1,178 @@
+<!-- ===== Слайд 10. Производственный и стратегический уровни (RU / UZ) ===== -->
+<style>
+  #s10 .grid{display:grid;grid-template-columns:410px 1fr;gap:24px;margin-top:2px}
+  #s10 .cd{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px 6px;margin:0 0 10px}
+  #s10 .cd.st{border-top:5px solid #154479}
+  #s10 .cd.pr{border-top:5px solid #1f5fa8}
+  #s10 .cd h3{margin:0 0 4px;font-size:19px}
+  #s10 .cd p{margin:0 0 4px;font-size:15px;line-height:1.3}
+  #s10 .cd p b{color:var(--mute);font-weight:600;font-size:12px;letter-spacing:.07em;text-transform:uppercase;display:block}
+  #s10 .sim{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+  #s10 .sim h3{margin:0 0 6px;font-size:21px}
+  #s10 .sl{display:flex;align-items:center;gap:10px;font-size:16px;margin-bottom:4px}
+  #s10 .sl span{width:190px}
+  #s10 .sl input{flex:1}
+  #s10 .sl b{min-width:44px;text-align:right;color:var(--blue);font-size:18px}
+  #s10 .row{display:grid;grid-template-columns:230px 1fr;gap:16px;margin-top:8px}
+  #s10 .lv{display:flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--line);border-radius:8px;padding:0 10px;height:46px;margin:0 0 6px;font-size:15px;font-weight:600;transition:background .2s,border-color .2s}
+  #s10 .lv i{flex:none;width:10px;height:26px;border-radius:3px}
+  #s10 .lv em{margin-left:auto;font-style:normal;font-size:22px;font-weight:800}
+  #s10 .lv.on{background:#e3edf8;border-color:#14212b}
+  #s10 .msg{background:var(--paper);border-radius:10px;padding:10px 14px;display:flex;flex-direction:column;gap:6px}
+  #s10 .dir{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  #s10 .dir.dn{color:#1f5fa8}
+  #s10 .dir.up{color:#b7740a}
+  #s10 .msg p{margin:0;font-size:18px;line-height:1.4;flex:1}
+  #s10 .dots{display:flex;gap:5px}
+  #s10 .dots u{width:22px;height:6px;border-radius:3px;background:var(--line)}
+  #s10 .dots u.d{background:#1f5fa8}
+  #s10 .dots u.p{background:#b7740a}
+  #s10 .ctl{display:flex;align-items:center;gap:8px;margin-top:8px}
+  #s10 .bt{font:inherit;font-size:16px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:7px 16px;border-radius:8px}
+  #s10 .bt:hover,#s10 .bt.on{background:var(--blue);color:#fff}
+  #s10 .ctl .sp{flex:1;text-align:right;font-size:14px;color:var(--mute)}
+  @media (prefers-reduced-motion:reduce){#s10 .lv{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 10</span>
+<h2 data-t="title">Производственный и стратегический уровни</h2>
+
+<div class="grid">
+  <div>
+    <div class="cd st"><h3 data-t="hS">Стратегический уровень (ERP)</h3>
+      <p><b data-t="lT">Задачи</b><span data-t="tS">Цели предприятия, планирование продаж и производства, закупки, склад, финансы.</span></p>
+      <p><b data-t="lS">Системы</b><span data-t="sS">ERP, бизнес-аналитика (BI), CRM</span></p>
+      <p><b data-t="lH">Горизонт</b><span data-t="hzS">дни — годы</span></p>
+      <p><b data-t="lA">Роль ИИ</b><span data-t="aS">прогноз спроса, оптимизация запасов</span></p></div>
+    <div class="cd pr"><h3 data-t="hP">Производственный уровень (MES)</h3>
+      <p><b data-t="lT2">Задачи</b><span data-t="tP">Расписание смен, очерёдность заказов, учёт выпуска и качества, прослеживаемость партий, учёт простоев.</span></p>
+      <p><b data-t="lS2">Системы</b><span data-t="sP">MES, планировщики производства, системы контроля качества</span></p>
+      <p><b data-t="lH2">Горизонт</b><span data-t="hzP">минуты — часы (смена)</span></p>
+      <p><b data-t="lA2">Роль ИИ</b><span data-t="aP">оптимизация расписания, предиктивное обслуживание</span></p></div>
+  </div>
+
+  <div class="sim">
+    <h3 data-t="sh">Путь заказа сверху вниз и обратно</h3>
+    <div class="sl"><span data-t="sq">Объём заказа, шт.</span><input type="range" id="s10-q" min="100" max="2000" step="100" value="800" data-t-attr="aria-label:sq"><b id="s10-qv">800</b></div>
+    <div class="sl"><span data-t="sr">Скорость линии, шт/мин</span><input type="range" id="s10-r" min="2" max="10" step="1" value="5" data-t-attr="aria-label:sr"><b id="s10-rv">5</b></div>
+    <div class="row">
+      <div id="s10-lv"></div>
+      <div class="msg" aria-live="polite"><div class="dir" id="s10-dir"></div><p id="s10-p"></p><div class="dots" id="s10-dots"></div></div>
+    </div>
+    <div class="ctl">
+      <button class="bt" id="s10-next" data-t="next">Следующий шаг</button>
+      <button class="bt" id="s10-auto" data-t="auto">Авто</button>
+      <button class="bt" id="s10-rst" data-t="rst">Сначала</button>
+      <span class="sp" id="s10-n"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+I18N.add('s10', {
+  ru: {
+    tag:'Слайд 10', title:'Производственный и стратегический уровни',
+    hS:'Стратегический уровень (ERP)', lT:'Задачи', tS:'Цели предприятия, планирование продаж и производства, закупки, склад, финансы.',
+    lS:'Системы', sS:'ERP, бизнес-аналитика (BI), CRM', lH:'Горизонт', hzS:'дни — годы', lA:'Роль ИИ', aS:'прогноз спроса, оптимизация запасов',
+    hP:'Производственный уровень (MES)', lT2:'Задачи', tP:'Расписание смен, очерёдность заказов, учёт выпуска и качества, прослеживаемость партий, учёт простоев.',
+    lS2:'Системы', sP:'MES, планировщики производства, системы контроля качества', lH2:'Горизонт', hzP:'минуты — часы (смена)', lA2:'Роль ИИ', aP:'оптимизация расписания, предиктивное обслуживание',
+    sh:'Путь заказа сверху вниз и обратно', sq:'Объём заказа, шт.', sr:'Скорость линии, шт/мин',
+    next:'Следующий шаг', auto:'Авто', astop:'Остановить', rst:'Сначала', step:'Шаг',
+    dn:'↓ Задания идут вниз', up:'↑ Данные идут вверх',
+    L5:'Стратегический (ERP)', L4:'Производственный (MES)', L3:'Диспетчерский (SCADA)', L2:'Локальный (ПЛК)', L1:'Полевой',
+    h:'ч', m:'мин', kg:'кг',
+    d5:'ERP принимает заказ клиента: {q} шт. Планирует сырьё ({raw} кг) и срок поставки.',
+    d4:'MES составляет расписание: партия {q} шт. на линии, время выпуска ≈ {time}, смен: {sh}.',
+    d3:'SCADA передаёт рецепт и задание оператору: счётчик партии {q} шт., скорость {r} шт/мин.',
+    d2:'ПЛК задаёт уставки и последовательность: скорость конвейера, темп подачи, блокировки.',
+    d1:'Приводы выполняют операции, датчики считают изделия.',
+    u1:'Датчики считают изделия и фиксируют отказы.',
+    u2:'ПЛК накапливает счётчики: выпуск, брак, простои.',
+    u3:'SCADA показывает ход партии оператору и пишет архив.',
+    u4:'MES фиксирует факт: {good} годных, брак {bad} шт. (2%), простои смены.',
+    u5:'ERP закрывает заказ: списывает сырьё, обновляет склад и себестоимость.'
+  },
+  uz: {
+    tag:'Slayd 10', title:'Ishlab chiqarish va strategik darajalar',
+    hS:'Strategik daraja (ERP)', lT:'Vazifalar', tS:'Korxona maqsadlari, sotuv va ishlab chiqarishni rejalashtirish, xaridlar, ombor, moliya.',
+    lS:'Tizimlar', sS:'ERP, biznes-tahlil (BI), CRM', lH:'Gorizont', hzS:'kunlar — yillar', lA:'Sunʼiy intellekt roli', aS:'talabni bashorat qilish, zaxiralarni optimallashtirish',
+    hP:'Ishlab chiqarish darajasi (MES)', lT2:'Vazifalar', tP:'Smena jadvali, buyurtmalar navbati, ishlab chiqarish va sifat hisobi, partiyalarni kuzatish, boʻsh turib qolishlar hisobi.',
+    lS2:'Tizimlar', sP:'MES, ishlab chiqarish rejalashtirgichlari, sifat nazorati tizimlari', lH2:'Gorizont', hzP:'daqiqalar — soatlar (smena)', lA2:'Sunʼiy intellekt roli', aP:'jadvalni optimallashtirish, bashoratli texnik xizmat',
+    sh:'Buyurtmaning yuqoridan pastga va qaytish yoʻli', sq:'Buyurtma hajmi, dona', sr:'Liniya tezligi, dona/daq',
+    next:'Keyingi qadam', auto:'Avto', astop:'Toʻxtatish', rst:'Boshidan', step:'Qadam',
+    dn:'↓ Topshiriqlar pastga ketadi', up:'↑ Maʼlumotlar yuqoriga ketadi',
+    L5:'Strategik (ERP)', L4:'Ishlab chiqarish (MES)', L3:'Dispetcherlik (SCADA)', L2:'Lokal (PLK)', L1:'Dala',
+    h:'soat', m:'daq', kg:'kg',
+    d5:'ERP mijoz buyurtmasini qabul qiladi: {q} dona. Xomashyo ({raw} kg) va yetkazib berish muddatini rejalashtiradi.',
+    d4:'MES jadval tuzadi: liniyada {q} donalik partiya, ishlab chiqarish vaqti ≈ {time}, smenalar: {sh}.',
+    d3:'SCADA retsept va topshiriqni operatorga uzatadi: partiya hisoblagichi {q} dona, tezlik {r} dona/daq.',
+    d2:'PLK ustavkalar va ketma-ketlikni belgilaydi: konveyer tezligi, uzatish surʼati, blokirovkalar.',
+    d1:'Yuritmalar operatsiyalarni bajaradi, datchiklar mahsulotlarni sanaydi.',
+    u1:'Datchiklar mahsulotlarni sanaydi va nosozliklarni qayd etadi.',
+    u2:'PLK hisoblagichlarni yigʻadi: ishlab chiqarish, brak, toʻxtashlar.',
+    u3:'SCADA partiya borishini operatorga koʻrsatadi va arxivga yozadi.',
+    u4:'MES faktni qayd etadi: {good} ta yaroqli, brak {bad} dona (2%), smena toʻxtashlari.',
+    u5:'ERP buyurtmani yopadi: xomashyoni hisobdan chiqaradi, ombor va tannarxni yangilaydi.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s10', k);
+  const COL = { 5: '#154479', 4: '#1f5fa8', 3: '#2a7aa0', 2: '#2a8466', 1: '#b7740a' };
+  const fmt = x => x.toLocaleString('ru-RU');
+  let step = 0, timer = null;
+
+  // схема уровней: сверху вниз 5..1
+  let h = '';
+  for (let l = 5; l >= 1; l--) h += '<div class="lv" id="s10-l' + l + '"><i style="background:' + COL[l] + '"></i><span id="s10-t' + l + '"></span><em></em></div>';
+  $('s10-lv').innerHTML = h;
+  let d = ''; for (let i = 0; i < 10; i++) d += '<u></u>';
+  $('s10-dots').innerHTML = d;
+
+  function vals() {
+    const q = +$('s10-q').value, r = +$('s10-r').value, min = q / r;
+    const hh = Math.floor(min / 60), mm = Math.round(min % 60);
+    return { q: fmt(q), r: r, raw: fmt(Math.round(q * 0.4)), time: hh + ' ' + T('h') + ' ' + mm + ' ' + T('m'),
+             sh: Math.ceil(min / 480), good: fmt(Math.round(q * 0.98)), bad: fmt(q - Math.round(q * 0.98)) };
+  }
+  const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+
+  function render() {
+    const down = step < 5, lvl = down ? 5 - step : step - 4, v = vals();
+    $('s10-qv').textContent = $('s10-q').value; $('s10-rv').textContent = $('s10-r').value;
+    for (let l = 1; l <= 5; l++) {
+      const row = $('s10-l' + l); row.classList.toggle('on', l === lvl);
+      $('s10-t' + l).textContent = T('L' + l);
+      const em = row.querySelector('em'); em.textContent = l === lvl ? (down ? '↓' : '↑') : '';
+      em.style.color = down ? '#1f5fa8' : '#b7740a';
+    }
+    const dir = $('s10-dir'); dir.textContent = T(down ? 'dn' : 'up'); dir.className = 'dir ' + (down ? 'dn' : 'up');
+    $('s10-p').textContent = fill(T((down ? 'd' : 'u') + lvl), v);
+    $('s10-dots').querySelectorAll('u').forEach((u, i) => { u.className = i <= step ? (i < 5 ? 'd' : 'p') : ''; });
+    $('s10-n').textContent = T('step') + ' ' + (step + 1) + ' / 10';
+    $('s10-next').textContent = T('next');
+    $('s10-auto').textContent = timer ? T('astop') : T('auto');
+    $('s10-auto').classList.toggle('on', !!timer);
+    $('s10-rst').textContent = T('rst');
+  }
+
+  function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
+  function next() { step = (step + 1) % 10; render(); }
+  function auto() {
+    if (timer) { stopAuto(); render(); return; }
+    if (step === 9) step = 0;
+    timer = setInterval(() => { if (step >= 9) { stopAuto(); render(); return; } next(); }, 2200);
+    render();
+  }
+
+  $('s10-next').onclick = () => { stopAuto(); next(); };
+  $('s10-auto').onclick = auto;
+  $('s10-rst').onclick = () => { stopAuto(); step = 0; render(); };
+  $('s10-q').addEventListener('input', render);
+  $('s10-r').addEventListener('input', render);
+  document.addEventListener('langchange', render);
+  document.addEventListener('slidechange', e => { if (e.detail.n !== 10) { stopAuto(); render(); } });
+  render();
+})();
+</script>

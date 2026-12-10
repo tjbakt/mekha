@@ -1,0 +1,206 @@
+<!-- ===== Слайд 16. Искусственные нейронные сети (RU / UZ) ===== -->
+<style>
+  #s16 .intro{font-size:18px;line-height:1.4;color:var(--mute);margin:0 0 8px;max-width:none}
+  #s16 .grid{display:grid;grid-template-columns:460px 1fr;gap:22px}
+  #s16 .nr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+  #s16 .nr svg{width:100%;height:auto;display:block}
+  #s16 .nt{font-size:12px;fill:#5b6b78;font-family:var(--font)}
+  #s16 .nb{font-size:15px;font-weight:700;fill:#14212b;font-family:var(--font);text-anchor:middle}
+  #s16 .fm{font-family:Consolas,monospace;font-size:13px;line-height:1.4;margin:4px 0 2px;word-break:break-word}
+  #s16 .rs{font-size:16px;font-weight:700;margin:0}
+  #s16 .rs.f{color:#b3382c}
+  #s16 .rs.n{color:#2a8466}
+  #s16 .inf{background:var(--paper);border-radius:10px;padding:6px 12px;margin-top:8px;font-size:14px;line-height:1.35}
+  #s16 .inf b{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600}
+  #s16 .sim{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+  #s16 .sim h3{margin:0 0 4px;font-size:19px}
+  #s16 canvas{width:100%;height:auto;display:block;border-radius:8px;cursor:crosshair;background:var(--paper)}
+  #s16 .sls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 4px}
+  #s16 .sls label{font-size:14px;display:block}
+  #s16 .sls b{color:var(--blue)}
+  #s16 .sls input{width:100%}
+  #s16 .ct{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  #s16 .bt{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:6px 14px;border-radius:8px}
+  #s16 .bt:hover,#s16 .bt.on{background:var(--blue);color:#fff}
+  #s16 .ct .sp{flex:1;text-align:right;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+  #s16 .hint{font-size:13px;color:var(--mute);margin:6px 0 0;line-height:1.3}
+</style>
+
+<span class="tag" data-t="tag">Слайд 16</span>
+<h2 data-t="title">Искусственные нейронные сети</h2>
+<p class="intro" data-t="intro">Искусственный нейрон взвешенно суммирует входы и пропускает результат через функцию активации. Сеть из нейронов подбирает веса по данным, а не по формулам.</p>
+
+<div class="grid">
+  <div>
+    <div class="nr">
+      <svg viewBox="0 0 460 190" role="img" data-t-attr="aria-label:alt" aria-label="Схема искусственного нейрона">
+        <g id="s16-ln"></g>
+        <circle cx="50" cy="62" r="22" fill="#fff" stroke="#154479" stroke-width="2.5"/><text class="nb" x="50" y="68">x₁</text>
+        <circle cx="50" cy="138" r="22" fill="#fff" stroke="#154479" stroke-width="2.5"/><text class="nb" x="50" y="144">x₂</text>
+        <text class="nt" x="10" y="24" data-t="in1">Температура</text><text class="nt" x="10" y="184" data-t="in2">Вибрация</text>
+        <circle cx="235" cy="100" r="34" fill="#e3edf8" stroke="#154479" stroke-width="2.5"/><text class="nb" x="235" y="108" style="font-size:24px">Σ</text>
+        <rect x="292" y="80" width="56" height="40" rx="8" fill="#fff4de" stroke="#d98a0b" stroke-width="2.5"/><text class="nb" x="320" y="107" style="font-size:20px">σ</text>
+        <circle cx="408" cy="100" r="32" fill="#fff" stroke="#154479" stroke-width="2.5"/><text class="nb" id="s16-po" x="408" y="106"></text>
+        <path d="M270 100H290M350 100H374" stroke="#5b6b78" stroke-width="2.5" fill="none"/>
+        <path d="M235 22V64" stroke="#5b6b78" stroke-width="2.5" fill="none"/><text class="nt" id="s16-tb" x="245" y="34"></text>
+        <text class="nt" id="s16-t1" x="100" y="60"></text><text class="nt" id="s16-t2" x="100" y="150"></text>
+      </svg>
+      <p class="fm" id="s16-fm"></p>
+      <p class="rs" id="s16-rs"></p>
+    </div>
+    <div class="inf"><b data-t="i1">Слои</b><span data-t="v1">Входной слой → скрытые слои → выходной слой.</span></div>
+    <div class="inf"><b data-t="i2">Обучение</b><span data-t="v2">Веса подбираются так, чтобы ошибка на примерах уменьшалась (градиентный спуск).</span></div>
+    <div class="inf"><b data-t="i3">Применение в мехатронике</b><span data-t="v3">диагностика неисправностей, распознавание образов, идентификация модели объекта, регуляторы для нелинейных систем.</span></div>
+  </div>
+
+  <div class="sim">
+    <h3 data-t="sh">Диагностика двигателя: нейрон учится отличать норму от неисправности</h3>
+    <canvas id="s16-cv" width="640" height="320" role="img" data-t-attr="aria-label:sh"></canvas>
+    <div class="sls">
+      <label>w₁ (<span data-t="in1">Температура</span>): <b id="s16-v1"></b><input type="range" id="s16-w1" min="-12" max="12" step="0.1"></label>
+      <label>w₂ (<span data-t="in2">Вибрация</span>): <b id="s16-v2"></b><input type="range" id="s16-w2" min="-12" max="12" step="0.1"></label>
+      <label><span data-t="lb">Смещение b</span>: <b id="s16-vb"></b><input type="range" id="s16-b" min="-12" max="12" step="0.1"></label>
+    </div>
+    <div class="ct">
+      <button class="bt" id="s16-st" data-t="step">Шаг обучения</button>
+      <button class="bt" id="s16-au"></button>
+      <button class="bt" id="s16-rs0" data-t="rst">Сброс весов</button>
+      <span class="sp" id="s16-ro"></span>
+    </div>
+    <p class="hint" data-t="hint">Двигайте ползунки вручную, затем нажмите «Обучать» и сравните. Нажмите на график, чтобы проверить новую точку.</p>
+  </div>
+</div>
+
+<script>
+I18N.add('s16', {
+  ru: {
+    tag:'Слайд 16', title:'Искусственные нейронные сети',
+    intro:'Искусственный нейрон взвешенно суммирует входы и пропускает результат через функцию активации. Сеть из нейронов подбирает веса по данным, а не по формулам.',
+    alt:'Схема искусственного нейрона', in1:'Температура', in2:'Вибрация',
+    i1:'Слои', v1:'Входной слой → скрытые слои → выходной слой.',
+    i2:'Обучение', v2:'Веса подбираются так, чтобы ошибка на примерах уменьшалась (градиентный спуск).',
+    i3:'Применение в мехатронике', v3:'диагностика неисправностей, распознавание образов, идентификация модели объекта, регуляторы для нелинейных систем.',
+    sh:'Диагностика двигателя: нейрон учится отличать норму от неисправности', lb:'Смещение b',
+    step:'Шаг обучения', auto:'Обучать', stop:'Остановить', rst:'Сброс весов',
+    ax:'Температура, °C', ay:'Вибрация, мм/с', norm:'Норма', fault:'Неисправность', probe:'Новая точка', acc:'Точность', loss:'Ошибка', ep:'Шагов',
+    pf:'вероятность неисправности',
+    hint:'Двигайте ползунки вручную, затем нажмите «Обучать» и сравните. Нажмите на график, чтобы проверить новую точку.'
+  },
+  uz: {
+    tag:'Slayd 16', title:'Sunʼiy neyron tarmoqlar',
+    intro:'Sunʼiy neyron kirishlarni vaznlab jamlaydi va natijani aktivatsiya funksiyasidan oʻtkazadi. Neyronlar tarmogʻi vaznlarni formulalar emas, maʼlumotlar asosida tanlaydi.',
+    alt:'Sunʼiy neyron sxemasi', in1:'Harorat', in2:'Tebranish',
+    i1:'Qatlamlar', v1:'Kirish qatlami → yashirin qatlamlar → chiqish qatlami.',
+    i2:'Oʻrgatish', v2:'Vaznlar misollardagi xato kamayadigan qilib tanlanadi (gradient tushish).',
+    i3:'Mexatronikada qoʻllanishi', v3:'nosozliklar diagnostikasi, obrazlarni tanish, obyekt modelini identifikatsiyalash, nochiziqli tizimlar uchun rostlagichlar.',
+    sh:'Dvigatel diagnostikasi: neyron meʼyorni nosozlikdan ajratishni oʻrganadi', lb:'Siljish b',
+    step:'Oʻqitish qadami', auto:'Oʻqitish', stop:'Toʻxtatish', rst:'Vaznlarni tiklash',
+    ax:'Harorat, °C', ay:'Tebranish, mm/s', norm:'Meʼyor', fault:'Nosozlik', probe:'Yangi nuqta', acc:'Aniqlik', loss:'Xato', ep:'Qadamlar',
+    pf:'nosozlik ehtimoli',
+    hint:'Slayderlarni qoʻlda siljiting, soʻng «Oʻqitish» ni bosing va solishtiring. Yangi nuqtani tekshirish uchun grafikni bosing.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s16', k);
+  const f = (v, d) => v.toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−');
+  const sg = z => 1 / (1 + Math.exp(-z));
+  // --- детерминированные данные: норма (класс 0) и неисправность (класс 1) ---
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const rnd = rng(7), gs = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd());
+  const cl = v => Math.max(0.03, Math.min(0.97, v));
+  const pts = [];
+  for (let i = 0; i < 14; i++) pts.push({ x: cl(0.3 + 0.12 * gs()), y: cl(0.3 + 0.12 * gs()), c: 0 });
+  for (let i = 0; i < 14; i++) pts.push({ x: cl(0.7 + 0.12 * gs()), y: cl(0.68 + 0.12 * gs()), c: 1 });
+
+  const W0 = [0.5, -1, 0.2], LR = 3;
+  let w1, w2, b, ep, probe, timer = null;
+  const cv = $('s16-cv'), g = cv.getContext('2d'), CW = cv.width, CH = cv.height, PL = 50, PT = 12, PW = CW - PL - 14, PH = CH - PT - 38;
+  const PX = x => PL + x * PW, PY = y => PT + (1 - y) * PH;
+  const pr = (x, y) => sg(w1 * x + w2 * y + b);
+
+  function reset() { stop(); [w1, w2, b] = W0; ep = 0; probe = { x: 0.55, y: 0.45 }; sync(); render(); }
+  function stats() { let ok = 0, l = 0; pts.forEach(p => { const q = pr(p.x, p.y); if ((q >= .5) === (p.c === 1)) ok++; l -= Math.log(Math.max(1e-9, p.c ? q : 1 - q)); }); return [ok, l / pts.length]; }
+  function train() {
+    let g1 = 0, g2 = 0, gb = 0;
+    pts.forEach(p => { const e = pr(p.x, p.y) - p.c; g1 += e * p.x; g2 += e * p.y; gb += e; });
+    const n = pts.length; w1 -= LR * g1 / n; w2 -= LR * g2 / n; b -= LR * gb / n; ep++;
+  }
+  function sync() { $('s16-w1').value = w1; $('s16-w2').value = w2; $('s16-b').value = b; }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function auto() {
+    if (timer) { stop(); render(); return; }
+    timer = setInterval(() => { for (let i = 0; i < 2; i++) train(); sync(); render(); if (ep >= 400) { stop(); render(); } }, 60);
+    render();
+  }
+
+  function render() {
+    // --- график ---
+    g.clearRect(0, 0, CW, CH);
+    for (let i = 0; i < PW; i += 10) for (let j = 0; j < PH; j += 10) {
+      const p = pr((i + 5) / PW, 1 - (j + 5) / PH);
+      g.fillStyle = 'rgba(' + Math.round(42 + (179 - 42) * p) + ',' + Math.round(132 + (56 - 132) * p) + ',' + Math.round(102 + (44 - 102) * p) + ',0.26)';
+      g.fillRect(PL + i, PT + j, 10, 10);
+    }
+    g.strokeStyle = '#9aa7b1'; g.lineWidth = 1; g.strokeRect(PL, PT, PW, PH);
+    g.fillStyle = '#5b6b78'; g.font = '12px "Segoe UI",Arial,sans-serif'; g.textAlign = 'center';
+    [0, 0.5, 1].forEach((t, i) => { g.fillText(40 + 80 * t, PX(t), PT + PH + 15); g.textAlign = 'right'; g.fillText(10 * t, PL - 6, PY(t) + 4); g.textAlign = 'center'; });
+    g.fillText(T('ax'), PL + PW / 2, CH - 6);
+    g.save(); g.translate(13, PT + PH / 2); g.rotate(-Math.PI / 2); g.fillText(T('ay'), 0, 0); g.restore();
+    // граница решения w1 x + w2 y + b = 0
+    g.strokeStyle = '#14212b'; g.lineWidth = 2.5; g.setLineDash([7, 5]); g.beginPath();
+    let on = false;
+    const byX = Math.abs(w2) >= Math.abs(w1);                      // строим по x или по y, чтобы линия была плавной
+    for (let k = 0; k <= 200; k++) {
+      const t = k / 200;
+      const x = byX ? t : -(w2 * t + b) / (w1 || 1e-9), y = byX ? -(w1 * t + b) / (w2 || 1e-9) : t;
+      if (x >= 0 && x <= 1 && y >= 0 && y <= 1) { on ? g.lineTo(PX(x), PY(y)) : g.moveTo(PX(x), PY(y)); on = true; } else on = false;
+    }
+    g.stroke(); g.setLineDash([]);
+    // точки
+    pts.forEach(p => {
+      const bad = (pr(p.x, p.y) >= .5) !== (p.c === 1);
+      g.beginPath(); g.arc(PX(p.x), PY(p.y), 6.5, 0, 7); g.fillStyle = p.c ? '#b3382c' : '#2a8466'; g.fill();
+      g.lineWidth = bad ? 3 : 1.5; g.strokeStyle = bad ? '#14212b' : '#fff'; g.stroke();
+    });
+    // новая точка
+    const px = PX(probe.x), py = PY(probe.y);
+    g.beginPath(); g.moveTo(px, py - 9); g.lineTo(px + 9, py); g.lineTo(px, py + 9); g.lineTo(px - 9, py); g.closePath();
+    g.fillStyle = '#d98a0b'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#14212b'; g.stroke();
+    // легенда
+    g.textAlign = 'left'; g.fillStyle = '#2a8466'; g.beginPath(); g.arc(PL + 14, PT + 14, 5, 0, 7); g.fill(); g.fillStyle = '#14212b'; g.fillText(T('norm'), PL + 24, PT + 18);
+    g.fillStyle = '#b3382c'; g.beginPath(); g.arc(PL + 14, PT + 32, 5, 0, 7); g.fill(); g.fillStyle = '#14212b'; g.fillText(T('fault'), PL + 24, PT + 36);
+
+    // --- ползунки и показатели ---
+    $('s16-v1').textContent = f(w1, 1); $('s16-v2').textContent = f(w2, 1); $('s16-vb').textContent = f(b, 1);
+    const [ok, loss] = stats();
+    $('s16-ro').textContent = T('acc') + ': ' + ok + ' / ' + pts.length + ' · ' + T('loss') + ': ' + f(loss, 2) + ' · ' + T('ep') + ': ' + ep;
+    $('s16-au').textContent = timer ? T('stop') : T('auto'); $('s16-au').classList.toggle('on', !!timer);
+
+    // --- схема нейрона для новой точки ---
+    const z = w1 * probe.x + w2 * probe.y + b, p = sg(z);
+    $('s16-ln').innerHTML =
+      '<line x1="72" y1="62" x2="203" y2="92" stroke="' + (w1 >= 0 ? '#1f5fa8' : '#b3382c') + '" stroke-width="' + (1 + Math.min(7, Math.abs(w1) / 1.5)) + '"/>' +
+      '<line x1="72" y1="138" x2="203" y2="108" stroke="' + (w2 >= 0 ? '#1f5fa8' : '#b3382c') + '" stroke-width="' + (1 + Math.min(7, Math.abs(w2) / 1.5)) + '"/>';
+    $('s16-t1').textContent = 'w₁ = ' + f(w1, 1); $('s16-t2').textContent = 'w₂ = ' + f(w2, 1); $('s16-tb').textContent = 'b = ' + f(b, 1);
+    $('s16-po').textContent = f(p, 2);
+    $('s16-fm').textContent = T('probe') + ': x₁ = ' + f(probe.x, 2) + ', x₂ = ' + f(probe.y, 2) + ';  z = ' + f(w1, 1) + '·' + f(probe.x, 2) + ' + ' + f(w2, 1) + '·' + f(probe.y, 2) + ' + ' + f(b, 1) + ' = ' + f(z, 2);
+    const rs = $('s16-rs'); rs.textContent = 'p = σ(z) = ' + f(p, 2) + ' → ' + (p >= .5 ? T('fault') : T('norm')) + ' (' + T('pf') + ')';
+    rs.className = 'rs ' + (p >= .5 ? 'f' : 'n');
+  }
+
+  ['w1', 'w2', 'b'].forEach(k => $('s16-' + k).addEventListener('input', () => { w1 = +$('s16-w1').value; w2 = +$('s16-w2').value; b = +$('s16-b').value; render(); }));
+  $('s16-st').onclick = () => { stop(); train(); sync(); render(); };
+  $('s16-au').onclick = auto;
+  $('s16-rs0').onclick = reset;
+  cv.addEventListener('click', e => {
+    const r = cv.getBoundingClientRect(), k = CW / r.width;
+    const x = ((e.clientX - r.left) * k - PL) / PW, y = 1 - ((e.clientY - r.top) * k - PT) / PH;
+    if (x >= 0 && x <= 1 && y >= 0 && y <= 1) { probe = { x, y }; render(); }
+  });
+  document.addEventListener('langchange', render);
+  document.addEventListener('slidechange', e => { if (e.detail.n !== 16) { stop(); render(); } });
+  reset();
+})();
+</script>

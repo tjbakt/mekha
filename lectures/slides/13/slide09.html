@@ -1,0 +1,195 @@
+<!-- ===== Слайд 9. Диспетчерский уровень SCADA (RU / UZ) ===== -->
+<style>
+  #s9 .grid{display:grid;grid-template-columns:330px 1fr;gap:24px;margin-top:2px}
+  #s9 .info .r{background:#fff;border:1px solid var(--line);border-left:5px solid #2a7aa0;border-radius:8px;padding:8px 14px;margin:0 0 9px}
+  #s9 .info .r b{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+  #s9 .info .r span{font-size:17px;line-height:1.35}
+  #s9 .info .r.key{border-left-color:var(--amber);background:#fff8ea}
+  #s9 .sim{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+  #s9 .sim h3{margin:0 0 6px;font-size:20px}
+  #s9 .top{display:grid;grid-template-columns:290px 1fr;gap:12px}
+  #s9 .top svg{width:100%;height:auto;display:block;background:var(--paper);border-radius:8px}
+  #s9 .st{font-family:var(--font);font-size:12px;fill:var(--mute)}
+  #s9 .lv{font-family:var(--font);font-size:20px;font-weight:700;fill:#14212b;text-anchor:middle}
+  #s9 .badge{font-family:var(--font);font-size:15px;font-weight:700;fill:#fff;text-anchor:middle}
+  #s9 .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+  #s9 .bt{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:6px 12px;border-radius:8px}
+  #s9 .bt:hover:not(:disabled),#s9 .bt[aria-pressed="true"]{background:var(--blue);color:#fff}
+  #s9 .bt:disabled{opacity:.45;cursor:not-allowed}
+  #s9 .bt.warn[aria-pressed="true"]{background:#b3382c;border-color:#b3382c}
+  #s9 .bt.ack{border-color:var(--amber);color:#8a5600}
+  #s9 .bt.ack:hover:not(:disabled){background:var(--amber);color:#fff}
+  #s9 .sp{display:flex;align-items:center;gap:6px;font-size:15px}
+  #s9 .sp input{width:100px}
+  #s9 .jr{max-height:116px;overflow:hidden}
+  #s9 .j{font-size:14px;padding:3px 8px;border-left:4px solid var(--line);margin:0 0 3px;background:var(--paper);font-variant-numeric:tabular-nums}
+  #s9 .j.al{border-left-color:#b3382c;background:#fbe9e7;color:#8c2a20;font-weight:600}
+  #s9 .j.ak{border-left-color:var(--amber);background:#fff3dc}
+  #s9 .j.cl{color:var(--mute)}
+  #s9 .hint{font-size:13px;color:var(--mute);margin:6px 0 0;line-height:1.3}
+</style>
+
+<span class="tag" data-t="tag">Слайд 9</span>
+<h2 data-t="title">Диспетчерский уровень SCADA</h2>
+
+<div class="grid">
+  <div class="info">
+    <div class="r"><b data-t="lF">Функции</b><span data-t="vF">Визуализация процесса (мнемосхемы), сигнализация и журнал тревог, тренды и архив, дистанционные команды оператора, отчёты.</span></div>
+    <div class="r"><b data-t="lE">Оборудование и ПО</b><span data-t="vE">SCADA-серверы и рабочие места оператора, HMI-панели, серверы архива (historian), протоколы OPC UA и Modbus TCP.</span></div>
+    <div class="r"><b data-t="lC">Цикл</b><span data-t="vC">0,1–1 с: обновление экранов. Оператор принимает решения, а быстрые контуры замыкает нижний уровень.</span></div>
+    <div class="r key"><b data-t="lN">Важно</b><span data-t="vN">SCADA не заменяет контроллер: при потере связи ПЛК продолжает управлять процессом сам.</span></div>
+  </div>
+
+  <div class="sim">
+    <h3 data-t="sh">Имитация SCADA: резервуар с насосом</h3>
+    <div class="top">
+      <svg id="s9-m" viewBox="0 0 290 215" role="img" data-t-attr="aria-label:tank"></svg>
+      <svg id="s9-t" viewBox="0 0 470 215" role="img" data-t-attr="aria-label:trend"></svg>
+    </div>
+    <div class="ctl">
+      <button class="bt" id="s9-mode" aria-pressed="false"></button>
+      <button class="bt" id="s9-pump" aria-pressed="false"></button>
+      <span class="sp"><span data-t="spL">Уставка, %</span><input type="range" id="s9-sp" min="30" max="80" value="50" data-t-attr="aria-label:spL"><b id="s9-spv">50</b></span>
+      <button class="bt" id="s9-dem" aria-pressed="false" data-t="dem">Расход ×2</button>
+      <button class="bt warn" id="s9-comm" aria-pressed="false"></button>
+      <button class="bt ack" id="s9-ack" data-t="ack">Квитировать</button>
+    </div>
+    <div class="jr" id="s9-j" aria-live="polite"></div>
+    <p class="hint" data-t="hint">Опыт: включите «Расход ×2», затем «Обрыв связи». В режиме «Авто» ПЛК держит уровень сам. В ручном режиме уровень уйдёт в аварию, а экран SCADA этого не покажет.</p>
+  </div>
+</div>
+
+<script>
+I18N.add('s9', {
+  ru: {
+    tag:'Слайд 9', title:'Диспетчерский уровень SCADA',
+    lF:'Функции', vF:'Визуализация процесса (мнемосхемы), сигнализация и журнал тревог, тренды и архив, дистанционные команды оператора, отчёты.',
+    lE:'Оборудование и ПО', vE:'SCADA-серверы и рабочие места оператора, HMI-панели, серверы архива (historian), протоколы OPC UA и Modbus TCP.',
+    lC:'Цикл', vC:'0,1–1 с: обновление экранов. Оператор принимает решения, а быстрые контуры замыкает нижний уровень.',
+    lN:'Важно', vN:'SCADA не заменяет контроллер: при потере связи ПЛК продолжает управлять процессом сам.',
+    sh:'Имитация SCADA: резервуар с насосом', tank:'Мнемосхема: резервуар и насос', trend:'Тренд уровня',
+    tkL:'Резервуар', pmL:'Насос', trL:'Тренд уровня, %', noc:'НЕТ СВЯЗИ', spL:'Уставка, %', dem:'Расход ×2',
+    mAuto:'Режим: Авто (ПЛК)', mMan:'Режим: Ручной', pOn:'Насос: включён', pOff:'Насос: выключен',
+    cLost:'Обрыв связи с ПЛК', cBack:'Восстановить связь', ack:'Квитировать',
+    eHI:'ТРЕВОГА: высокий уровень (>90%)', eLO:'ТРЕВОГА: низкий уровень (<10%)', eN:'возврат в норму',
+    eOn:'Оператор: насос включён', eOff:'Оператор: насос выключен', eD1:'Расход увеличен вдвое', eD0:'Расход нормальный',
+    eMA:'Режим: Авто', eMM:'Режим: Ручной', eCL:'Связь с ПЛК потеряна', eCB:'Связь с ПЛК восстановлена', none:'Событий нет',
+    hint:'Опыт: включите «Расход ×2», затем «Обрыв связи». В режиме «Авто» ПЛК держит уровень сам. В ручном режиме уровень уйдёт в аварию, а экран SCADA этого не покажет.'
+  },
+  uz: {
+    tag:'Slayd 9', title:'SCADA dispetcherlik darajasi',
+    lF:'Vazifalar', vF:'Jarayonni vizuallashtirish (mnemosxemalar), signalizatsiya va avariyalar jurnali, trendlar va arxiv, operatorning masofaviy buyruqlari, hisobotlar.',
+    lE:'Uskunalar va dasturlar', vE:'SCADA serverlari va operator ish oʻrinlari, HMI panellari, arxiv serverlari (historian), OPC UA va Modbus TCP protokollari.',
+    lC:'Sikl', vC:'0,1–1 s: ekranlarni yangilash. Operator qaror qabul qiladi, tezkor konturlarni esa quyi daraja yopadi.',
+    lN:'Muhim', vN:'SCADA kontrollerning oʻrnini bosmaydi: aloqa uzilsa, DMK jarayonni oʻzi boshqarishda davom etadi.',
+    sh:'SCADA modeli: nasosli rezervuar', tank:'Mnemosxema: rezervuar va nasos', trend:'Sath trendi',
+    tkL:'Rezervuar', pmL:'Nasos', trL:'Sath trendi, %', noc:'ALOQA YOʻQ', spL:'Ustavka, %', dem:'Sarf ×2',
+    mAuto:'Rejim: Avto (DMK)', mMan:'Rejim: Qoʻlda', pOn:'Nasos: yoqilgan', pOff:'Nasos: oʻchirilgan',
+    cLost:'DMK bilan aloqani uzish', cBack:'Aloqani tiklash', ack:'Tasdiqlash',
+    eHI:'SIGNAL: sath yuqori (>90%)', eLO:'SIGNAL: sath past (<10%)', eN:'meʼyorga qaytdi',
+    eOn:'Operator: nasos yoqildi', eOff:'Operator: nasos oʻchirildi', eD1:'Sarf ikki baravar oshirildi', eD0:'Sarf meʼyorda',
+    eMA:'Rejim: Avto', eMM:'Rejim: Qoʻlda', eCL:'DMK bilan aloqa uzildi', eCB:'DMK bilan aloqa tiklandi', none:'Hodisalar yoʻq',
+    hint:'Tajriba: «Sarf ×2» ni yoqing, soʻng «Aloqani uzish»ni bosing. «Avto» rejimida DMK sathni oʻzi ushlab turadi. Qoʻlda rejimda sath avariyaga ketadi, SCADA ekrani esa buni koʻrsatmaydi.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s9', k);
+  const N = 90;                                       // точек в тренде (1 точка = 1 с модели)
+  let L, shown, pump, shownPump, mode, sp, dem, comm, t, trend, jr, act, timer = null;
+
+  function reset() {
+    L = 50; shown = 50; pump = false; shownPump = false; mode = 'auto'; sp = +$('s9-sp').value; dem = false; comm = true;
+    t = 0; trend = []; jr = []; act = { HI: null, LO: null };
+    $('s9-dem').setAttribute('aria-pressed', 'false');
+    render();
+  }
+  const mmss = s => String(s / 60 | 0).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const log = (key, al) => { const e = { t, key, al: al || null, acked: false, cleared: false }; jr.unshift(e); if (jr.length > 30) jr.pop(); return e; };
+
+  function tick() {
+    t++;
+    // --- процесс и логика ПЛК (работают всегда, независимо от связи со SCADA) ---
+    if (mode === 'auto') { if (L < sp - 5) pump = true; else if (L > sp + 5) pump = false; }
+    L += (pump ? 2.5 : 0) - (dem ? 2.0 : 1.0) + (Math.random() - .5) * 0.1;
+    L = Math.max(0, Math.min(100, L));
+    // --- верхний уровень видит данные только при наличии связи ---
+    if (comm) {
+      shown = L; shownPump = pump; trend.push(L);
+      [['HI', shown > 90, shown < 87, 'eHI'], ['LO', shown < 10, shown > 13, 'eLO']].forEach(([k, on, off, key]) => {
+        if (on && !act[k]) act[k] = log(key, k);
+        else if (off && act[k]) { act[k].cleared = true; act[k] = null; log('eN', 'N' + k).cleared = true; }
+      });
+    } else trend.push(null);
+    if (trend.length > N) trend.shift();
+    render();
+  }
+
+  function render() {
+    // мнемосхема
+    const s = shown, h = s * 1.7, y = 190 - h, on = shownPump;
+    let m = '<rect x="90" y="' + y + '" width="100" height="' + h + '" fill="#2a7aa0" fill-opacity=".65"/>' +
+            '<rect x="90" y="20" width="100" height="170" fill="none" stroke="#14212b" stroke-width="3"/>' +
+            '<line x1="90" x2="190" y1="' + (190 - 153) + '" y2="' + (190 - 153) + '" stroke="#b3382c" stroke-dasharray="5 4"/>' +
+            '<line x1="90" x2="190" y1="' + (190 - 17) + '" y2="' + (190 - 17) + '" stroke="#b3382c" stroke-dasharray="5 4"/>' +
+            (mode === 'auto' ? '<line x1="80" x2="200" y1="' + (190 - sp * 1.7) + '" y2="' + (190 - sp * 1.7) + '" stroke="#1f5fa8" stroke-width="2" stroke-dasharray="2 4"/>' : '') +
+            '<text class="lv" x="140" y="' + (h >= 40 ? y + 28 : y - 8) + '"' + (h >= 40 ? ' style="fill:#fff"' : '') + '>' + Math.round(s) + ' %</text>' +
+            '<line x1="56" y1="160" x2="90" y2="160" stroke="' + (on ? '#2a7aa0' : '#9aa7b1') + '" stroke-width="7"/>' +
+            '<circle cx="38" cy="160" r="20" fill="' + (on ? '#2a8466' : '#9aa7b1') + '"/><path d="M31 150 L50 160 L31 170z" fill="#fff"/>' +
+            '<line x1="190" y1="176" x2="262" y2="176" stroke="#2a7aa0" stroke-width="' + (dem ? 11 : 6) + '"/>' +
+            '<path d="M262 168 L276 176 L262 184z" fill="#2a7aa0"/>' +
+            '<text class="st" x="38" y="198" text-anchor="middle">' + T('pmL') + '</text>' +
+            '<text class="st" x="140" y="12" text-anchor="middle">' + T('tkL') + '</text>' +
+            (dem ? '<text class="st" x="236" y="168" text-anchor="middle">×2</text>' : '') +
+            (comm ? '' : '<rect x="60" y="86" width="170" height="28" rx="6" fill="#b3382c"/><text class="badge" x="145" y="106">' + T('noc') + '</text>');
+    $('s9-m').innerHTML = m;
+
+    // тренд
+    const X = i => 40 + i * (420 / (N - 1)), Y = v => 200 - v * 1.9;
+    let g = '<rect x="40" y="10" width="420" height="190" fill="#fff" stroke="#cbd5dd"/>';
+    [0, 50, 100].forEach(v => g += '<line x1="40" x2="460" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#e1e7ec"/><text class="st" x="34" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>');
+    g += '<line x1="40" x2="460" y1="' + Y(90) + '" y2="' + Y(90) + '" stroke="#b3382c" stroke-dasharray="5 4"/><line x1="40" x2="460" y1="' + Y(10) + '" y2="' + Y(10) + '" stroke="#b3382c" stroke-dasharray="5 4"/>';
+    if (mode === 'auto') g += '<line x1="40" x2="460" y1="' + Y(sp) + '" y2="' + Y(sp) + '" stroke="#1f5fa8" stroke-dasharray="2 4"/>';
+    let seg = [], segs = [];
+    const off = N - trend.length;
+    trend.forEach((v, i) => { if (v === null) { if (seg.length) segs.push(seg); seg = []; } else seg.push(X(i + off).toFixed(1) + ',' + Y(v).toFixed(1)); });
+    if (seg.length) segs.push(seg);
+    segs.forEach(p => g += '<polyline points="' + p.join(' ') + '" fill="none" stroke="#154479" stroke-width="2.5"/>');
+    g += '<text class="st" x="250" y="209" text-anchor="middle">' + T('trL') + '</text>';
+    $('s9-t').innerHTML = g;
+
+    // кнопки
+    $('s9-mode').textContent = mode === 'auto' ? T('mAuto') : T('mMan');
+    $('s9-mode').setAttribute('aria-pressed', mode === 'man');
+    $('s9-pump').textContent = shownPump ? T('pOn') : T('pOff');
+    $('s9-pump').setAttribute('aria-pressed', shownPump);
+    $('s9-pump').disabled = mode === 'auto' || !comm;
+    $('s9-mode').disabled = !comm;
+    $('s9-comm').textContent = comm ? T('cLost') : T('cBack');
+    $('s9-comm').setAttribute('aria-pressed', !comm);
+    $('s9-spv').textContent = sp;
+
+    // журнал
+    $('s9-j').innerHTML = jr.length ? jr.slice(0, 4).map(e => {
+      const cls = e.al && !e.cleared && !e.acked && e.al.length === 2 ? 'al' : (e.al && !e.cleared && e.al.length === 2 ? 'ak' : (e.cleared ? 'cl' : ''));
+      return '<div class="j ' + cls + '">' + mmss(e.t) + ' · ' + T(e.key) + '</div>';
+    }).join('') : '<div class="j cl">' + T('none') + '</div>';
+  }
+
+  // --- действия оператора ---
+  const cmd = fn => { if (comm) { fn(); render(); } };
+  $('s9-mode').onclick = () => cmd(() => { mode = mode === 'auto' ? 'man' : 'auto'; log(mode === 'auto' ? 'eMA' : 'eMM'); });
+  $('s9-pump').onclick = () => cmd(() => { if (mode === 'man') { pump = !pump; shownPump = pump; log(pump ? 'eOn' : 'eOff'); } });
+  $('s9-sp').addEventListener('input', () => { sp = +$('s9-sp').value; render(); });
+  $('s9-dem').onclick = () => { dem = !dem; $('s9-dem').setAttribute('aria-pressed', dem); if (comm) log(dem ? 'eD1' : 'eD0'); render(); };
+  $('s9-comm').onclick = () => { comm = !comm; log(comm ? 'eCB' : 'eCL'); if (comm) { shown = L; shownPump = pump; } render(); };
+  $('s9-ack').onclick = () => { jr.forEach(e => { if (e.al && e.al.length === 2) e.acked = true; }); render(); };
+
+  function start() { if (!timer) timer = setInterval(tick, 300); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  document.addEventListener('slidechange', e => { e.detail.n === 9 ? start() : stop(); });
+  document.addEventListener('langchange', render);
+  reset();
+})();
+</script>

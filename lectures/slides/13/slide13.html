@@ -1,0 +1,155 @@
+<!-- ===== Слайд 13. Понятие интеллектуальной системы управления (RU / UZ) ===== -->
+<style>
+  #s13 .grid{display:grid;grid-template-columns:500px 1fr;gap:24px;margin-top:2px}
+  #s13 .def{background:#fff;border:1px solid var(--line);border-left:6px solid var(--green);border-radius:10px;padding:10px 18px;margin:0 0 10px}
+  #s13 .def p{margin:0;font-size:19px;line-height:1.4}
+  #s13 .sg{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:0 0 6px}
+  #s13 .pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  #s13 .pl{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:16px}
+  #s13 .pl:hover{border-color:var(--blue)}
+  #s13 .pl[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  #s13 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #s13 .cmp div{border-radius:10px;padding:8px 12px;font-size:16px;line-height:1.35;min-height:132px}
+  #s13 .cmp .c{background:#eef1f4;border-top:5px solid #7a8a97}
+  #s13 .cmp .i{background:#e7f3ee;border-top:5px solid #2a8466}
+  #s13 .cmp b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+  #s13 .cmp .c b{color:#5b6b78}
+  #s13 .cmp .i b{color:#2a8466}
+  #s13 .sim{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+  #s13 .sim h3{margin:0 0 4px;font-size:20px}
+  #s13 canvas{width:100%;height:auto;display:block;background:var(--paper);border-radius:8px}
+  #s13 .sl{display:flex;align-items:center;gap:10px;font-size:16px;margin:8px 0 4px}
+  #s13 .sl input{flex:1}
+  #s13 .sl b{min-width:40px;text-align:right;color:var(--blue);font-size:20px}
+  #s13 .lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute)}
+  #s13 .lg i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+  #s13 .mt{font-size:15px;font-weight:600;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+  #s13 .nt{font-size:13px;color:var(--mute);margin:2px 0 0;line-height:1.3}
+</style>
+
+<span class="tag" data-t="tag">Слайд 13</span>
+<h2 data-t="title">Понятие интеллектуальной системы управления</h2>
+
+<div class="grid">
+  <div>
+    <div class="def"><p data-t="def">Интеллектуальная система управления — система, которая воспринимает обстановку, накапливает знания, обучается и принимает решения для достижения цели в условиях неопределённости.</p></div>
+    <p class="sg" data-t="sg">Признаки интеллектуальности</p>
+    <div class="pills" id="s13-pl"></div>
+    <div class="cmp" aria-live="polite">
+      <div class="c"><b data-t="cl">Обычный регулятор</b><span id="s13-c"></span></div>
+      <div class="i"><b data-t="il">Интеллектуальная система</b><span id="s13-i"></span></div>
+    </div>
+  </div>
+
+  <div class="sim">
+    <h3 data-t="sh">Тот же манипулятор: масса груза выросла</h3>
+    <canvas id="s13-cv" width="640" height="290" role="img" data-t-attr="aria-label:sh"></canvas>
+    <div class="sl"><span data-t="sl">Масса груза после смены: ×</span><input type="range" id="s13-m" min="1" max="4" step="0.5" value="2.5" data-t-attr="aria-label:sl"><b id="s13-mv">2,5</b></div>
+    <div class="lg"><span><i style="background:#154479"></i><span data-t="lg1">Обычный ПИД (коэффициенты фиксированы)</span></span>
+      <span><i style="background:#2a8466"></i><span data-t="lg2">Интеллектуальная система (адаптация)</span></span>
+      <span><i style="background:#d98a0b"></i><span data-t="lg3">Уставка</span></span></div>
+    <p class="mt" id="s13-mt"></p>
+    <p class="nt" data-t="nt">Упрощённая модель: адаптация масштабирует коэффициенты по оценке массы. Реальные интеллектуальные методы рассмотрим на следующих слайдах.</p>
+  </div>
+</div>
+
+<script>
+I18N.add('s13', {
+  ru: {
+    tag:'Слайд 13', title:'Понятие интеллектуальной системы управления',
+    def:'Интеллектуальная система управления — система, которая воспринимает обстановку, накапливает знания, обучается и принимает решения для достижения цели в условиях неопределённости.',
+    sg:'Признаки интеллектуальности', cl:'Обычный регулятор', il:'Интеллектуальная система',
+    p1:'Восприятие', p2:'Знания и модель', p3:'Адаптация и обучение', p4:'Принятие решений', p5:'Неопределённость',
+    c1:'Измеряет заранее заданные сигналы датчиков.', i1:'Объединяет разные данные (в том числе зрение и звук) и оценивает ситуацию.',
+    c2:'Жёсткая модель и настройки, заданные при наладке.', i2:'Хранит знания (правила, данные) и уточняет модель в работе.',
+    c3:'Параметры меняет человек.', i3:'Подстраивает параметры и учится на опыте.',
+    c4:'Жёсткий алгоритм «если — то» или формула.', i4:'Выбирает из вариантов, рассуждает, планирует.',
+    c5:'Качество падает при изменении условий.', i5:'Сохраняет работоспособность при неполных и неточных данных.',
+    sh:'Тот же манипулятор: масса груза выросла', sl:'Масса груза после смены: ×',
+    lg1:'Обычный ПИД (коэффициенты фиксированы)', lg2:'Интеллектуальная система (адаптация)', lg3:'Уставка',
+    chg:'смена массы', tm:'время, с', mt:'Время установления после смены (±0,05): ПИД — {a}, интеллектуальная система — {b}', gt:'более 5 с', s:'с',
+    nt:'Упрощённая модель: адаптация масштабирует коэффициенты по оценке массы. Реальные интеллектуальные методы рассмотрим на следующих слайдах.'
+  },
+  uz: {
+    tag:'Slayd 13', title:'Intellektual boshqaruv tizimi tushunchasi',
+    def:'Intellektual boshqaruv tizimi — vaziyatni idrok etadigan, bilimlarni toʻplaydigan, oʻrganadigan va noaniqlik sharoitida maqsadga erishish uchun qaror qabul qiladigan tizim.',
+    sg:'Intellektuallik belgilari', cl:'Oddiy rostlagich', il:'Intellektual tizim',
+    p1:'Idrok etish', p2:'Bilim va model', p3:'Moslashish va oʻrganish', p4:'Qaror qabul qilish', p5:'Noaniqlik',
+    c1:'Datchiklarning oldindan belgilangan signallarini oʻlchaydi.', i1:'Turli maʼlumotlarni (jumladan, koʻrish va ovozni) birlashtiradi va vaziyatni baholaydi.',
+    c2:'Sozlash vaqtida berilgan qatʼiy model va sozlamalar.', i2:'Bilimlarni (qoidalar, maʼlumotlar) saqlaydi va ish jarayonida modelni aniqlashtiradi.',
+    c3:'Parametrlarni inson oʻzgartiradi.', i3:'Parametrlarni moslashtiradi va tajribadan oʻrganadi.',
+    c4:'Qatʼiy «agar — u holda» algoritmi yoki formula.', i4:'Variantlardan tanlaydi, mulohaza yuritadi, rejalashtiradi.',
+    c5:'Sharoit oʻzgarganda sifati yomonlashadi.', i5:'Toʻliq boʻlmagan va noaniq maʼlumotlarda ham ishlashni saqlaydi.',
+    sh:'Xuddi shu manipulyator: yuk massasi oshdi', sl:'Almashgandan keyingi yuk massasi: ×',
+    lg1:'Oddiy PID (koeffitsiyentlar qatʼiy)', lg2:'Intellektual tizim (moslashuv)', lg3:'Ustavka',
+    chg:'massa oʻzgarishi', tm:'vaqt, s', mt:'Oʻzgarishdan keyin oʻrnatilish vaqti (±0,05): PID — {a}, intellektual tizim — {b}', gt:'5 s dan ortiq', s:'s',
+    nt:'Soddalashtirilgan model: moslashuv koeffitsiyentlarni massa bahosi boʻyicha masshtablaydi. Haqiqiy intellektual usullarni keyingi slaydlarda koʻramiz.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s13', k);
+  const KP = 40, KI = 10, KD = 6, K = 4, C = 1.2, DT = 0.005, TEND = 15, TCH = 5;
+  let sel = 3;
+
+  // --- признаки ---
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement('button'); b.className = 'pl'; b.dataset.p = i;
+    b.onclick = () => { sel = i; render(); };
+    $('s13-pl').appendChild(b);
+  }
+
+  // --- модель манипулятора: ПИД с фиксированными или масштабируемыми коэффициентами ---
+  const ref = t => t < 5 ? 1 : t < 10 ? 0.4 : 1;
+  function sim(M, adaptive) {
+    let y = 0, v = 0, I = 0; const out = [];
+    for (let i = 0; i <= TEND / DT; i++) {
+      const t = i * DT, m = t < TCH ? 1 : M, g = adaptive && t >= TCH ? M : 1;
+      const e = ref(t) - y; I = Math.max(-5, Math.min(5, I + e * DT));
+      let u = g * (KP * e + KI * I - KD * v); u = Math.max(-200 * g, Math.min(200 * g, u));
+      v += (u - C * v - K * y) / m * DT; y += v * DT;
+      out.push(y);
+    }
+    return out;
+  }
+  function settle(arr) {                                  // время установления после смены к уставке 0,4
+    let last = 0;
+    for (let i = TCH / DT; i < 10 / DT; i++) if (Math.abs(arr[i] - 0.4) > 0.05) last = i * DT + DT - TCH;
+    return last >= 5 - 0.01 ? null : last;
+  }
+  const fmtT = x => x === null ? T('gt') : x.toLocaleString('ru-RU', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' ' + T('s');
+
+  function draw(M) {
+    const cv = $('s13-cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height, L = 38, R = 10, Tp = 14, B = 28;
+    const X = t => L + t / TEND * (W - L - R), Y = v => H - B - (v + 0.1) / 1.7 * (H - Tp - B);
+    g.clearRect(0, 0, W, H); g.font = '13px "Segoe UI",Arial,sans-serif'; g.lineWidth = 1;
+    g.strokeStyle = '#cbd5dd'; g.fillStyle = '#5b6b78';
+    [0, 0.5, 1, 1.5].forEach(v => { g.beginPath(); g.moveTo(L, Y(v)); g.lineTo(W - R, Y(v)); g.stroke(); g.fillText(v, 8, Y(v) + 4); });
+    for (let t = 0; t <= TEND; t += 2) g.fillText(t, X(t) - 4, H - B + 15);
+    g.fillText(T('tm'), W - 70, H - 4);
+    g.setLineDash([5, 5]); g.strokeStyle = '#5b6b78'; g.beginPath(); g.moveTo(X(TCH), Tp); g.lineTo(X(TCH), H - B); g.stroke();
+    g.fillText(T('chg'), X(TCH) + 6, Tp + 12);
+    g.setLineDash([]); g.strokeStyle = '#d98a0b'; g.lineWidth = 2; g.beginPath();
+    for (let t = 0; t <= TEND; t += 0.05) { const x = X(t), y = Y(ref(t)); t ? (g.lineTo(x, Y(ref(t - 0.05))), g.lineTo(x, y)) : g.moveTo(x, y); }
+    g.stroke();
+    [[sim(M, false), '#154479'], [sim(M, true), '#2a8466']].forEach(([arr, col]) => {
+      g.strokeStyle = col; g.lineWidth = 3; g.beginPath();
+      arr.forEach((v, i) => { if (i % 4) return; const x = X(i * DT), y = Y(Math.max(-0.1, Math.min(1.6, v))); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+      g.stroke();
+    });
+  }
+
+  function render() {
+    const M = +$('s13-m').value;
+    $('s13-mv').textContent = M.toLocaleString('ru-RU');
+    document.querySelectorAll('#s13 .pl').forEach(b => { b.textContent = T('p' + b.dataset.p); b.setAttribute('aria-pressed', +b.dataset.p === sel); });
+    $('s13-c').textContent = T('c' + sel); $('s13-i').textContent = T('i' + sel);
+    draw(M);
+    $('s13-mt').textContent = T('mt').replace('{a}', fmtT(settle(sim(M, false)))).replace('{b}', fmtT(settle(sim(M, true))));
+  }
+  $('s13-m').addEventListener('input', render);
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

@@ -1,0 +1,148 @@
+<!-- ===== Слайд 17. Экспертные системы (RU / UZ) ===== -->
+<style>
+  #s17 .grid{display:grid;grid-template-columns:400px 1fr;gap:22px;margin-top:2px}
+  #s17 .ar{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:8px;padding:6px 12px;margin:0 0 7px}
+  #s17 .ar b{display:block;font-size:16px}
+  #s17 .ar span{font-size:14px;line-height:1.3;color:var(--mute)}
+  #s17 .pc{background:var(--paper);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.35;margin-top:4px}
+  #s17 .sim{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+  #s17 .sim h3{margin:0 0 6px;font-size:19px}
+  #s17 .lb{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:6px 0 4px}
+  #s17 .row{display:flex;flex-wrap:wrap;gap:6px}
+  #s17 .sc{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:5px 12px;border-radius:14px}
+  #s17 .sc:hover{background:var(--blue);color:#fff}
+  #s17 .ch{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:6px 12px;border-radius:8px;text-align:left}
+  #s17 .ch:hover{border-color:var(--blue)}
+  #s17 .ch[aria-pressed="true"]{background:#e3edf8;border-color:var(--blue);font-weight:600}
+  #s17 .ch[aria-pressed="true"]::before{content:"✓ "}
+  #s17 .two{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-top:6px}
+  #s17 .st{font-size:14px;line-height:1.35;padding:5px 9px;border-left:4px solid var(--blue);background:var(--paper);margin:0 0 5px;border-radius:0 6px 6px 0}
+  #s17 .st b{color:var(--blue)}
+  #s17 .cn{font-size:15px;font-weight:700;padding:5px 9px;border-radius:6px;margin:0 0 5px;background:#fff4de;border-left:4px solid var(--amber)}
+  #s17 .rc{font-size:15px;padding:5px 9px;border-radius:6px;margin:0 0 5px;background:#e7f3ee;border-left:4px solid #2a8466}
+  #s17 .rc.u{background:#fbe9e7;border-left-color:#b3382c;font-weight:700}
+  #s17 .em{font-size:14px;color:var(--mute);padding:6px 2px}
+  #s17 .box{min-height:170px}
+</style>
+
+<span class="tag" data-t="tag">Слайд 17</span>
+<h2 data-t="title">Экспертные системы</h2>
+
+<div class="grid">
+  <div>
+    <div class="ar"><div><b data-t="kb">База знаний</b><span data-t="kbd">правила «ЕСЛИ — ТО», собранные у экспертов</span></div></div>
+    <div class="ar"><div><b data-t="fb">База фактов</b><span data-t="fbd">текущие данные: симптомы, измерения</span></div></div>
+    <div class="ar"><div><b data-t="ie">Машина вывода</b><span data-t="ied">применяет правила к фактам и получает новые факты</span></div></div>
+    <div class="ar"><div><b data-t="ex">Объяснение</b><span data-t="exd">показывает, почему сделан вывод</span></div></div>
+    <div class="ar"><div><b data-t="ui">Интерфейс и инженер знаний</b><span data-t="uid">пользователь вводит факты, инженер знаний наполняет базу</span></div></div>
+    <p class="pc" data-t="pc">Плюс: решения объяснимы, опыт эксперта сохраняется. Минус: система сама не учится, базу правил трудно поддерживать.</p>
+  </div>
+
+  <div class="sim">
+    <h3 data-t="sh">Диагностика электропривода конвейера</h3>
+    <div class="lb" data-t="lbS">Сценарии</div>
+    <div class="row" id="s17-sc"></div>
+    <div class="lb" data-t="lbF">Симптомы (факты)</div>
+    <div class="row" id="s17-ft"></div>
+    <div class="two">
+      <div><div class="lb" data-t="lbC">Цепочка вывода</div><div class="box" id="s17-ch" aria-live="polite"></div></div>
+      <div><div class="lb" data-t="lbR">Заключение и рекомендации</div><div class="box" id="s17-rs" aria-live="polite"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+I18N.add('s17', {
+  ru: {
+    tag:'Слайд 17', title:'Экспертные системы',
+    kb:'База знаний', kbd:'правила «ЕСЛИ — ТО», собранные у экспертов', fb:'База фактов', fbd:'текущие данные: симптомы, измерения',
+    ie:'Машина вывода', ied:'применяет правила к фактам и получает новые факты', ex:'Объяснение', exd:'показывает, почему сделан вывод',
+    ui:'Интерфейс и инженер знаний', uid:'пользователь вводит факты, инженер знаний наполняет базу',
+    pc:'Плюс: решения объяснимы, опыт эксперта сохраняется. Минус: система сама не учится, базу правил трудно поддерживать.',
+    sh:'Диагностика электропривода конвейера', lbS:'Сценарии', lbF:'Симптомы (факты)', lbC:'Цепочка вывода', lbR:'Заключение и рекомендации',
+    sA:'Износ подшипника', sB:'Перегрузка', sC:'Не запускается, гудит', sD:'Срочный случай', sX:'Очистить',
+    f_no_start:'Двигатель не запускается', f_hum:'Двигатель гудит', f_hot:'Перегрев корпуса', f_vib:'Повышенная вибрация', f_oc:'Авария по току на преобразователе', f_noise:'Шум подшипника', f_nopower:'Нет напряжения питания',
+    k_no_start:'двигатель не запускается', k_hum:'двигатель гудит', k_hot:'перегрев корпуса', k_vib:'повышенная вибрация', k_oc:'авария по току', k_noise:'шум подшипника', k_nopower:'нет питания',
+    k_mech_block:'механическая блокировка', k_overload:'перегрузка привода', k_bearing:'износ подшипника', k_supply:'неисправность питания', k_urgent:'срочно: риск отказа',
+    c_mech_block:'Механическая блокировка (заклинивание)', c_overload:'Перегрузка привода', c_bearing:'Износ подшипника', c_supply:'Неисправность питания', c_urgent:'Срочно: риск отказа привода',
+    r_mech_block:'Остановить привод и проверить механизм на заклинивание', r_overload:'Снизить нагрузку, проверить уставку тока и охлаждение', r_bearing:'Заменить подшипник, проверить смазку и центровку',
+    r_supply:'Проверить автомат, контактор и напряжение питания', r_urgent:'Немедленно остановить привод до ремонта',
+    IF:'ЕСЛИ', AND:'И', THEN:'ТО', step:'Шаг', empty:'Отметьте симптомы или выберите сценарий.', none:'Недостаточно фактов для вывода.'
+  },
+  uz: {
+    tag:'Slayd 17', title:'Ekspert tizimlar',
+    kb:'Bilimlar bazasi', kbd:'ekspertlardan yigʻilgan «AGAR — U HOLDA» qoidalari', fb:'Faktlar bazasi', fbd:'joriy maʼlumotlar: simptomlar, oʻlchovlar',
+    ie:'Xulosa chiqarish mexanizmi', ied:'qoidalarni faktlarga qoʻllab, yangi faktlar hosil qiladi', ex:'Tushuntirish', exd:'xulosa nima uchun qilinganini koʻrsatadi',
+    ui:'Interfeys va bilim muhandisi', uid:'foydalanuvchi faktlarni kiritadi, bilim muhandisi bazani toʻldiradi',
+    pc:'Afzallik: qarorlar tushuntiriladi, ekspert tajribasi saqlanadi. Kamchilik: tizim oʻzi oʻrganmaydi, qoidalar bazasini yuritish qiyin.',
+    sh:'Konveyer elektr yuritmasi diagnostikasi', lbS:'Stsenariylar', lbF:'Simptomlar (faktlar)', lbC:'Xulosa zanjiri', lbR:'Xulosa va tavsiyalar',
+    sA:'Podshipnik yeyilishi', sB:'Ortiqcha yuklanish', sC:'Ishga tushmaydi, gumburlaydi', sD:'Shoshilinch holat', sX:'Tozalash',
+    f_no_start:'Dvigatel ishga tushmaydi', f_hum:'Dvigatel gumburlaydi', f_hot:'Korpus qizib ketgan', f_vib:'Tebranish oshgan', f_oc:'Oʻzgartirgichda tok avariyasi', f_noise:'Podshipnik shovqini', f_nopower:'Taʼminot kuchlanishi yoʻq',
+    k_no_start:'dvigatel ishga tushmaydi', k_hum:'dvigatel gumburlaydi', k_hot:'korpus qizigan', k_vib:'tebranish oshgan', k_oc:'tok avariyasi', k_noise:'podshipnik shovqini', k_nopower:'taʼminot yoʻq',
+    k_mech_block:'mexanik blokirovka', k_overload:'yuritma ortiqcha yuklanishi', k_bearing:'podshipnik yeyilishi', k_supply:'taʼminot nosozligi', k_urgent:'shoshilinch: ishdan chiqish xavfi',
+    c_mech_block:'Mexanik blokirovka (qisilib qolish)', c_overload:'Yuritmaning ortiqcha yuklanishi', c_bearing:'Podshipnik yeyilishi', c_supply:'Taʼminot nosozligi', c_urgent:'Shoshilinch: yuritma ishdan chiqish xavfi',
+    r_mech_block:'Yuritmani toʻxtating va mexanizmni qisilib qolishga tekshiring', r_overload:'Yuklamani kamaytiring, tok ustavkasi va sovitishni tekshiring', r_bearing:'Podshipnikni almashtiring, moylash va markazlashni tekshiring',
+    r_supply:'Avtomat, kontaktor va taʼminot kuchlanishini tekshiring', r_urgent:'Taʼmirgacha yuritmani darhol toʻxtating',
+    IF:'AGAR', AND:'VA', THEN:'U HOLDA', step:'Qadam', empty:'Simptomlarni belgilang yoki stsenariyni tanlang.', none:'Xulosa uchun faktlar yetarli emas.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s17', k);
+  const SYM = ['no_start', 'hum', 'hot', 'vib', 'oc', 'noise', 'nopower'];
+  const RULES = [                                                  // база знаний: [условия] → вывод
+    [['no_start', 'hum'], 'mech_block'], [['hot', 'oc'], 'overload'], [['vib', 'noise'], 'bearing'], [['no_start', 'nopower'], 'supply'],
+    [['bearing', 'hot'], 'urgent'],
+    [['mech_block'], 'r_mech_block'], [['overload'], 'r_overload'], [['bearing'], 'r_bearing'], [['supply'], 'r_supply'], [['urgent'], 'r_urgent']
+  ];
+  const SCEN = { sA: ['vib', 'noise'], sB: ['hot', 'oc'], sC: ['no_start', 'hum'], sD: ['vib', 'noise', 'hot'] };
+  const facts = new Set();
+
+  // кнопки сценариев и симптомов
+  Object.keys(SCEN).concat('sX').forEach(k => {
+    const b = document.createElement('button'); b.className = 'sc'; b.dataset.k = k;
+    b.onclick = () => { facts.clear(); (SCEN[k] || []).forEach(f => facts.add(f)); render(); };
+    $('s17-sc').appendChild(b);
+  });
+  SYM.forEach(s => {
+    const b = document.createElement('button'); b.className = 'ch'; b.dataset.s = s;
+    b.onclick = () => { facts.has(s) ? facts.delete(s) : facts.add(s); render(); };
+    $('s17-ft').appendChild(b);
+  });
+
+  // машина вывода: прямая цепочка рассуждений
+  function infer() {
+    const known = new Set(facts), steps = [];
+    let changed = true;
+    while (changed) {
+      changed = false;
+      RULES.forEach(([cond, res], i) => {
+        if (!known.has(res) && cond.every(c => known.has(c))) { known.add(res); steps.push({ n: i + 1, cond, res }); changed = true; }
+      });
+    }
+    return steps;
+  }
+  const nm = k => T('k_' + k) || T('r_' + k) || k;
+
+  function render() {
+    document.querySelectorAll('#s17 .sc').forEach(b => b.textContent = T(b.dataset.k));
+    document.querySelectorAll('#s17 .ch').forEach(b => { b.textContent = T('f_' + b.dataset.s); b.setAttribute('aria-pressed', facts.has(b.dataset.s)); });
+    const steps = infer();
+    let h = '';
+    if (!facts.size) h = '<div class="em">' + T('empty') + '</div>';
+    else if (!steps.length) h = '<div class="em">' + T('none') + '</div>';
+    else steps.forEach((s, i) => {
+      const rec = s.res.indexOf('r_') === 0;
+      h += '<div class="st"><b>' + T('step') + ' ' + (i + 1) + ' · R' + s.n + ':</b> ' + T('IF') + ' ' + s.cond.map(c => nm(c)).join(' ' + T('AND') + ' ') + ', ' + T('THEN') + ' ' + (rec ? T('r_' + s.res.slice(2)) : nm(s.res)) + '</div>';
+    });
+    $('s17-ch').innerHTML = h;
+    let r = '';
+    steps.filter(s => s.res.indexOf('r_') !== 0).forEach(s => r += '<div class="cn">' + T('c_' + s.res) + '</div>');
+    steps.filter(s => s.res.indexOf('r_') === 0).forEach(s => r += '<div class="rc' + (s.res === 'r_urgent' ? ' u' : '') + '">→ ' + T(s.res) + '</div>');
+    $('s17-rs').innerHTML = r || '<div class="em">—</div>';
+  }
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

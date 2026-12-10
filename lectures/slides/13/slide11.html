@@ -1,0 +1,182 @@
+<!-- ===== Слайд 11. Информационные потоки между уровнями (RU / UZ) ===== -->
+<style>
+  #s11 .grid{display:grid;grid-template-columns:380px 1fr;gap:24px;margin-top:2px}
+  #s11 .lvb{fill:var(--c);}
+  #s11 .lt{font-family:var(--font);font-size:15px;font-weight:700;fill:#fff;text-anchor:middle;pointer-events:none}
+  #s11 .ifc{cursor:pointer;outline:none}
+  #s11 .ifc rect.hit{fill:transparent;stroke:transparent;stroke-width:3;rx:8}
+  #s11 .ifc:hover rect.hit{fill:rgba(31,95,168,.08)}
+  #s11 .ifc.sel rect.hit{fill:rgba(31,95,168,.12);stroke:#14212b}
+  #s11 .ifc:focus-visible rect.hit{stroke:var(--amber)}
+  #s11 .ar{stroke-width:3;fill:none}
+  #s11 .ar.dn{stroke:#1f5fa8}
+  #s11 .ar.up{stroke:#d98a0b}
+  #s11 .al{font-family:var(--font);font-size:12px;fill:var(--mute);text-anchor:middle}
+  #s11 #s11-pk{opacity:0;transition:transform .7s ease,opacity .2s}
+  #s11 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 18px;margin:0 0 12px}
+  #s11 .card h3{margin:0 0 6px;font-size:19px}
+  #s11 .card .f{display:grid;grid-template-columns:150px 1fr;gap:2px 12px;font-size:16px;line-height:1.35;margin:0 0 3px}
+  #s11 .card .f b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding-top:2px}
+  #s11 .card .f b.dn{color:#1f5fa8}
+  #s11 .card .f b.up{color:#b7740a}
+  #s11 .card .f b.n{color:var(--mute)}
+  #s11 .msgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  #s11 .mb{font:inherit;font-size:15px;text-align:left;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:7px 10px;line-height:1.25}
+  #s11 .mb:hover{border-color:var(--blue)}
+  #s11 .mb.on{border-color:var(--blue);background:#e3edf8}
+  #s11 .mb small{display:block;color:var(--mute);font-size:13px}
+  #s11 .log{min-height:112px;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
+  #s11 .log div{padding:2px 0;border-bottom:1px dashed var(--line)}
+  #s11 .log .tot{font-weight:700;color:var(--blue);font-size:17px;border:0;padding-top:5px}
+  #s11 .log .nt{color:var(--mute);border:0;font-size:14px}
+  @media (prefers-reduced-motion:reduce){#s11 #s11-pk{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 11</span>
+<h2 data-t="title">Информационные потоки между уровнями</h2>
+
+<div class="grid">
+  <div>
+    <svg id="s11-svg" viewBox="0 0 380 428" role="img" data-t-attr="aria-label:alt" aria-label="Схема информационных потоков между пятью уровнями" style="width:100%;height:auto;display:block"></svg>
+  </div>
+
+  <div>
+    <div class="card" aria-live="polite">
+      <h3 id="s11-h"></h3>
+      <div class="f"><b class="dn" data-t="dn">Вниз ↓</b><span id="s11-d"></span></div>
+      <div class="f"><b class="up" data-t="up">Вверх ↑</b><span id="s11-u"></span></div>
+      <div class="f"><b class="n" data-t="pr">Протоколы</b><span id="s11-p"></span></div>
+      <div class="f"><b class="n" data-t="fr">Частота обмена</b><span id="s11-f"></span></div>
+    </div>
+    <div class="card">
+      <h3 data-t="dh">Отправьте сообщение по уровням</h3>
+      <div class="msgs" id="s11-msgs"></div>
+      <div class="log" id="s11-log" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+I18N.add('s11', {
+  ru: {
+    tag:'Слайд 11', title:'Информационные потоки между уровнями', alt:'Схема информационных потоков между пятью уровнями',
+    L5:'Стратегический (ERP)', L4:'Производственный (MES)', L3:'Диспетчерский (SCADA)', L2:'Локальное управление (ПЛК)', L1:'Полевой уровень',
+    ifc:'Интерфейс', dn:'Вниз ↓', up:'Вверх ↑', pr:'Протоколы', fr:'Частота обмена',
+    i1d:'команды на приводы и клапаны (дискретные и аналоговые)', i1u:'измерения датчиков, обратная связь по положению', i1p:'4–20 мА, 24 В, PROFIBUS, IO-Link, CAN', i1f:'миллисекунды',
+    i2d:'уставки, команды оператора, режимы', i2u:'состояние оборудования, технологические переменные, аварии', i2p:'Modbus TCP, PROFINET, OPC UA', i2f:'0,1–1 с',
+    i3d:'рецепты, задания на партию', i3u:'ход партии, архивные данные, события', i3p:'OPC UA, SQL, веб-сервисы', i3f:'секунды — минуты',
+    i4d:'производственный план, заказы, нормативы', i4u:'факт выпуска, брак, простои, расход сырья', i4p:'веб-сервисы (REST), обмен файлами и сообщениями, SQL', i4f:'минуты — часы',
+    dh:'Отправьте сообщение по уровням',
+    m1:'Заказ на партию', m1r:'ERP → ПЛК ↓', m2:'Уставка скорости', m2r:'SCADA → полевой ↓', m3:'Авария: перегрев двигателя', m3r:'полевой → MES ↑', m4:'Выпуск за смену', m4r:'ПЛК → ERP ↑',
+    n1:'Для планирования минуты — нормально: заказ не требует мгновенного исполнения.',
+    n2:'Оператор меняет задание на SCADA: до полевого уровня оно доходит за доли секунды.',
+    n3:'Остановку двигателя выполняет ПЛК за миллисекунды, не дожидаясь верхних уровней: наверх уходит только сообщение.',
+    n4:'Данные обобщаются на каждом уровне: чем выше, тем реже и агрегированнее обмен.',
+    ms:'мс', s:'с', min:'мин', tot:'Итого', hint:'Выберите сообщение, чтобы увидеть путь и время доставки.'
+  },
+  uz: {
+    tag:'Slayd 11', title:'Darajalar oʻrtasidagi axborot oqimlari', alt:'Besh daraja oʻrtasidagi axborot oqimlari sxemasi',
+    L5:'Strategik (ERP)', L4:'Ishlab chiqarish (MES)', L3:'Dispetcherlik (SCADA)', L2:'Lokal boshqaruv (PLK)', L1:'Dala darajasi',
+    ifc:'Interfeys', dn:'Pastga ↓', up:'Yuqoriga ↑', pr:'Protokollar', fr:'Almashinuv chastotasi',
+    i1d:'yuritma va klapanlarga buyruqlar (diskret va analog)', i1u:'datchik oʻlchovlari, holat boʻyicha teskari aloqa', i1p:'4–20 mA, 24 V, PROFIBUS, IO-Link, CAN', i1f:'millisekundlar',
+    i2d:'ustavkalar, operator buyruqlari, rejimlar', i2u:'uskuna holati, texnologik oʻzgaruvchilar, avariyalar', i2p:'Modbus TCP, PROFINET, OPC UA', i2f:'0,1–1 s',
+    i3d:'retseptlar, partiya topshiriqlari', i3u:'partiya borishi, arxiv maʼlumotlari, hodisalar', i3p:'OPC UA, SQL, veb-xizmatlar', i3f:'soniyalar — daqiqalar',
+    i4d:'ishlab chiqarish rejasi, buyurtmalar, meʼyorlar', i4u:'ishlab chiqarish fakti, brak, toʻxtashlar, xomashyo sarfi', i4p:'veb-xizmatlar (REST), fayl va xabar almashinuvi, SQL', i4f:'daqiqalar — soatlar',
+    dh:'Xabarni darajalar boʻylab yuboring',
+    m1:'Partiyaga buyurtma', m1r:'ERP → PLK ↓', m2:'Tezlik ustavkasi', m2r:'SCADA → dala ↓', m3:'Avariya: dvigatel qizib ketishi', m3r:'dala → MES ↑', m4:'Smena ishlab chiqarishi', m4r:'PLK → ERP ↑',
+    n1:'Rejalashtirish uchun daqiqalar normal: buyurtma bir zumda bajarilishini talab qilmaydi.',
+    n2:'Operator SCADA da topshiriqni oʻzgartiradi: u dala darajasiga soniyaning ulushlarida yetib boradi.',
+    n3:'Dvigatelni PLK millisekundlarda oʻzi toʻxtatadi, yuqori darajalarni kutmaydi: yuqoriga faqat xabar ketadi.',
+    n4:'Maʼlumotlar har bir darajada umumlashadi: daraja qanchalik yuqori boʻlsa, almashinuv shunchalik siyrak va jamlangan.',
+    ms:'ms', s:'s', min:'daq', tot:'Jami', hint:'Yetkazib berish yoʻli va vaqtini koʻrish uchun xabarni tanlang.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s11', k);
+  const NS = 'http://www.w3.org/2000/svg';
+  const COL = { 5: '#154479', 4: '#1f5fa8', 3: '#2a7aa0', 2: '#2a8466', 1: '#b7740a' };
+  const BY = l => 8 + (5 - l) * 90;                       // верх блока уровня l
+  const CY = l => BY(l) + 26;                              // центр блока
+  const LAT = { 1: 0.001, 2: 0.5, 3: 30, 4: 900 };         // условная задержка интерфейса i (между уровнями i и i+1), с
+  const MSG = { 1: [5, 2], 2: [3, 1], 3: [1, 4], 4: [2, 5] };  // сообщение: [откуда, куда]
+  let ifcSel = 2, msgSel = 0, hops = [], done = false, timers = [];
+
+  // --- схема ---
+  let s = '';
+  for (let l = 5; l >= 1; l--)
+    s += '<rect class="lvb" x="40" y="' + BY(l) + '" width="300" height="52" rx="8" style="--c:' + COL[l] + '"/><text class="lt" x="190" y="' + (BY(l) + 31) + '" id="s11-lt' + l + '"></text>';
+  for (let i = 1; i <= 4; i++) {
+    const y1 = BY(i + 1) + 52, y2 = BY(i);
+    s += '<g class="ifc" data-i="' + i + '" tabindex="0" role="button"><rect class="hit" x="48" y="' + (y1 + 2) + '" width="284" height="' + (y2 - y1 - 4) + '"/>' +
+         '<path class="ar dn" d="M120 ' + (y1 + 4) + ' V' + (y2 - 5) + '" marker-end="url(#s11-a)"/>' +
+         '<path class="ar up" d="M220 ' + (y2 - 4) + ' V' + (y1 + 5) + '" marker-end="url(#s11-b)"/></g>';
+  }
+  s += '<g id="s11-pk" style="transform:translate(120px,' + CY(5) + 'px)"><circle r="11" fill="#b3382c" stroke="#fff" stroke-width="2"/></g>';
+  $('s11-svg').innerHTML = '<defs><marker id="s11-a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f5fa8"/></marker>' +
+    '<marker id="s11-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d98a0b"/></marker></defs>' + s;
+
+  // --- кнопки сообщений ---
+  for (let k = 1; k <= 4; k++) {
+    const b = document.createElement('button'); b.className = 'mb'; b.dataset.m = k;
+    b.innerHTML = '<span></span><small></small>';
+    b.onclick = () => send(k);
+    $('s11-msgs').appendChild(b);
+  }
+
+  const fmt = sec => {
+    if (sec < 1) return Math.round(sec * 1000) + ' ' + T('ms');
+    if (sec < 60) return (Math.round(sec * 10) / 10).toLocaleString('ru-RU') + ' ' + T('s');
+    return (Math.round(sec / 60 * 10) / 10).toLocaleString('ru-RU') + ' ' + T('min');
+  };
+
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+  function send(k) {
+    clearTimers(); msgSel = k; hops = []; done = false;
+    const [from, to] = MSG[k], dir = to > from ? 1 : -1, px = dir > 0 ? 220 : 120;
+    const pk = $('s11-pk');
+    pk.style.transition = 'none'; pk.style.opacity = 1; pk.style.transform = 'translate(' + px + 'px,' + CY(from) + 'px)';
+    void pk.getBoundingClientRect(); pk.style.transition = '';
+    let cum = 0, lvl = from, n = 0;
+    while (lvl !== to) {
+      const nxt = lvl + dir, lat = LAT[Math.min(lvl, nxt)]; cum += lat; n++;
+      const rec = { from: lvl, to: nxt, lat, cum }, target = nxt;
+      timers.push(setTimeout(() => { pk.style.transform = 'translate(' + px + 'px,' + CY(target) + 'px)'; }, n * 900 - 800));
+      timers.push(setTimeout(() => { hops.push(rec); render(); }, n * 900));
+      lvl = nxt;
+    }
+    timers.push(setTimeout(() => { done = true; render(); }, n * 900 + 100));
+    render();
+  }
+
+  function render() {
+    for (let l = 1; l <= 5; l++) $('s11-lt' + l).textContent = T('L' + l);
+    document.querySelectorAll('#s11 .ifc').forEach(g => g.classList.toggle('sel', +g.dataset.i === ifcSel));
+    const i = ifcSel;
+    $('s11-h').textContent = T('ifc') + ': ' + T('L' + i) + ' ↔ ' + T('L' + (i + 1));
+    $('s11-d').textContent = T('i' + i + 'd'); $('s11-u').textContent = T('i' + i + 'u');
+    $('s11-p').textContent = T('i' + i + 'p'); $('s11-f').textContent = T('i' + i + 'f');
+    document.querySelectorAll('#s11 .mb').forEach(b => {
+      const k = +b.dataset.m; b.classList.toggle('on', k === msgSel);
+      b.firstChild.textContent = T('m' + k); b.lastChild.textContent = T('m' + k + 'r');
+    });
+    let h = '';
+    if (!msgSel) h = '<div class="nt">' + T('hint') + '</div>';
+    else {
+      hops.forEach(r => { h += '<div>' + T('L' + r.from) + ' → ' + T('L' + r.to) + ': ' + fmt(r.lat) + '  (Σ ' + fmt(r.cum) + ')</div>'; });
+      if (done) h += '<div class="tot">' + T('tot') + ': ' + fmt(hops[hops.length - 1].cum) + '</div><div class="nt">' + T('n' + msgSel) + '</div>';
+    }
+    $('s11-log').innerHTML = h;
+  }
+
+  document.querySelectorAll('#s11 .ifc').forEach(g => {
+    g.addEventListener('click', () => { ifcSel = +g.dataset.i; render(); });
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); ifcSel = +g.dataset.i; render(); } });
+  });
+  document.addEventListener('langchange', render);
+  document.addEventListener('slidechange', e => { if (e.detail.n !== 11) { clearTimers(); hops = []; done = false; msgSel = 0; $('s11-pk').style.opacity = 0; render(); } });
+  render();
+})();
+</script>

@@ -1,0 +1,165 @@
+<!-- ===== Слайд 21. Интеграция ИИ в мехатронные системы (RU / UZ) ===== -->
+<style>
+  #s21 .grid{display:grid;grid-template-columns:560px 1fr;gap:20px;margin-top:2px}
+  #s21 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+  #s21 .ch{font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:4px 10px;border-radius:14px}
+  #s21 .ch:hover{border-color:var(--blue)}
+  #s21 .ch[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  #s21 svg{width:100%;height:auto;display:block}
+  #s21 .lv{cursor:pointer;outline:none}
+  #s21 .lv polygon{stroke:transparent;stroke-width:4;transition:filter .15s}
+  #s21 .lv:hover polygon,#s21 .lv:focus polygon{filter:brightness(1.15)}
+  #s21 .lv.sel polygon{stroke:#14212b}
+  #s21 .lv:focus-visible polygon{stroke:var(--amber)}
+  #s21 .lt{font-family:var(--font);font-size:15px;font-weight:700;fill:#fff;text-anchor:middle;pointer-events:none}
+  #s21 .mk{cursor:pointer;transition:opacity .2s}
+  #s21 .mk text{font-family:var(--font);font-size:11px;font-weight:700;text-anchor:middle;pointer-events:none}
+  #s21 .lg{font-size:12px;color:var(--mute);margin:4px 0 0}
+  #s21 .lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 8px;vertical-align:-1px}
+  #s21 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:0 0 10px}
+  #s21 .card h3{margin:0 0 6px;font-size:18px;color:var(--blue)}
+  #s21 .card p{margin:0 0 6px;font-size:14px;line-height:1.35}
+  #s21 .card b.l{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+  #s21 .pills{display:flex;flex-wrap:wrap;gap:5px}
+  #s21 .pl{font:inherit;font-size:12.5px;cursor:pointer;border-radius:12px;padding:3px 10px;border:1px solid}
+  #s21 .pl.g{background:#e7f3ee;border-color:#2a8466;color:#1d6b50}
+  #s21 .pl.a{background:#fff4de;border-color:#d98a0b;color:#8a5600}
+  #s21 .pl.n{background:#eef1f4;border-color:#b6c0c8;color:#5b6b78}
+  #s21 .pl:hover{filter:brightness(.95)}
+  #s21 .sf h3{color:var(--ink);font-size:16px}
+  #s21 .sr{display:flex;align-items:center;gap:10px;font-size:13px;margin:0 0 6px}
+  #s21 .sr input{flex:1}
+  #s21 .sr b{color:var(--blue);min-width:34px;text-align:right}
+  #s21 .bt{font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:4px 10px;border-radius:8px}
+  #s21 .bt[aria-pressed="true"]{background:#b3382c;border-color:#b3382c;color:#fff}
+  #s21 .br{position:relative;height:16px;background:var(--line);border-radius:8px;margin:2px 0 8px}
+  #s21 .br i{display:block;height:100%;border-radius:8px;transition:width .15s}
+  #s21 .br u{position:absolute;top:-4px;bottom:-4px;width:3px;background:#b3382c;transition:left .15s}
+  #s21 .bl{font-size:12px;color:var(--mute);margin:0}
+  #s21 .st{font-size:14px;font-weight:700;margin:2px 0 4px}
+  #s21 .st.c{color:#b3382c}
+  #s21 .st.o{color:#2a8466}
+  @media (prefers-reduced-motion:reduce){#s21 .br i,#s21 .br u,#s21 .mk{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 21</span>
+<h2 data-t="title">Интеграция искусственного интеллекта в мехатронные системы</h2>
+
+<div class="grid">
+  <div>
+    <div class="chips" id="s21-ch"></div>
+    <svg id="s21-svg" viewBox="0 0 600 322" role="img" data-t-attr="aria-label:alt" aria-label="Пирамида уровней управления с методами ИИ"></svg>
+    <p class="lg"><span data-t="lgT">Уместность метода:</span><i style="background:#2a8466"></i><span data-t="lg2">уместно</span><i style="background:#d98a0b"></i><span data-t="lg1">с оговорками</span><i style="background:#c9d1d8"></i><span data-t="lg0">не рекомендуется</span></p>
+  </div>
+
+  <div>
+    <div class="card" aria-live="polite"><h3 id="s21-h"></h3>
+      <p><b class="l" data-t="lT">Типичные задачи ИИ</b><span id="s21-t"></span></p>
+      <p><b class="l" data-t="lC">Требования и ограничения</b><span id="s21-c"></span></p>
+      <p><b class="l" data-t="lM">Методы на этом уровне (клик — перейти к слайду)</b></p><div class="pills" id="s21-p"></div></div>
+    <div class="card sf"><h3 data-t="sh">Безопасный слой: ИИ предлагает, классический контроллер ограничивает</h3>
+      <div class="sr"><span data-t="cmd">Команда ИИ, м/с</span><input type="range" id="s21-v" min="0" max="2.5" step="0.1" value="1.8" data-t-attr="aria-label:cmd"><b id="s21-vv"></b>
+        <button class="bt" id="s21-hm" aria-pressed="false" data-t="hum">Человек в зоне робота</button></div>
+      <p class="bl"><span data-t="ap">Скорость на приводе</span> <span style="color:#b3382c">| <span data-t="lim">предел безопасности</span>: <b id="s21-lv" style="color:#b3382c"></b></span></p>
+      <div class="br"><i id="s21-bar" style="background:#2a8466"></i><u id="s21-lm"></u></div>
+      <p class="st" id="s21-s"></p>
+      <p class="bl" data-t="nt">Предел задаёт классическая логика: ИИ не может его обойти.</p></div>
+  </div>
+</div>
+
+<script>
+I18N.add('s21', {
+  ru: {
+    tag:'Слайд 21', title:'Интеграция искусственного интеллекта в мехатронные системы', alt:'Пирамида уровней управления с методами ИИ',
+    all:'Все методы', mFL:'Нечёткая логика', mNN:'Нейросети', mES:'Экспертные системы', mGA:'Генетические алгоритмы', mRL:'Обучение с подкреплением',
+    l5:'Стратегический', l4:'Производственный', l3:'Диспетчерский (SCADA)', l2:'Локальное управление', l1:'Полевой',
+    lgT:'Уместность метода:', lg2:'уместно', lg1:'с оговорками', lg0:'не рекомендуется',
+    lT:'Типичные задачи ИИ', lC:'Требования и ограничения', lM:'Методы на этом уровне (клик — перейти к слайду)',
+    t5:'прогноз спроса, оптимизация запасов и планов, аналитика данных предприятия', c5:'Задержки не критичны; важны качество данных и ответственность за решения.',
+    t4:'оптимизация расписания, прогноз брака, предиктивное обслуживание', c4:'Нужна интеграция с MES и данными линии; решение проверяет человек.',
+    t3:'обнаружение аномалий, помощь оператору, диагностика с объяснением', c3:'ИИ подсказывает, но не заменяет оператора; важна объяснимость.',
+    t2:'адаптация параметров регуляторов; нечёткие и нейросетевые регуляторы под защитой классического контура', c2:'Жёсткое реальное время (миллисекунды), детерминированность; ИИ работает внутри безопасных границ.',
+    t1:'«умные» датчики: фильтрация и распознавание на самом устройстве (edge)', c1:'Мало ресурсов и энергии; безопасность и аварийные функции остаются классическими.',
+    sh:'Безопасный слой: ИИ предлагает, классический контроллер ограничивает', cmd:'Команда ИИ, м/с', hum:'Человек в зоне робота', ap:'Скорость на приводе', lim:'предел безопасности',
+    clip:'Команда ИИ ограничена безопасным слоем', ok:'Команда принята без изменений', nt:'Предел задаёт классическая логика: ИИ не может его обойти.', w2:'уместно', w1:'с оговорками', w0:'не рекомендуется'
+  },
+  uz: {
+    tag:'Slayd 21', title:'Sunʼiy intellektni mexatron tizimlarga integratsiya qilish', alt:'Boshqaruv darajalari piramidasi va SI usullari',
+    all:'Barcha usullar', mFL:'Norav mantiq', mNN:'Neyron tarmoqlar', mES:'Ekspert tizimlar', mGA:'Genetik algoritmlar', mRL:'Mustahkamlovchi oʻqitish',
+    l5:'Strategik', l4:'Ishlab chiqarish', l3:'Dispetcherlik (SCADA)', l2:'Lokal boshqaruv', l1:'Dala',
+    lgT:'Usulning oʻrinliligi:', lg2:'oʻrinli', lg1:'ehtiyot bilan', lg0:'tavsiya etilmaydi',
+    lT:'SI ning odatiy vazifalari', lC:'Talab va cheklovlar', lM:'Bu darajadagi usullar (bosing — slaydga oʻtish)',
+    t5:'talabni bashorat qilish, zaxira va rejalarni optimallashtirish, korxona maʼlumotlari tahlili', c5:'Kechikishlar muhim emas; maʼlumotlar sifati va qarorlar uchun masʼuliyat muhim.',
+    t4:'jadvalni optimallashtirish, brakni bashorat qilish, bashoratli texnik xizmat', c4:'MES va liniya maʼlumotlari bilan integratsiya kerak; qarorni inson tekshiradi.',
+    t3:'anomaliyalarni aniqlash, operatorga yordam, tushuntirishli diagnostika', c3:'SI maslahat beradi, operator oʻrnini bosmaydi; tushuntirish muhim.',
+    t2:'rostlagich parametrlarini moslashtirish; klassik kontur himoyasi ostidagi norav va neyron tarmoq rostlagichlari', c2:'Qatʼiy real vaqt (millisekundlar), aniqlik; SI xavfsiz chegaralar ichida ishlaydi.',
+    t1:'«aqlli» datchiklar: qurilmaning oʻzida filtrlash va tanish (edge)', c1:'Resurs va energiya kam; xavfsizlik va avariya funksiyalari klassik boʻlib qoladi.',
+    sh:'Xavfsiz qatlam: SI taklif qiladi, klassik kontroller cheklaydi', cmd:'SI buyrugʻi, m/s', hum:'Robot zonasida odam bor', ap:'Yuritmadagi tezlik', lim:'xavfsizlik chegarasi',
+    clip:'SI buyrugʻi xavfsiz qatlam bilan cheklandi', ok:'Buyruq oʻzgarishsiz qabul qilindi', nt:'Chegarani klassik mantiq belgilaydi: SI uni aylanib oʻta olmaydi.', w2:'oʻrinli', w1:'ehtiyot bilan', w0:'tavsiya etilmaydi'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s21', k);
+  const NS = 'http://www.w3.org/2000/svg';
+  const MET = ['FL', 'NN', 'ES', 'GA', 'RL'], SLIDE = { FL: 15, NN: 16, ES: 17, GA: 18, RL: 19 };
+  // уместность метода на уровне: 2 — уместно, 1 — с оговорками, 0 — не рекомендуется (уровни 1..5)
+  const FIT = { FL: [1, 2, 1, 1, 0], NN: [1, 1, 2, 2, 2], ES: [0, 1, 2, 2, 1], GA: [0, 1, 1, 2, 2], RL: [0, 1, 1, 2, 1] };
+  const COL = { 5: '#154479', 4: '#1f5fa8', 3: '#2a7aa0', 2: '#2a8466', 1: '#b7740a' };
+  const FILL = ['#c9d1d8', '#d98a0b', '#2a8466'], TXT = ['#5b6b78', '#fff', '#fff'];
+  let lvl = 2, met = null;                                      // выбранный уровень и метод-фильтр (null — все)
+
+  const cx = 215, H = 54, STEP = 60, y0 = 20, hw = y => 70 + (y - y0) * 0.46;
+  function drawSvg() {
+    let s = '';
+    for (let i = 0; i < 5; i++) {
+      const l = 5 - i, t = y0 + i * STEP, b = t + H;
+      const p = [[cx - hw(t), t], [cx + hw(t), t], [cx + hw(b), b], [cx - hw(b), b]].map(q => q[0].toFixed(1) + ',' + q[1]).join(' ');
+      s += '<g class="lv' + (l === lvl ? ' sel' : '') + '" data-l="' + l + '" tabindex="0" role="button"><polygon points="' + p + '" fill="' + COL[l] + '"/><text class="lt" x="' + cx + '" y="' + (t + 32) + '">' + T('l' + l) + '</text></g>';
+      MET.forEach((m, j) => {
+        const f = FIT[m][l - 1], x = 452 + j * 29, dim = met && met !== m;
+        s += '<g class="mk" data-m="' + m + '" style="opacity:' + (dim ? .25 : 1) + '"><rect x="' + x + '" y="' + (t + 14) + '" width="26" height="26" rx="5" fill="' + FILL[f] + '"' + (met === m ? ' stroke="#14212b" stroke-width="2.5"' : '') + '/><text x="' + (x + 13) + '" y="' + (t + 31) + '" fill="' + TXT[f] + '">' + m + '</text></g>';
+      });
+    }
+    $('s21-svg').innerHTML = s;
+    $('s21-svg').querySelectorAll('.lv').forEach(g => {
+      g.onclick = () => { lvl = +g.dataset.l; render(); };
+      g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); lvl = +g.dataset.l; render(); } };
+    });
+    $('s21-svg').querySelectorAll('.mk').forEach(g => g.onclick = () => { met = met === g.dataset.m ? null : g.dataset.m; render(); });
+  }
+
+  function render() {
+    // фильтр по методам
+    const ch = $('s21-ch'); ch.innerHTML = '';
+    [null].concat(MET).forEach(m => {
+      const b = document.createElement('button'); b.className = 'ch'; b.setAttribute('aria-pressed', met === m);
+      b.textContent = m ? m + ' · ' + T('m' + m) : T('all'); b.onclick = () => { met = m; render(); }; ch.appendChild(b);
+    });
+    drawSvg();
+    // описание уровня
+    $('s21-h').textContent = T('l' + lvl); $('s21-t').textContent = T('t' + lvl); $('s21-c').textContent = T('c' + lvl);
+    const p = $('s21-p'); p.innerHTML = '';
+    MET.forEach(m => {
+      const f = FIT[m][lvl - 1], b = document.createElement('button'); b.className = 'pl ' + ['n', 'a', 'g'][f];
+      b.textContent = T('m' + m) + ' · ' + T('w' + f); b.onclick = () => Presentation.go(SLIDE[m]); p.appendChild(b);
+    });
+    safety();
+  }
+
+  function safety() {
+    const v = +$('s21-v').value, hum = $('s21-hm').getAttribute('aria-pressed') === 'true', lim = hum ? 0.3 : 1.5, out = Math.min(v, lim);
+    const f = x => x.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    $('s21-vv').textContent = f(v); $('s21-lv').textContent = f(lim) + ' ' + (I18N.lang === 'uz' ? 'm/s' : 'м/с');
+    $('s21-bar').style.width = (out / 2.5 * 100) + '%'; $('s21-lm').style.left = (lim / 2.5 * 100) + '%';
+    const s = $('s21-s'), clipped = v > lim + 1e-9;
+    s.textContent = f(out) + ' ' + (I18N.lang === 'uz' ? 'm/s' : 'м/с') + ' — ' + T(clipped ? 'clip' : 'ok'); s.className = 'st ' + (clipped ? 'c' : 'o');
+    $('s21-bar').style.background = clipped ? '#d98a0b' : '#2a8466';
+  }
+  $('s21-v').addEventListener('input', safety);
+  $('s21-hm').onclick = () => { const b = $('s21-hm'); b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); safety(); };
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

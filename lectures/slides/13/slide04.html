@@ -1,0 +1,127 @@
+<!-- ===== Слайд 4. Понятие мехатронной системы (RU / UZ) ===== -->
+<style>
+  #s4 .def{background:#fff;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:10px;padding:12px 22px;margin:0 0 14px}
+  #s4 .def p{margin:0;font-size:22px;line-height:1.4}
+  #s4 .grid{display:grid;grid-template-columns:480px 1fr;gap:30px}
+  #s4 .node{cursor:pointer;outline:none}
+  #s4 .node .sh{transition:stroke-width .15s,fill-opacity .15s;stroke:transparent;stroke-width:4}
+  #s4 .node:hover .sh,#s4 .node:focus .sh{fill-opacity:.8}
+  #s4 .node.sel .sh{stroke:#14212b;stroke-width:4}
+  #s4 .node:focus-visible .sh{stroke:var(--amber)}
+  #s4 .vt{font-family:var(--font);font-size:21px;font-weight:700;fill:#14212b;pointer-events:none}
+  #s4 .core .vt{fill:#fff;font-size:16px}
+  #s4 .box{fill:#fff;stroke:var(--blue);stroke-width:2}
+  #s4 .node.sel .box{fill:#e3edf8;stroke:#14212b;stroke-width:3}
+  #s4 .bt{font-family:var(--font);font-size:17px;font-weight:600;fill:#14212b;pointer-events:none}
+  #s4 .arr{stroke:var(--mute);stroke-width:2.5;fill:none}
+  #s4 .fb{stroke:var(--amber);stroke-width:2.5;fill:none;stroke-dasharray:6 6}
+  #s4 .fbt{font-family:var(--font);font-size:15px;fill:var(--mute)}
+  #s4 .detail{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 22px;margin-top:6px;min-height:212px}
+  #s4 .detail h3{margin:0 0 8px;font-size:26px;color:var(--blue)}
+  #s4 .detail p{margin:0 0 8px;font-size:20px;line-height:1.4}
+  #s4 .detail .ex{color:var(--mute);font-size:18px}
+  #s4 .detail .ex b{color:var(--ink)}
+  #s4 .tip{font-size:15px;color:var(--mute);margin:6px 0 0}
+  @media (prefers-reduced-motion:reduce){#s4 .node .sh{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 4</span>
+<h2 data-t="title">Понятие мехатронной системы</h2>
+
+<div class="def"><p data-t="def">Мехатроника — область науки и техники, основанная на <b>синергетическом объединении</b> узлов механики, электроники и компьютерного управления для создания систем с новыми качествами.</p></div>
+
+<div class="grid">
+  <svg viewBox="0 0 480 372" role="img" data-t-attr="aria-label:alt" aria-label="Диаграмма: механика, электроника и управление образуют мехатронику">
+    <g class="node" data-k="mech" tabindex="0" role="button">
+      <circle class="sh" cx="165" cy="125" r="118" fill="#1f5fa8" fill-opacity=".5"/>
+      <text class="vt" x="112" y="96" text-anchor="middle" data-t="vMech">Механика</text></g>
+    <g class="node" data-k="elec" tabindex="0" role="button">
+      <circle class="sh" cx="315" cy="125" r="118" fill="#d98a0b" fill-opacity=".5"/>
+      <text class="vt" x="372" y="96" text-anchor="middle" data-t="vElec">Электроника</text></g>
+    <g class="node" data-k="ctrl" tabindex="0" role="button">
+      <circle class="sh" cx="240" cy="250" r="118" fill="#2a8466" fill-opacity=".5"/>
+      <text class="vt" x="240" y="325" text-anchor="middle" data-t="vCtrl">Управление</text></g>
+    <g class="node core" data-k="core" tabindex="0" role="button">
+      <circle class="sh" cx="240" cy="168" r="40" fill="#14212b" fill-opacity=".9"/>
+      <text class="vt" x="240" y="173" text-anchor="middle" data-t="vCore">Синергия</text></g>
+  </svg>
+
+  <div>
+    <svg viewBox="0 0 640 150" role="img" data-t-attr="aria-label:alt2" aria-label="Функциональная цепочка мехатронной системы" style="width:100%;height:auto;display:block">
+      <defs><marker id="s4a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6b78"/></marker>
+            <marker id="s4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d98a0b"/></marker></defs>
+      <g class="node" data-k="cont" tabindex="0" role="button"><rect class="box" x="0" y="20" width="136" height="52" rx="8"/><text class="bt" x="68" y="52" text-anchor="middle" data-t="cCont">Контроллер</text></g>
+      <g class="node" data-k="act" tabindex="0" role="button"><rect class="box" x="168" y="20" width="136" height="52" rx="8"/><text class="bt" x="236" y="52" text-anchor="middle" data-t="cAct">Привод</text></g>
+      <g class="node" data-k="obj" tabindex="0" role="button"><rect class="box" x="336" y="20" width="136" height="52" rx="8"/><text class="bt" x="404" y="52" text-anchor="middle" data-t="cObj">Механизм</text></g>
+      <g class="node" data-k="sens" tabindex="0" role="button"><rect class="box" x="504" y="20" width="136" height="52" rx="8"/><text class="bt" x="572" y="52" text-anchor="middle" data-t="cSens">Датчики</text></g>
+      <path class="arr" d="M138 46H164" marker-end="url(#s4a)"/>
+      <path class="arr" d="M306 46H332" marker-end="url(#s4a)"/>
+      <path class="arr" d="M474 46H500" marker-end="url(#s4a)"/>
+      <path class="fb" d="M572 74V118H68V76" marker-end="url(#s4b)"/>
+      <text class="fbt" x="320" y="112" text-anchor="middle" data-t="fb">обратная связь</text>
+    </svg>
+
+    <div class="detail" aria-live="polite">
+      <h3 id="s4-t" data-t="core_t">Синергия</h3>
+      <p id="s4-d" data-t="core_d"></p>
+      <p class="ex"><b data-t="exLbl">Примеры:</b> <span id="s4-e" data-t="core_e"></span></p>
+    </div>
+    <p class="tip" data-t="tip">Нажмите на область диаграммы или блок цепочки.</p>
+  </div>
+</div>
+
+<script>
+I18N.add('s4', {
+  ru: {
+    tag:'Слайд 4', title:'Понятие мехатронной системы',
+    def:'Мехатроника — область науки и техники, основанная на <b>синергетическом объединении</b> узлов механики, электроники и компьютерного управления для создания систем с новыми качествами.',
+    alt:'Диаграмма: механика, электроника и управление образуют мехатронику',
+    alt2:'Функциональная цепочка мехатронной системы',
+    vMech:'Механика', vElec:'Электроника', vCtrl:'Управление', vCore:'Синергия',
+    cCont:'Контроллер', cAct:'Привод', cObj:'Механизм', cSens:'Датчики', fb:'обратная связь',
+    exLbl:'Примеры:', tip:'Нажмите на область диаграммы или блок цепочки.',
+    mech_t:'Механика', mech_d:'Звенья, передачи, подшипники, рамы: форма движения и силовая основа системы.', mech_e:'редуктор, шарнир, захват робота',
+    elec_t:'Электроника и электропривод', elec_d:'Двигатели, силовые преобразователи, датчики, схемы питания и сопряжения.', elec_e:'серводвигатель, ШИМ-драйвер, энкодер',
+    ctrl_t:'Управление и информатика', ctrl_d:'Алгоритмы, контроллеры, программное обеспечение и связь: «мозг» системы.', ctrl_e:'ПЛК, микроконтроллер, ПИД-алгоритм',
+    core_t:'Синергия: мехатронная система', core_d:'Модули не просто соединены, а проектируются совместно. Система получает свойства, которых нет у отдельных частей: точность, гибкость, самодиагностику.', core_e:'промышленный робот, станок с ЧПУ, антиблокировочная система тормозов',
+    cont_t:'Контроллер', cont_d:'Сравнивает заданное значение с измеренным и вычисляет управляющее воздействие.', cont_e:'ПЛК, микроконтроллер, промышленный ПК',
+    act_t:'Привод', act_d:'Преобразует управляющий сигнал в силу или момент.', act_e:'серводвигатель, шаговый двигатель, пневмоцилиндр',
+    obj_t:'Механизм (объект управления)', obj_d:'Выполняет полезное движение или технологическую операцию.', obj_e:'манипулятор, конвейер, колесо мобильного робота',
+    sens_t:'Датчики', sens_d:'Измеряют положение, скорость, силу, ток и формируют обратную связь.', sens_e:'энкодер, тензодатчик, датчик тока'
+  },
+  uz: {
+    tag:'Slayd 4', title:'Mexatron tizim tushunchasi',
+    def:'Mexatronika — mexanika, elektronika va kompyuter boshqaruvi tugunlarini <b>sinergetik birlashtirish</b> asosida yangi sifatlarga ega tizimlar yaratuvchi fan va texnika sohasi.',
+    alt:'Diagramma: mexanika, elektronika va boshqaruv mexatronikani tashkil etadi',
+    alt2:'Mexatron tizimning funksional zanjiri',
+    vMech:'Mexanika', vElec:'Elektronika', vCtrl:'Boshqaruv', vCore:'Sinergiya',
+    cCont:'Kontroller', cAct:'Yuritma', cObj:'Mexanizm', cSens:'Datchiklar', fb:'teskari aloqa',
+    exLbl:'Misollar:', tip:'Diagramma sohasini yoki zanjir blokini bosing.',
+    mech_t:'Mexanika', mech_d:'Boʻgʻinlar, uzatmalar, podshipniklar, ramalar: tizimning harakat shakli va kuch asosi.', mech_e:'reduktor, sharnir, robot tutqichi',
+    elec_t:'Elektronika va elektr yuritma', elec_d:'Dvigatellar, kuch oʻzgartirgichlari, datchiklar, taʼminot va moslashtirish sxemalari.', elec_e:'servodvigatel, PWM-drayver, enkoder',
+    ctrl_t:'Boshqaruv va informatika', ctrl_d:'Algoritmlar, kontrollerlar, dasturiy taʼminot va aloqa: tizimning «miyasi».', ctrl_e:'PLK, mikrokontroller, PID-algoritm',
+    core_t:'Sinergiya: mexatron tizim', core_d:'Modullar shunchaki ulanmagan, balki birgalikda loyihalanadi. Tizim alohida qismlarda boʻlmagan xususiyatlarga ega boʻladi: aniqlik, moslashuvchanlik, oʻz-oʻzini diagnostika qilish.', core_e:'sanoat roboti, RDB dastgohi, blokirovkaga qarshi tormoz tizimi (ABS)',
+    cont_t:'Kontroller', cont_d:'Berilgan qiymatni oʻlchangan qiymat bilan solishtiradi va boshqaruv taʼsirini hisoblaydi.', cont_e:'PLK, mikrokontroller, sanoat kompyuteri',
+    act_t:'Yuritma', act_d:'Boshqaruv signalini kuch yoki momentga aylantiradi.', act_e:'servodvigatel, qadamli dvigatel, pnevmosilindr',
+    obj_t:'Mexanizm (boshqaruv obyekti)', obj_d:'Foydali harakatni yoki texnologik operatsiyani bajaradi.', obj_e:'manipulyator, konveyer, mobil robot gʻildiragi',
+    sens_t:'Datchiklar', sens_d:'Holat, tezlik, kuch va tokni oʻlchaydi hamda teskari aloqani hosil qiladi.', sens_e:'enkoder, tenzodatchik, tok datchigi'
+  }
+});
+
+(function () {
+  const root = document.getElementById('s4');
+  const nodes = root.querySelectorAll('.node');
+  function show(k) {
+    document.getElementById('s4-t').dataset.t = k + '_t';
+    document.getElementById('s4-d').dataset.t = k + '_d';
+    document.getElementById('s4-e').dataset.t = k + '_e';
+    nodes.forEach(n => n.classList.toggle('sel', n.dataset.k === k));
+    I18N.apply(root);
+  }
+  nodes.forEach(n => {
+    n.addEventListener('click', () => show(n.dataset.k));
+    n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); show(n.dataset.k); } });
+  });
+  show('core');
+})();
+</script>

@@ -1,0 +1,215 @@
+<!-- ===== Слайд 19. Обучение с подкреплением (RU / UZ) ===== -->
+<style>
+  #s19 .grid{display:grid;grid-template-columns:390px 1fr;gap:20px;margin-top:2px}
+  #s19 .intro{font-size:16px;line-height:1.4;color:var(--mute);margin:0 0 6px}
+  #s19 .lp{background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 8px;margin-bottom:6px}
+  #s19 .lp svg{width:100%;height:auto;display:block}
+  #s19 .lt{font-family:var(--font);font-size:15px;font-weight:700;fill:#fff;text-anchor:middle}
+  #s19 .ll{font-family:var(--font);font-size:12px;fill:#5b6b78;text-anchor:middle}
+  #s19 .tm{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #s19 .tm div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:8px;padding:4px 9px;font-size:13px;line-height:1.3}
+  #s19 .tm b{display:block;font-size:14px}
+  #s19 .inf{background:var(--paper);border-radius:10px;padding:6px 12px;margin-top:6px;font-size:13px;line-height:1.35}
+  #s19 .sim{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  #s19 .sim h3{margin:0 0 6px;font-size:18px}
+  #s19 .row{display:flex;gap:12px}
+  #s19 canvas{flex:none;width:504px;height:336px;border-radius:8px;background:#fff;border:1px solid var(--line);touch-action:none;cursor:pointer}
+  #s19 .side{flex:1;min-width:0;font-size:13px}
+  #s19 .side label{display:block;margin:0 0 6px}
+  #s19 .side label b{color:var(--blue)}
+  #s19 .side input{width:100%}
+  #s19 .stt{margin:8px 0 0;line-height:1.5;font-variant-numeric:tabular-nums}
+  #s19 .stt b{color:var(--ink)}
+  #s19 .hint{color:var(--mute);font-size:12px;line-height:1.3;margin:8px 0 0}
+  #s19 .ct{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+  #s19 .bt{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:5px 11px;border-radius:8px}
+  #s19 .bt:hover,#s19 .bt.on{background:var(--blue);color:#fff}
+  #s19 .bt.md{border-color:var(--line);color:var(--ink)}
+  #s19 .bt.md.on{background:#14212b;border-color:#14212b;color:#fff}
+  #s19 .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+</style>
+
+<span class="tag" data-t="tag">Слайд 19</span>
+<h2 data-t="title">Обучение с подкреплением</h2>
+
+<div class="grid">
+  <div>
+    <p class="intro" data-t="intro">Агент пробует действия в среде, получает награды и учится политике, которая приносит наибольшую суммарную награду. Готовых правильных ответов нет — только награда.</p>
+    <div class="lp"><svg viewBox="0 0 380 96" role="img" data-t-attr="aria-label:loop" aria-label="Цикл агент и среда">
+      <defs><marker id="s19m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6b78"/></marker></defs>
+      <rect x="10" y="26" width="110" height="44" rx="8" fill="#2a8466"/><text class="lt" x="65" y="54" data-t="ag">Агент</text>
+      <rect x="260" y="26" width="110" height="44" rx="8" fill="#154479"/><text class="lt" x="315" y="54" data-t="en">Среда</text>
+      <path d="M122 38H258" stroke="#5b6b78" stroke-width="2.5" fill="none" marker-end="url(#s19m)"/><text class="ll" x="190" y="30" data-t="ac">действие</text>
+      <path d="M258 60H122" stroke="#d98a0b" stroke-width="2.5" fill="none" marker-end="url(#s19m)"/><text class="ll" x="190" y="78" data-t="sr">состояние и награда</text>
+    </svg></div>
+    <div class="tm">
+      <div><b data-t="t1">Состояние</b><span data-t="d1">где сейчас робот (клетка карты)</span></div>
+      <div><b data-t="t2">Действие</b><span data-t="d2">вверх, вниз, влево, вправо</span></div>
+      <div><b data-t="t3">Награда</b><span data-t="d3">−1 за шаг, +50 за цель, −50 за опасную клетку</span></div>
+      <div><b data-t="t4">Политика</b><span data-t="d4">какое действие выбирать в каждой клетке</span></div>
+    </div>
+    <p class="inf" data-t="wh">Где применяют: управление роботами и манипуляторами, походка шагающих роботов, навигация AGV, управление энергопотреблением.</p>
+  </div>
+
+  <div class="sim">
+    <h3 data-t="sh">Складской робот учится ехать к цели</h3>
+    <div class="row">
+      <canvas id="s19-cv" width="504" height="336" role="img" data-t-attr="aria-label:sh"></canvas>
+      <div class="side">
+        <label><span data-t="la">α — скорость обучения</span>: <b id="s19-av"></b><input type="range" id="s19-a" min="0.1" max="1" step="0.05" value="0.5"></label>
+        <label><span data-t="lg">γ — дальновидность</span>: <b id="s19-gv"></b><input type="range" id="s19-g" min="0" max="0.99" step="0.01" value="0.95"></label>
+        <label><span data-t="le">ε — исследование</span>: <b id="s19-ev"></b><input type="range" id="s19-e" min="0" max="0.6" step="0.05" value="0.2"></label>
+        <p class="stt"><span data-t="s1">Эпизодов</span>: <b id="s19-n"></b><br><span data-t="s2">Успех (последние 20)</span>: <b id="s19-w"></b><br><span data-t="s3">Маршрут</span>: <b id="s19-p"></b></p>
+        <p class="hint" data-t="hint">Попробуйте γ = 0: робот не видит дальше одного шага и не научится. Поставьте опасную клетку на кратчайшем пути.</p>
+      </div>
+    </div>
+    <div class="ct">
+      <button class="bt md on" data-m="2" id="s19-m2" data-t="mH">Опасность</button>
+      <button class="bt md" data-m="1" id="s19-m1" data-t="mW">Стена</button>
+      <button class="bt md" data-m="0" id="s19-m0" data-t="mE">Стереть</button>
+      <button class="bt" id="s19-df" data-t="df">Карта по умолчанию</button>
+      <span class="sep"></span>
+      <button class="bt" id="s19-ep" data-t="ep">Эпизод</button>
+      <button class="bt" id="s19-au"></button>
+      <button class="bt" id="s19-pa" data-t="pa">Маршрут</button>
+      <button class="bt" id="s19-rs" data-t="rs">Сбросить обучение</button>
+    </div>
+  </div>
+</div>
+
+<script>
+I18N.add('s19', {
+  ru: {
+    tag:'Слайд 19', title:'Обучение с подкреплением',
+    intro:'Агент пробует действия в среде, получает награды и учится политике, которая приносит наибольшую суммарную награду. Готовых правильных ответов нет — только награда.',
+    loop:'Цикл агент и среда', ag:'Агент', en:'Среда', ac:'действие', sr:'состояние и награда',
+    t1:'Состояние', d1:'где сейчас робот (клетка карты)', t2:'Действие', d2:'вверх, вниз, влево, вправо',
+    t3:'Награда', d3:'−1 за шаг, +50 за цель, −50 за опасную клетку', t4:'Политика', d4:'какое действие выбирать в каждой клетке',
+    wh:'Где применяют: управление роботами и манипуляторами, походка шагающих роботов, навигация AGV, управление энергопотреблением.',
+    sh:'Складской робот учится ехать к цели', la:'α — скорость обучения', lg:'γ — дальновидность', le:'ε — исследование',
+    s1:'Эпизодов', s2:'Успех (последние 20)', s3:'Маршрут', steps:'шагов', nf:'не найден', haz:'через опасную клетку!',
+    hint:'Попробуйте γ = 0: робот не видит дальше одного шага и не научится. Поставьте опасную клетку на кратчайшем пути.',
+    mH:'Опасность', mW:'Стена', mE:'Стереть', df:'Карта по умолчанию', ep:'Эпизод', auto:'Обучать', stop:'Остановить', pa:'Маршрут', rs:'Сбросить обучение'
+  },
+  uz: {
+    tag:'Slayd 19', title:'Mustahkamlovchi oʻqitish',
+    intro:'Agent muhitda harakatlarni sinab koʻradi, mukofot oladi va eng katta jami mukofot keltiradigan siyosatni oʻrganadi. Tayyor toʻgʻri javoblar yoʻq — faqat mukofot.',
+    loop:'Agent va muhit sikli', ag:'Agent', en:'Muhit', ac:'harakat', sr:'holat va mukofot',
+    t1:'Holat', d1:'robot hozir qayerda (xarita katagi)', t2:'Harakat', d2:'yuqoriga, pastga, chapga, oʻngga',
+    t3:'Mukofot', d3:'har qadam uchun −1, maqsad uchun +50, xavfli katak uchun −50', t4:'Siyosat', d4:'har bir katakda qaysi harakatni tanlash',
+    wh:'Qayerda qoʻllanadi: robotlar va manipulyatorlarni boshqarish, yuruvchi robotlar yurishi, AGV navigatsiyasi, energiya sarfini boshqarish.',
+    sh:'Ombor roboti maqsadga yetib borishni oʻrganadi', la:'α — oʻrganish tezligi', lg:'γ — uzoqni koʻrish', le:'ε — izlanish',
+    s1:'Epizodlar', s2:'Muvaffaqiyat (oxirgi 20)', s3:'Marshrut', steps:'qadam', nf:'topilmadi', haz:'xavfli katak orqali!',
+    hint:'γ = 0 ni sinab koʻring: robot bir qadamdan nariga koʻrmaydi va oʻrganolmaydi. Xavfli katakni eng qisqa yoʻlga qoʻying.',
+    mH:'Xavf', mW:'Devor', mE:'Oʻchirish', df:'Standart xarita', ep:'Epizod', auto:'Oʻqitish', stop:'Toʻxtatish', pa:'Marshrut', rs:'Oʻqitishni tiklash'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s19', k);
+  const COLS = 9, ROWS = 6, CS = 56, START = [0, 5], GOAL = [8, 0];
+  const DIR = [[0, -1], [1, 0], [0, 1], [-1, 0]], ARW = ['↑', '→', '↓', '←'];
+  const cv = $('s19-cv'), g = cv.getContext('2d');
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  let map, Q, eps, hist, mode = 2, showPath = false, timer = null, seed = 5, r = rng(seed);
+
+  function defMap() {                                            // 0 — свободно, 1 — стена, 2 — опасность
+    map = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+    for (let y = 1; y <= 4; y++) map[y][3] = 1;
+    [[6, 1], [6, 2], [6, 3], [5, 4], [5, 5]].forEach(([x, y]) => map[y][x] = 2);
+  }
+  function resetQ() { stop(); Q = Array.from({ length: ROWS * COLS }, () => [0, 0, 0, 0]); eps = 0; hist = []; }
+  const sIdx = (x, y) => y * COLS + x;
+
+  function episode() {
+    const al = +$('s19-a').value, ga = +$('s19-g').value, ep = +$('s19-e').value;
+    let x = START[0], y = START[1], win = false;
+    for (let t = 0; t < 200; t++) {
+      const s = sIdx(x, y); let a;
+      if (r() < ep) a = Math.floor(r() * 4);
+      else { const m = Math.max(...Q[s]), c = [0, 1, 2, 3].filter(i => Q[s][i] === m); a = c[Math.floor(r() * c.length)]; }
+      let nx = x + DIR[a][0], ny = y + DIR[a][1], rew = -1, done = false;
+      if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS || map[ny][nx] === 1) { nx = x; ny = y; }          // удар о стену: остаёмся
+      else if (map[ny][nx] === 2) { rew = -50; done = true; }
+      else if (nx === GOAL[0] && ny === GOAL[1]) { rew = 50; done = true; win = true; }
+      const s2 = sIdx(nx, ny);
+      Q[s][a] += al * (rew + (done ? 0 : ga * Math.max(...Q[s2])) - Q[s][a]);
+      x = nx; y = ny; if (done) break;
+    }
+    eps++; hist.push(win ? 1 : 0); if (hist.length > 20) hist.shift();
+  }
+
+  function greedy() {                                            // маршрут по текущей политике
+    let x = START[0], y = START[1]; const path = [[x, y]]; let ok = false, hz = false;
+    for (let t = 0; t < 60; t++) {
+      const q = Q[sIdx(x, y)], m = Math.max(...q); if (m === 0 && q.every(v => v === 0)) break;
+      const a = q.indexOf(m), nx = x + DIR[a][0], ny = y + DIR[a][1];
+      if (nx < 0 || ny < 0 || nx >= COLS || ny >= ROWS || map[ny][nx] === 1) break;
+      x = nx; y = ny; path.push([x, y]);
+      if (map[y][x] === 2) { hz = true; break; }
+      if (x === GOAL[0] && y === GOAL[1]) { ok = true; break; }
+    }
+    return { path, ok, hz };
+  }
+
+  function render() {
+    g.clearRect(0, 0, cv.width, cv.height);
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+      const px = x * CS, py = y * CS, q = Q[sIdx(x, y)], m = Math.max(...q), seen = q.some(v => v !== 0);
+      g.fillStyle = '#fff'; g.fillRect(px, py, CS, CS);
+      if (map[y][x] === 1) { g.fillStyle = '#4a5a67'; g.fillRect(px, py, CS, CS); }
+      else if (map[y][x] === 2) { g.fillStyle = '#e9b3ad'; g.fillRect(px, py, CS, CS); g.fillStyle = '#b3382c'; g.font = '700 26px "Segoe UI",Arial,sans-serif'; g.textAlign = 'center'; g.fillText('!', px + CS / 2, py + CS / 2 + 9); }
+      else if (seen) { const t = Math.max(0, Math.min(1, (m + 10) / 60)); g.fillStyle = 'rgba(42,132,102,' + (0.12 + 0.55 * t).toFixed(2) + ')'; g.fillRect(px, py, CS, CS); }
+      if (map[y][x] === 0 && seen && !(x === GOAL[0] && y === GOAL[1])) { g.fillStyle = '#154479'; g.font = '700 24px "Segoe UI",Arial,sans-serif'; g.textAlign = 'center'; g.fillText(ARW[q.indexOf(m)], px + CS / 2, py + CS / 2 + 8); }
+      g.strokeStyle = '#d3dbe1'; g.lineWidth = 1; g.strokeRect(px + .5, py + .5, CS, CS);
+    }
+    // цель и старт
+    const mark = (p, col, ch) => { g.fillStyle = col; g.beginPath(); g.arc(p[0] * CS + CS / 2, p[1] * CS + CS / 2, 19, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '700 20px "Segoe UI",Arial,sans-serif'; g.textAlign = 'center'; g.fillText(ch, p[0] * CS + CS / 2, p[1] * CS + CS / 2 + 7); };
+    mark(GOAL, '#2a8466', '★'); mark(START, '#154479', 'R');
+    const gp = greedy();
+    if (showPath && gp.path.length > 1) {
+      g.strokeStyle = '#d98a0b'; g.lineWidth = 5; g.lineJoin = 'round'; g.beginPath();
+      gp.path.forEach((p, i) => i ? g.lineTo(p[0] * CS + CS / 2, p[1] * CS + CS / 2) : g.moveTo(p[0] * CS + CS / 2, p[1] * CS + CS / 2)); g.stroke();
+    }
+    $('s19-av').textContent = (+$('s19-a').value).toLocaleString('ru-RU'); $('s19-gv').textContent = (+$('s19-g').value).toLocaleString('ru-RU'); $('s19-ev').textContent = (+$('s19-e').value).toLocaleString('ru-RU');
+    $('s19-n').textContent = eps; $('s19-w').textContent = hist.reduce((a, b) => a + b, 0) + ' / ' + hist.length;
+    $('s19-p').textContent = gp.ok ? (gp.path.length - 1) + ' ' + T('steps') : gp.hz ? T('haz') : T('nf');
+    $('s19-au').textContent = timer ? T('stop') : T('auto'); $('s19-au').classList.toggle('on', !!timer);
+    $('s19-pa').classList.toggle('on', showPath);
+    document.querySelectorAll('#s19 .md').forEach(b => b.classList.toggle('on', +b.dataset.m === mode));
+  }
+
+  // --- редактирование карты ---
+  let painting = false;
+  function paint(e) {
+    const rc = cv.getBoundingClientRect(), k = cv.width / rc.width;
+    const x = Math.floor((e.clientX - rc.left) * k / CS), y = Math.floor((e.clientY - rc.top) * k / CS);
+    if (x < 0 || y < 0 || x >= COLS || y >= ROWS) return;
+    if ((x === START[0] && y === START[1]) || (x === GOAL[0] && y === GOAL[1]) || map[y][x] === mode) return;
+    map[y][x] = mode; resetQ(); render();
+  }
+  cv.addEventListener('pointerdown', e => { painting = true; cv.setPointerCapture(e.pointerId); paint(e); });
+  cv.addEventListener('pointermove', e => { if (painting) paint(e); });
+  cv.addEventListener('pointerup', () => { painting = false; });
+
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function auto() {
+    if (timer) { stop(); render(); return; }
+    timer = setInterval(() => { for (let i = 0; i < 3; i++) episode(); render(); if (eps >= 3000) { stop(); render(); } }, 40);
+    render();
+  }
+
+  document.querySelectorAll('#s19 .md').forEach(b => b.onclick = () => { mode = +b.dataset.m; render(); });
+  $('s19-df').onclick = () => { defMap(); resetQ(); render(); };
+  $('s19-ep').onclick = () => { stop(); episode(); render(); };
+  $('s19-au').onclick = auto;
+  $('s19-pa').onclick = () => { showPath = !showPath; render(); };
+  $('s19-rs').onclick = () => { seed++; r = rng(seed); resetQ(); render(); };
+  ['a', 'g', 'e'].forEach(k => $('s19-' + k).addEventListener('input', render));
+  document.addEventListener('langchange', render);
+  document.addEventListener('slidechange', e => { if (e.detail.n !== 19) { stop(); render(); } });
+  defMap(); resetQ(); render();
+})();
+</script>

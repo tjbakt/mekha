@@ -1,0 +1,207 @@
+<!-- ===== Слайд 18. Генетические алгоритмы (RU / UZ) ===== -->
+<style>
+  #s18 .intro{font-size:18px;line-height:1.4;color:var(--mute);margin:0 0 8px;max-width:none}
+  #s18 .grid{display:grid;grid-template-columns:380px 1fr;gap:22px}
+  #s18 .pills{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+  #s18 .pl{display:flex;gap:10px;align-items:center;font:inherit;font-size:16px;font-weight:600;text-align:left;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:10px}
+  #s18 .pl:hover{border-color:var(--blue)}
+  #s18 .pl[aria-pressed="true"]{background:#e3edf8;border-color:var(--blue)}
+  #s18 .pl i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--amber);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:14px}
+  #s18 .dt{background:#fff8ea;border-left:5px solid var(--amber);border-radius:8px;padding:8px 12px;font-size:15px;line-height:1.35;min-height:62px}
+  #s18 .inf{background:var(--paper);border-radius:10px;padding:6px 12px;margin-top:8px;font-size:14px;line-height:1.35}
+  #s18 .sim{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  #s18 .sim h3{margin:0 0 2px;font-size:18px}
+  #s18 .nt{font-size:12px;color:var(--mute);margin:0 0 6px}
+  #s18 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #s18 canvas{width:100%;height:auto;display:block;border-radius:8px;background:var(--paper)}
+  #s18 .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px}
+  #s18 .sl{display:flex;align-items:center;gap:6px;font-size:13px}
+  #s18 .sl input{width:90px}
+  #s18 .sl b{min-width:30px;color:var(--blue)}
+  #s18 .bt{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:6px 12px;border-radius:8px}
+  #s18 .bt:hover,#s18 .bt.on{background:var(--blue);color:#fff}
+  #s18 .ro{font-size:14px;margin:6px 0 0;font-variant-numeric:tabular-nums;font-weight:600}
+</style>
+
+<span class="tag" data-t="tag">Слайд 18</span>
+<h2 data-t="title">Генетические алгоритмы</h2>
+<p class="intro" data-t="intro">Генетический алгоритм ищет решение как эволюция: из популяции вариантов выживают и скрещиваются лучшие, изредка возникают мутации.</p>
+
+<div class="grid">
+  <div>
+    <div class="pills" id="s18-pl"></div>
+    <div class="dt" id="s18-dt" aria-live="polite"></div>
+    <p class="inf" data-t="el">Лучший вариант переходит в следующее поколение без изменений (элитизм).</p>
+    <p class="inf" data-t="wh">Где применяют: подбор параметров регуляторов, планирование траекторий, оптимизация конструкции и расписаний.</p>
+  </div>
+
+  <div class="sim">
+    <h3 data-t="sh">Подбор ПИД-регулятора манипулятора с тяжёлым грузом (m = 2)</h3>
+    <p class="nt" data-t="nt">Ki = 10 фиксирован. Ошибка J = ∫ t·|e| dt: чем меньше, тем лучше. Фон: зелёный — малая ошибка.</p>
+    <div class="two"><canvas id="s18-a" width="380" height="290" role="img" data-t-attr="aria-label:sh"></canvas><canvas id="s18-b" width="380" height="290" role="img" data-t-attr="aria-label:sh"></canvas></div>
+    <div class="ctl">
+      <button class="bt" id="s18-nx" data-t="nx">Следующее поколение</button>
+      <button class="bt" id="s18-au"></button>
+      <button class="bt" id="s18-rs" data-t="rs">Новая популяция</button>
+      <span class="sl"><span data-t="ps">Популяция</span><input type="range" id="s18-n" min="10" max="60" step="2" value="24"><b id="s18-nv"></b></span>
+      <span class="sl"><span data-t="pm">Мутация, %</span><input type="range" id="s18-m" min="0" max="40" step="1" value="15"><b id="s18-mv"></b></span>
+    </div>
+    <p class="ro" id="s18-ro"></p>
+  </div>
+</div>
+
+<script>
+I18N.add('s18', {
+  ru: {
+    tag:'Слайд 18', title:'Генетические алгоритмы',
+    intro:'Генетический алгоритм ищет решение как эволюция: из популяции вариантов выживают и скрещиваются лучшие, изредка возникают мутации.',
+    p1:'Популяция', p2:'Приспособленность', p3:'Отбор', p4:'Скрещивание', p5:'Мутация',
+    q1:'Случайный набор вариантов: здесь это пары (Kp, Kd) регулятора.',
+    q2:'Каждый вариант проверяется на модели: чем меньше ошибка J, тем лучше.',
+    q3:'Лучшие варианты чаще становятся родителями (турнир из трёх случайных).',
+    q4:'Параметры потомка — смесь параметров двух родителей.',
+    q5:'Случайные небольшие изменения помогают искать в новых областях.',
+    el:'Лучший вариант переходит в следующее поколение без изменений (элитизм).',
+    wh:'Где применяют: подбор параметров регуляторов, планирование траекторий, оптимизация конструкции и расписаний.',
+    sh:'Подбор ПИД-регулятора манипулятора с тяжёлым грузом (m = 2)',
+    nt:'Ki = 10 фиксирован. Ошибка J = ∫ t·|e| dt: чем меньше, тем лучше. Фон: зелёный — малая ошибка.',
+    nx:'Следующее поколение', auto:'Эволюция', stop:'Остановить', rs:'Новая популяция', ps:'Популяция', pm:'Мутация, %',
+    gen:'Поколение', best:'Лучший', lr:'уставка', l0:'лучший в поколении 0', l1:'лучший сейчас', tm:'время, с'
+  },
+  uz: {
+    tag:'Slayd 18', title:'Genetik algoritmlar',
+    intro:'Genetik algoritm yechimni evolyutsiya kabi izlaydi: variantlar populyatsiyasidan eng yaxshilari tirik qoladi va chatishadi, goho mutatsiyalar yuz beradi.',
+    p1:'Populyatsiya', p2:'Moslashuvchanlik', p3:'Tanlash', p4:'Chatishtirish', p5:'Mutatsiya',
+    q1:'Variantlarning tasodifiy toʻplami: bu yerda rostlagichning (Kp, Kd) juftliklari.',
+    q2:'Har bir variant modelda tekshiriladi: J xatosi qancha kichik boʻlsa, shuncha yaxshi.',
+    q3:'Eng yaxshi variantlar koʻproq ota-ona boʻladi (uchta tasodifiy variantdan turnir).',
+    q4:'Avlod parametrlari ikki ota-ona parametrlarining aralashmasi.',
+    q5:'Tasodifiy kichik oʻzgarishlar yangi sohalarda izlashga yordam beradi.',
+    el:'Eng yaxshi variant oʻzgarishsiz keyingi avlodga oʻtadi (elitizm).',
+    wh:'Qayerda qoʻllanadi: rostlagich parametrlarini tanlash, traektoriyalarni rejalashtirish, konstruksiya va jadvallarni optimallashtirish.',
+    sh:'Ogʻir yukli (m = 2) manipulyator PID rostlagichini tanlash',
+    nt:'Ki = 10 oʻzgarmas. Xato J = ∫ t·|e| dt: qancha kichik boʻlsa, shuncha yaxshi. Fon: yashil — kichik xato.',
+    nx:'Keyingi avlod', auto:'Evolyutsiya', stop:'Toʻxtatish', rs:'Yangi populyatsiya', ps:'Populyatsiya', pm:'Mutatsiya, %',
+    gen:'Avlod', best:'Eng yaxshi', lr:'ustavka', l0:'0-avlodning eng yaxshisi', l1:'hozirgi eng yaxshi', tm:'vaqt, s'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s18', k);
+  const f = (v, d) => v.toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d });
+  // --- модель: манипулятор с грузом m = 2, ПИД с производной по измерению ---
+  const M = 2, C = 1.2, K = 4, KI = 10, DT = 0.01, TT = 6, KPM = 80, KDM = 30;
+  function run(kp, kd, keep) {
+    let y = 0, v = 0, I = 0, J = 0; const tr = [];
+    for (let i = 0; i < TT / DT; i++) {
+      const t = i * DT, e = 1 - y; I = Math.max(-5, Math.min(5, I + e * DT));
+      let u = kp * e + KI * I - kd * v; u = Math.max(-100, Math.min(100, u));
+      v += (u - C * v - K * y) / M * DT; y += v * DT; J += t * Math.abs(e) * DT;
+      if (keep && i % 5 === 0) tr.push(y);
+    }
+    return keep ? { J, tr } : J;
+  }
+  // --- генератор случайных чисел (воспроизводимый) ---
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  // --- графики ---
+  const ca = $('s18-a'), cb = $('s18-b'), ga = ca.getContext('2d'), gb = cb.getContext('2d');
+  const W = ca.width, H = ca.height, L = 44, TP = 10, PW = W - L - 10, PH = H - TP - 36;
+  const AX = kp => L + kp / KPM * PW, AY = kd => TP + (1 - kd / KDM) * PH;
+
+  // тепловая карта ошибки J строится один раз
+  const heat = document.createElement('canvas'); heat.width = PW; heat.height = PH;
+  (function () {
+    const hg = heat.getContext('2d'), NX = 40, NY = 30, cw = PW / NX, ch = PH / NY;
+    for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
+      const J = run((i + .5) / NX * KPM, (1 - (j + .5) / NY) * KDM), t = Math.max(0, Math.min(1, (Math.log10(J) + 1) / 2.2));
+      hg.fillStyle = 'rgb(' + Math.round(42 + (236 - 42) * t) + ',' + Math.round(132 + (240 - 132) * t) + ',' + Math.round(102 + (243 - 102) * t) + ')';
+      hg.fillRect(i * cw, j * ch, cw + 1, ch + 1);
+    }
+  })();
+
+  // --- генетический алгоритм ---
+  let pop, gen, seed = 11, r, best0, path, timer = null;
+  const gs = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+  const evalPop = p => { p.forEach(x => x.J = run(x.kp, x.kd)); p.sort((a, b) => a.J - b.J); };
+
+  function init() {
+    stop(); r = rng(seed); gen = 0; path = [];
+    const N = +$('s18-n').value; pop = [];
+    for (let i = 0; i < N; i++) pop.push({ kp: r() * 25, kd: r() * 8 });     // старт в области плохих решений
+    evalPop(pop); best0 = { kp: pop[0].kp, kd: pop[0].kd, J: pop[0].J }; path.push(best0);
+    render();
+  }
+  function next() {
+    const N = +$('s18-n').value, pm = +$('s18-m').value / 100, nx = [{ kp: pop[0].kp, kd: pop[0].kd }];   // элитизм
+    const tour = () => { let b = null; for (let i = 0; i < 3; i++) { const c = pop[Math.floor(r() * pop.length)]; if (!b || c.J < b.J) b = c; } return b; };
+    while (nx.length < N) {
+      const a = tour(), b = tour(), al = r();
+      let kp = al * a.kp + (1 - al) * b.kp, kd = al * a.kd + (1 - al) * b.kd;       // скрещивание
+      if (r() < pm) kp += gs() * 0.12 * KPM;                                         // мутация
+      if (r() < pm) kd += gs() * 0.12 * KDM;
+      nx.push({ kp: Math.max(0, Math.min(KPM, kp)), kd: Math.max(0, Math.min(KDM, kd)) });
+    }
+    pop = nx; evalPop(pop); gen++; path.push({ kp: pop[0].kp, kd: pop[0].kd, J: pop[0].J });
+    render();
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function auto() {
+    if (timer) { stop(); render(); return; }
+    timer = setInterval(() => { if (gen >= 60) { stop(); render(); } else next(); }, 350);
+    render();
+  }
+
+  function render() {
+    // пространство параметров
+    ga.clearRect(0, 0, W, H); ga.drawImage(heat, L, TP);
+    ga.strokeStyle = '#9aa7b1'; ga.lineWidth = 1; ga.strokeRect(L, TP, PW, PH);
+    ga.fillStyle = '#5b6b78'; ga.font = '12px "Segoe UI",Arial,sans-serif'; ga.textAlign = 'center';
+    [0, 20, 40, 60, 80].forEach(v => ga.fillText(v, AX(v), TP + PH + 14));
+    ga.textAlign = 'right'; [0, 10, 20, 30].forEach(v => ga.fillText(v, L - 6, AY(v) + 4));
+    ga.textAlign = 'center'; ga.fillText('Kp', L + PW / 2, H - 6);
+    ga.save(); ga.translate(12, TP + PH / 2); ga.rotate(-Math.PI / 2); ga.fillText('Kd', 0, 0); ga.restore();
+    if (path.length > 1) { ga.strokeStyle = '#d98a0b'; ga.lineWidth = 2.5; ga.beginPath(); path.forEach((p, i) => i ? ga.lineTo(AX(p.kp), AY(p.kd)) : ga.moveTo(AX(p.kp), AY(p.kd))); ga.stroke(); }
+    pop.forEach((p, i) => { ga.beginPath(); ga.arc(AX(p.kp), AY(p.kd), i ? 4.5 : 0, 0, 7); ga.fillStyle = '#154479'; ga.fill(); ga.lineWidth = 1.5; ga.strokeStyle = '#fff'; ga.stroke(); });
+    const b = pop[0]; ga.beginPath(); ga.arc(AX(b.kp), AY(b.kd), 8, 0, 7); ga.fillStyle = '#d98a0b'; ga.fill(); ga.lineWidth = 2.5; ga.strokeStyle = '#14212b'; ga.stroke();
+
+    // переходные процессы: лучший сейчас и лучший в поколении 0
+    const BL = 40, BW = W - BL - 10, BH = H - TP - 36, BX = t => BL + t / TT * BW, BY = v => TP + BH - (v + 0.1) / 1.7 * BH;
+    gb.clearRect(0, 0, W, H); gb.strokeStyle = '#cbd5dd'; gb.lineWidth = 1; gb.fillStyle = '#5b6b78'; gb.font = '12px "Segoe UI",Arial,sans-serif';
+    gb.textAlign = 'right'; [0, 0.5, 1, 1.5].forEach(v => { gb.beginPath(); gb.moveTo(BL, BY(v)); gb.lineTo(W - 10, BY(v)); gb.stroke(); gb.fillText(f(v, 1), BL - 5, BY(v) + 4); });
+    gb.textAlign = 'center'; [0, 2, 4, 6].forEach(t => gb.fillText(t, BX(t), TP + BH + 14)); gb.fillText(T('tm'), BL + BW / 2, H - 6);
+    gb.setLineDash([6, 5]); gb.strokeStyle = '#5b6b78'; gb.beginPath(); gb.moveTo(BL, BY(1)); gb.lineTo(W - 10, BY(1)); gb.stroke(); gb.setLineDash([]);
+    [[best0, '#9aa7b1'], [b, '#2a8466']].forEach(([p, col]) => {
+      const tr = run(p.kp, p.kd, true).tr; gb.strokeStyle = col; gb.lineWidth = 3; gb.beginPath();
+      tr.forEach((v, i) => { const x = BX(i * 5 * DT), y = BY(Math.max(-0.1, Math.min(1.6, v))); i ? gb.lineTo(x, y) : gb.moveTo(x, y); }); gb.stroke();
+    });
+    gb.textAlign = 'left'; gb.font = '12px "Segoe UI",Arial,sans-serif';
+    [['#5b6b78', T('lr')], ['#9aa7b1', T('l0')], ['#2a8466', T('l1')]].forEach(([c, tx], i) => { gb.fillStyle = c; gb.fillRect(BL + 8, TP + 8 + i * 16, 14, 4); gb.fillStyle = '#14212b'; gb.fillText(tx, BL + 28, TP + 13 + i * 16); });
+
+    // подписи и состояние
+    $('s18-nv').textContent = $('s18-n').value; $('s18-mv').textContent = $('s18-m').value;
+    $('s18-ro').textContent = T('gen') + ' ' + gen + ' · ' + T('best') + ': Kp = ' + f(b.kp, 1) + ', Kd = ' + f(b.kd, 1) + ' · J: ' + f(best0.J, 3) + ' → ' + f(b.J, 3);
+    $('s18-au').textContent = timer ? T('stop') : T('auto'); $('s18-au').classList.toggle('on', !!timer);
+    document.querySelectorAll('#s18 .pl').forEach(p => { p.querySelector('span').textContent = T('p' + p.dataset.k); p.setAttribute('aria-pressed', +p.dataset.k === sel); });
+    $('s18-dt').textContent = T('q' + sel);
+  }
+
+  // шаги цикла (пояснения)
+  let sel = 1;
+  for (let k = 1; k <= 5; k++) {
+    const b = document.createElement('button'); b.className = 'pl'; b.dataset.k = k; b.innerHTML = '<i>' + k + '</i><span></span>';
+    b.onclick = () => { sel = k; render(); }; $('s18-pl').appendChild(b);
+  }
+
+  $('s18-nx').onclick = () => { stop(); next(); };
+  $('s18-au').onclick = auto;
+  $('s18-rs').onclick = () => { seed++; init(); };
+  $('s18-n').addEventListener('change', init);
+  $('s18-n').addEventListener('input', () => { $('s18-nv').textContent = $('s18-n').value; });
+  $('s18-m').addEventListener('input', render);
+  document.addEventListener('langchange', render);
+  document.addEventListener('slidechange', e => { if (e.detail.n !== 18) { stop(); render(); } });
+  init();
+})();
+</script>

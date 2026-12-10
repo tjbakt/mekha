@@ -1,0 +1,165 @@
+<!-- ===== Слайд 8. Уровень локального управления (RU / UZ) ===== -->
+<style>
+  #s8 .grid{display:grid;grid-template-columns:430px 1fr;gap:26px;margin-top:2px}
+  #s8 .info .r{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:8px;padding:8px 14px;margin:0 0 9px}
+  #s8 .info .r b{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+  #s8 .info .r span{font-size:18px;line-height:1.35}
+  #s8 .sim{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  #s8 .sim h3{margin:0 0 8px;font-size:21px}
+  #s8 .ph{display:flex;align-items:stretch;gap:6px;margin-bottom:10px}
+  #s8 .blk{flex:1;background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:6px 10px;transition:background .2s,border-color .2s}
+  #s8 .blk.on{background:#e3edf8;border-color:var(--blue)}
+  #s8 .blk b{display:block;font-size:16px}
+  #s8 .blk span{font-size:13px;color:var(--mute);line-height:1.25;display:block}
+  #s8 .ar{align-self:center;font-size:20px;color:var(--mute)}
+  #s8 .mid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  #s8 table{border-collapse:collapse;width:100%;font-size:16px}
+  #s8 th{font-size:13px;color:var(--mute);font-weight:600;text-align:left;padding:2px 6px}
+  #s8 td{padding:4px 6px;border-top:1px solid var(--line)}
+  #s8 td.v{font-variant-numeric:tabular-nums;font-weight:700;text-align:center;width:60px}
+  #s8 td.v.diff{color:var(--amber)}
+  #s8 .sw{font:inherit;font-size:15px;font-weight:700;cursor:pointer;width:54px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:3px 0}
+  #s8 .sw[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  #s8 .out{background:var(--paper);border-radius:10px;padding:8px 12px;font-size:15px}
+  #s8 .fm{font-family:Consolas,monospace;font-size:14px;line-height:1.4;margin:0 0 6px;word-break:break-word}
+  #s8 .ev{font-family:Consolas,monospace;font-size:13px;color:var(--mute);min-height:34px;margin:0 0 6px;word-break:break-word}
+  #s8 .mo{display:flex;align-items:center;gap:12px}
+  #s8 .mo svg{width:54px;height:54px;flex:none}
+  #s8 .gear.on{animation:s8spin 1s linear infinite;transform-origin:30px 30px}
+  @keyframes s8spin{to{transform:rotate(360deg)}}
+  #s8 .ctl{display:flex;align-items:center;gap:8px;margin-top:10px}
+  #s8 .ctl .sp{flex:1;font-size:15px;color:var(--mute)}
+  #s8 .bt{font:inherit;font-size:16px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:7px 16px;border-radius:8px}
+  #s8 .bt:hover,#s8 .bt.on{background:var(--blue);color:#fff}
+  #s8 .hint{font-size:14px;color:var(--mute);margin:8px 0 0;line-height:1.35}
+  @media (prefers-reduced-motion:reduce){#s8 .gear.on{animation:none}#s8 .blk{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 8</span>
+<h2 data-t="title">Уровень локального управления</h2>
+
+<div class="grid">
+  <div class="info">
+    <div class="r"><b data-t="lT">Задачи</b><span data-t="vT">Логика и последовательность операций, регулирование (ПИД), управление движением, блокировки и защиты.</span></div>
+    <div class="r"><b data-t="lE">Оборудование</b><span data-t="vE">ПЛК, программируемые контроллеры, ЧПУ, контроллеры движения, ПИД-регуляторы</span></div>
+    <div class="r"><b data-t="lC">Цикл</b><span data-t="vC">1–100 мс: контроллер циклически повторяет «ввод → программа → вывод»</span></div>
+    <div class="r"><b data-t="lL">Языки программирования</b><span data-t="vL">Стандарт IEC 61131-3: релейные схемы (LD), функциональные блоки (FBD), структурированный текст (ST)</span></div>
+  </div>
+
+  <div class="sim">
+    <h3 data-t="sh">Модель ПЛК: цикл сканирования</h3>
+    <div class="ph">
+      <div class="blk" id="s8-p0"><b>1. <span style="display:inline;font-size:16px;color:var(--ink)" data-t="n1">Опрос входов</span></b><span data-t="d1">Снимок входов в память</span></div><div class="ar">→</div>
+      <div class="blk" id="s8-p1"><b>2. <span style="display:inline;font-size:16px;color:var(--ink)" data-t="n2">Выполнение программы</span></b><span data-t="d2">Логика по снимку входов</span></div><div class="ar">→</div>
+      <div class="blk" id="s8-p2"><b>3. <span style="display:inline;font-size:16px;color:var(--ink)" data-t="n3">Обновление выходов</span></b><span data-t="d3">Запись результата на выходы</span></div>
+    </div>
+    <div class="mid">
+      <table>
+        <tr><th data-t="tIn">Вход</th><th data-t="tReal">Реальный</th><th data-t="tImg">Образ</th></tr>
+        <tr><td data-t="iStart">Пуск</td><td><button class="sw" id="s8-a" aria-pressed="false">0</button></td><td class="v" id="s8-ia">0</td></tr>
+        <tr><td data-t="iStop">Стоп</td><td><button class="sw" id="s8-b" aria-pressed="false">0</button></td><td class="v" id="s8-ib">0</td></tr>
+        <tr><td data-t="iOvl">Перегрузка</td><td><button class="sw" id="s8-c" aria-pressed="false">0</button></td><td class="v" id="s8-ic">0</td></tr>
+      </table>
+      <div class="out">
+        <p class="fm" id="s8-fm"></p>
+        <p class="ev" id="s8-ev"></p>
+        <div class="mo">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><g class="gear" id="s8-g">
+            <circle cx="30" cy="30" r="15" fill="#5b6b78"/><circle cx="30" cy="30" r="5" fill="#fff"/>
+            <g stroke="#5b6b78" stroke-width="7" stroke-linecap="round"><line x1="30" y1="4" x2="30" y2="14"/><line x1="30" y1="46" x2="30" y2="56"/><line x1="4" y1="30" x2="14" y2="30"/><line x1="46" y1="30" x2="56" y2="30"/>
+            <line x1="12" y1="12" x2="19" y2="19"/><line x1="41" y1="41" x2="48" y2="48"/><line x1="12" y1="48" x2="19" y2="41"/><line x1="41" y1="19" x2="48" y2="12"/></g></g></svg>
+          <div><span data-t="mot">Двигатель</span>: <b id="s8-mo"></b><br><small class="mute" id="s8-mi"></small></div>
+        </div>
+      </div>
+    </div>
+    <div class="ctl">
+      <button class="bt" id="s8-step" data-t="step">Шаг</button>
+      <button class="bt" id="s8-auto" data-t="auto">Авто</button>
+      <button class="bt" id="s8-rst" data-t="rst">Сброс</button>
+      <span class="sp"><span data-t="scan">Циклов:</span> <b id="s8-n">0</b></span>
+    </div>
+    <p class="hint" data-t="hint">Попробуйте: включите «Пуск», сделайте 3 шага, затем выключите «Пуск» и сделайте ещё цикл: двигатель держится на самоподхвате. Изменение входа виден программе только после следующего «Опроса входов».</p>
+  </div>
+</div>
+
+<script>
+I18N.add('s8', {
+  ru: {
+    tag:'Слайд 8', title:'Уровень локального управления',
+    lT:'Задачи', vT:'Логика и последовательность операций, регулирование (ПИД), управление движением, блокировки и защиты.',
+    lE:'Оборудование', vE:'ПЛК, программируемые контроллеры, ЧПУ, контроллеры движения, ПИД-регуляторы',
+    lC:'Цикл', vC:'1–100 мс: контроллер циклически повторяет «ввод → программа → вывод»',
+    lL:'Языки программирования', vL:'Стандарт IEC 61131-3: релейные схемы (LD), функциональные блоки (FBD), структурированный текст (ST)',
+    sh:'Модель ПЛК: цикл сканирования',
+    n1:'Опрос входов', d1:'Снимок входов в память', n2:'Выполнение программы', d2:'Логика по снимку входов', n3:'Обновление выходов', d3:'Запись результата на выходы',
+    tIn:'Вход', tReal:'Реальный', tImg:'Образ', iStart:'Пуск', iStop:'Стоп', iOvl:'Перегрузка', mot:'Двигатель',
+    opOr:'ИЛИ', opAnd:'И', opNot:'НЕ', mImg:'в памяти', mOut:'физический выход', on:'вкл', off:'выкл',
+    step:'Шаг', auto:'Авто', stop:'Стоп авто', rst:'Сброс', scan:'Циклов:',
+    hint:'Попробуйте: включите «Пуск», сделайте 3 шага, затем выключите «Пуск» и сделайте ещё цикл: двигатель держится на самоподхвате. Изменение входа видно программе только после следующего «Опроса входов».'
+  },
+  uz: {
+    tag:'Slayd 8', title:'Lokal boshqaruv darajasi',
+    lT:'Vazifalar', vT:'Mantiq va operatsiyalar ketma-ketligi, rostlash (PID), harakatni boshqarish, blokirovkalar va himoyalar.',
+    lE:'Uskunalar', vE:'DMK, dasturlanuvchi kontrollerlar, RDB, harakat kontrollerlari, PID-rostlagichlar',
+    lC:'Sikl', vC:'1–100 ms: kontroller «kirish → dastur → chiqish» siklini takrorlab turadi',
+    lL:'Dasturlash tillari', vL:'IEC 61131-3 standarti: rele sxemalari (LD), funksional bloklar (FBD), tuzilgan matn (ST)',
+    sh:'DMK modeli: skanerlash sikli',
+    n1:'Kirishlarni soʻrash', d1:'Kirishlar holatini xotiraga olish', n2:'Dasturni bajarish', d2:'Kirishlar nusxasi boʻyicha mantiq', n3:'Chiqishlarni yangilash', d3:'Natijani chiqishlarga yozish',
+    tIn:'Kirish', tReal:'Haqiqiy', tImg:'Nusxa', iStart:'Start', iStop:'Stop', iOvl:'Ortiqcha yuklanish', mot:'Dvigatel',
+    opOr:'YOKI', opAnd:'VA', opNot:'INKOR', mImg:'xotirada', mOut:'jismoniy chiqish', on:'yoniq', off:'oʻchiq',
+    step:'Qadam', auto:'Avto', stop:'Avtoni toʻxtatish', rst:'Tozalash', scan:'Sikllar:',
+    hint:'Sinab koʻring: «Start» ni yoqing, 3 qadam bajaring, soʻng «Start» ni oʻchirib, yana bir sikl bajaring: dvigatel oʻz-oʻzini ushlab turadi. Kirish oʻzgarishi dasturga faqat keyingi «Kirishlarni soʻrash»dan keyin koʻrinadi.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s8', k);
+  const K = ['a', 'b', 'c'];                       // Пуск, Стоп, Перегрузка
+  let real, img, mImg, mOut, phase, scan, ev, timer = null;   // ev: данные последнего вычисления программы
+
+  function reset() { real = [0, 0, 0]; img = [0, 0, 0]; mImg = 0; mOut = 0; phase = -1; scan = 0; ev = null; stopAuto(); render(); }
+
+  function step() {
+    phase = (phase + 1) % 3;
+    if (phase === 0) img = real.slice();
+    else if (phase === 1) {
+      const r = ((img[0] || mImg) && !img[1] && !img[2]) ? 1 : 0;
+      ev = { a: img[0], m: mImg, b: img[1], c: img[2], r: r };
+      mImg = r;
+    } else { mOut = mImg; scan++; }
+    render();
+  }
+
+  function stopAuto() { if (timer) { clearInterval(timer); timer = null; } const b = $('s8-auto'); if (b) { b.classList.remove('on'); b.textContent = T('auto'); } }
+  function toggleAuto() {
+    if (timer) { stopAuto(); return; }
+    timer = setInterval(step, 900);
+    $('s8-auto').classList.add('on'); $('s8-auto').textContent = T('stop');
+  }
+
+  function render() {
+    for (let i = 0; i < 3; i++) {
+      const sw = $('s8-' + K[i]); sw.textContent = real[i]; sw.setAttribute('aria-pressed', real[i] ? 'true' : 'false');
+      const v = $('s8-i' + K[i]); v.textContent = img[i]; v.classList.toggle('diff', real[i] !== img[i]);
+      $('s8-p' + i).classList.toggle('on', phase === i);
+    }
+    $('s8-fm').textContent = T('mot') + ' := (' + T('iStart') + ' ' + T('opOr') + ' ' + T('mot') + ') ' + T('opAnd') + ' ' + T('opNot') + ' ' + T('iStop') + ' ' + T('opAnd') + ' ' + T('opNot') + ' ' + T('iOvl');
+    $('s8-ev').textContent = ev ? '(' + T('iStart') + '=' + ev.a + ' ' + T('opOr') + ' ' + T('mot') + '=' + ev.m + ') ' + T('opAnd') + ' ' + T('opNot') + ' ' + T('iStop') + '=' + ev.b +
+      ' ' + T('opAnd') + ' ' + T('opNot') + ' ' + T('iOvl') + '=' + ev.c + ' → ' + ev.r : '';
+    $('s8-mo').textContent = mOut ? T('on') : T('off');
+    $('s8-mi').textContent = T('mImg') + ': ' + mImg + ' · ' + T('mOut') + ': ' + mOut;
+    $('s8-g').classList.toggle('on', !!mOut);
+    $('s8-n').textContent = scan;
+    if (!timer) $('s8-auto').textContent = T('auto');
+  }
+
+  K.forEach((k, i) => $('s8-' + k).addEventListener('click', () => { real[i] = real[i] ? 0 : 1; render(); }));
+  $('s8-step').onclick = step;
+  $('s8-auto').onclick = toggleAuto;
+  $('s8-rst').onclick = reset;
+  document.addEventListener('langchange', render);
+  document.addEventListener('slidechange', e => { if (e.detail.n !== 8) stopAuto(); });
+  reset();
+})();
+</script>

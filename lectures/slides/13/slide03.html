@@ -1,0 +1,166 @@
+<!-- ===== Слайд 3. Проблемная ситуация (RU / UZ) ===== -->
+<style>
+  #s3 .grid{display:grid;grid-template-columns:560px 1fr;gap:36px;margin-top:4px}
+  #s3 .scn{font-size:21px;line-height:1.4;margin:0 0 10px}
+  #s3 .arm{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px}
+  #s3 .arm svg{width:100%;height:auto;display:block}
+  #s3 .arm .row{display:flex;align-items:center;gap:12px;margin-top:4px}
+  #s3 .arm .st{flex:1;font-size:16px;color:var(--mute)}
+  #s3 .tg{font:inherit;font-size:16px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:7px 14px;border-radius:8px;white-space:nowrap}
+  #s3 .tg:hover,#s3 .tg.on{background:var(--blue);color:#fff}
+  #s3 .link{transition:transform .6s ease}
+  #s3 .load{transition:all .4s ease}
+  #s3 .qs{margin:12px 0 0;padding:0 0 0 22px}
+  #s3 .qs li{font-size:18px;line-height:1.35;margin:3px 0}
+  #s3 .qh{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:12px 0 0}
+  #s3 .poll{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  #s3 .poll h3{margin:0 0 12px;font-size:24px}
+  #s3 .opt{display:grid;grid-template-columns:36px 1fr 64px;gap:12px;align-items:center;width:100%;text-align:left;
+    font:inherit;font-size:18px;line-height:1.3;cursor:pointer;background:var(--paper);border:1px solid var(--line);
+    border-radius:10px;padding:9px 12px;margin:0 0 8px;color:var(--ink);position:relative;overflow:hidden}
+  #s3 .opt:hover{border-color:var(--blue)}
+  #s3 .opt .bar{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(31,95,168,.16);transition:width .35s;z-index:0}
+  #s3 .opt>*:not(.bar){position:relative;z-index:1}
+  #s3 .opt b.l{width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:17px}
+  #s3 .opt .cnt{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue)}
+  #s3 .ctl{display:flex;align-items:center;gap:10px;margin-top:6px}
+  #s3 .ctl .sp{flex:1;font-size:17px;color:var(--mute)}
+  #s3 .ctl button{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:8px}
+  #s3 .ctl button:hover{border-color:var(--blue)}
+  #s3 .hint{font-size:16px;color:var(--mute);margin:10px 0 0}
+  @media (prefers-reduced-motion:reduce){#s3 .link,#s3 .load,#s3 .opt .bar{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 3</span>
+<h2 data-t="title">Проблемная ситуация</h2>
+
+<div class="grid">
+  <div>
+    <p class="scn" data-t="scn">Манипулятор настроен для пустого захвата. Он подхватил груз вдвое тяжелее расчётного. Что произойдёт и что делать?</p>
+
+    <div class="arm">
+      <svg viewBox="0 0 520 170" role="img" data-t-attr="aria-label:alt" aria-label="Манипулятор с грузом">
+        <rect x="20" y="140" width="90" height="20" rx="4" fill="#5b6b78"/>
+        <rect x="52" y="100" width="26" height="42" rx="4" fill="#5b6b78"/>
+        <line x1="65" y1="104" x2="190" y2="55" stroke="#1f5fa8" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="190" cy="55" r="11" fill="#14212b"/>
+        <g class="link" id="s3-fore" style="transform-origin:190px 55px">
+          <line x1="190" y1="55" x2="350" y2="85" stroke="#2a8466" stroke-width="12" stroke-linecap="round"/>
+          <path d="M350 80 v22 M350 80 h-12 M350 102 h-12" stroke="#14212b" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <g id="s3-load" class="load">
+            <rect id="s3-box" x="322" y="104" width="34" height="34" rx="4" fill="#d98a0b"/>
+            <text id="s3-m" x="339" y="127" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" font-family="Segoe UI,Arial,sans-serif">m</text>
+          </g>
+        </g>
+      </svg>
+      <div class="row">
+        <span class="st" id="s3-st" data-t="stN">Регулятор настроен именно под такую нагрузку.</span>
+        <button class="tg" id="s3-tg" data-t="tgN">Взять груз ×2</button>
+      </div>
+    </div>
+
+    <p class="qh" data-t="qh">Вопросы для размышления</p>
+    <ol class="qs">
+      <li data-t="q1">Как система узнает, что масса изменилась?</li>
+      <li data-t="q2">Кто и на каком уровне принимает решение о перенастройке?</li>
+      <li data-t="q3">Достаточно ли одного регулятора для такой задачи?</li>
+    </ol>
+  </div>
+
+  <div class="poll">
+    <h3 data-t="ph">Ваш прогноз? Голосование</h3>
+    <div id="s3-opts"></div>
+    <div class="ctl">
+      <span class="sp"><span data-t="votes">Голосов:</span> <b id="s3-n">0</b></span>
+      <button id="s3-undo" data-t="undo">Отменить</button>
+      <button id="s3-reset" data-t="reset">Сбросить</button>
+    </div>
+    <p class="hint" data-t="hint">Нажимайте на вариант за каждого проголосовавшего. Ответ обсудим по ходу лекции и подведём итог в конце.</p>
+  </div>
+</div>
+
+<script>
+I18N.add('s3', {
+  ru: {
+    tag:'Слайд 3', title:'Проблемная ситуация',
+    scn:'Манипулятор настроен для пустого захвата. Он подхватил груз вдвое тяжелее расчётного. Что произойдёт и что делать?',
+    alt:'Манипулятор с грузом', stN:'Регулятор настроен именно под такую нагрузку.', stH:'Нагрузка выросла вдвое, а настройки регулятора прежние.',
+    tgN:'Взять груз ×2', tgH:'Вернуть обычный груз',
+    qh:'Вопросы для размышления',
+    q1:'Как система узнает, что масса изменилась?',
+    q2:'Кто и на каком уровне принимает решение о перенастройке?',
+    q3:'Достаточно ли одного регулятора для такой задачи?',
+    ph:'Ваш прогноз? Голосование', votes:'Голосов:', undo:'Отменить', reset:'Сбросить',
+    hint:'Нажимайте на вариант за каждого проголосовавшего. Ответ обсудим по ходу лекции и подведём итог в конце.',
+    oA:'Ничего: регулятор сам справится',
+    oB:'Манипулятор замедлится, просядет, возможны колебания',
+    oC:'Нужна адаптация: перенастройка параметров регулятора под новую массу',
+    oD:'Заменить привод на более мощный'
+  },
+  uz: {
+    tag:'Slayd 3', title:'Muammoli vaziyat',
+    scn:'Manipulyator boʻsh tutqich uchun sozlangan. U hisobiy ogʻirlikdan ikki baravar ogʻir yukni koʻtardi. Nima sodir boʻladi va nima qilish kerak?',
+    alt:'Yuk koʻtargan manipulyator', stN:'Rostlagich aynan shu yuklamaga sozlangan.', stH:'Yuklama ikki baravar oshdi, rostlagich sozlamalari esa avvalgidek.',
+    tgN:'Yukni ×2 qilish', tgH:'Oddiy yukka qaytish',
+    qh:'Oʻylab koʻrish uchun savollar',
+    q1:'Tizim massa oʻzgarganini qanday biladi?',
+    q2:'Qayta sozlash haqidagi qarorni kim va qaysi darajada qabul qiladi?',
+    q3:'Bunday masala uchun bitta rostlagich yetarlimi?',
+    ph:'Sizning bashoratingiz? Ovoz berish', votes:'Ovozlar:', undo:'Bekor qilish', reset:'Tozalash',
+    hint:'Har bir ovoz bergan uchun variantni bosing. Javobni maʼruza davomida muhokama qilamiz va oxirida yakunlaymiz.',
+    oA:'Hech narsa: rostlagich oʻzi uddalaydi',
+    oB:'Manipulyator sekinlashadi, choʻkadi, tebranishlar boʻlishi mumkin',
+    oC:'Moslashuv kerak: rostlagich parametrlarini yangi massaga qayta sozlash',
+    oD:'Yuritmani quvvatliroq yuritmaga almashtirish'
+  }
+});
+
+(function () {
+  const root = document.getElementById('s3');
+  const keys = ['A', 'B', 'C', 'D'];
+  let counts = [0, 0, 0, 0], history = [];
+  try { const s = JSON.parse(localStorage.getItem('poll3')); if (Array.isArray(s.counts)) { counts = s.counts; history = s.history || []; } } catch (e) {}
+
+  // --- голосование ---
+  const box = document.getElementById('s3-opts');
+  keys.forEach((k, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<i class="bar"></i><b class="l">' + k + '</b><span data-t="o' + k + '"></span><span class="cnt"></span>';
+    b.onclick = () => { counts[i]++; history.push(i); render(); };
+    box.appendChild(b);
+  });
+  function render() {
+    const total = counts.reduce((a, b) => a + b, 0);
+    box.querySelectorAll('.opt').forEach((b, i) => {
+      const p = total ? Math.round(counts[i] / total * 100) : 0;
+      b.querySelector('.bar').style.width = p + '%';
+      b.querySelector('.cnt').textContent = counts[i] + (total ? ' · ' + p + '%' : '');
+    });
+    document.getElementById('s3-n').textContent = total;
+    try { localStorage.setItem('poll3', JSON.stringify({ counts, history })); } catch (e) {}
+  }
+  document.getElementById('s3-undo').onclick = () => { const i = history.pop(); if (i !== undefined) { counts[i]--; render(); } };
+  document.getElementById('s3-reset').onclick = () => { counts = [0, 0, 0, 0]; history = []; render(); };
+
+  // --- манипулятор: груз ×2 ---
+  let heavy = false;
+  const fore = document.getElementById('s3-fore'), bx = document.getElementById('s3-box'),
+        mt = document.getElementById('s3-m'), st = document.getElementById('s3-st'), tg = document.getElementById('s3-tg');
+  tg.onclick = () => {
+    heavy = !heavy;
+    fore.style.transform = heavy ? 'rotate(9deg)' : 'rotate(0deg)';
+    bx.setAttribute('width', heavy ? 48 : 34); bx.setAttribute('height', heavy ? 48 : 34);
+    bx.setAttribute('x', heavy ? 315 : 322); bx.setAttribute('y', 104);
+    mt.setAttribute('x', heavy ? 339 : 339); mt.setAttribute('y', heavy ? 134 : 127);
+    mt.textContent = heavy ? '2m' : 'm';
+    st.dataset.t = heavy ? 'stH' : 'stN';
+    tg.dataset.t = heavy ? 'tgH' : 'tgN';
+    tg.classList.toggle('on', heavy);
+    I18N.apply(root);
+  };
+
+  render();
+  I18N.apply(root);   // подписи вариантов, созданные скриптом
+})();
+</script>

@@ -1,0 +1,153 @@
+<!-- ===== Слайд 7. Полевой уровень (RU / UZ) ===== -->
+<style>
+  #s7 .intro{font-size:20px;line-height:1.4;color:var(--mute);margin:0 0 10px;max-width:none}
+  #s7 .sig{display:flex;gap:10px;margin:0 0 12px;align-items:stretch}
+  #s7 .sig b{flex:none;align-self:center;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600;max-width:90px;line-height:1.2}
+  #s7 .sig span.c{flex:1;background:#fff;border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:8px;padding:6px 12px;font-size:16px;line-height:1.3}
+  #s7 .grid{display:grid;grid-template-columns:560px 1fr;gap:26px}
+  #s7 .tabs{display:flex;margin-bottom:8px}
+  #s7 .tabs button{flex:1;font:inherit;font-size:19px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 12px}
+  #s7 .tabs button:first-child{border-radius:8px 0 0 8px}
+  #s7 .tabs button:last-child{border-radius:0 8px 8px 0;border-left:0}
+  #s7 .tabs button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  #s7 .it{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:0 0 7px}
+  #s7 .it b{display:block;font-size:19px}
+  #s7 .it span{font-size:16px;color:var(--mute);line-height:1.3}
+  #s7 .lab{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 20px}
+  #s7 .lab h3{margin:0 0 2px;font-size:22px}
+  #s7 .rng{font-size:15px;color:var(--mute);margin:0 0 8px}
+  #s7 .sl{display:flex;align-items:center;gap:12px;font-size:18px}
+  #s7 .sl input{flex:1}
+  #s7 .sl b{min-width:48px;text-align:right;font-size:22px;color:var(--blue)}
+  #s7 .big{display:flex;gap:18px;margin:8px 0 2px}
+  #s7 .big div{flex:1;background:var(--paper);border-radius:8px;padding:6px 12px}
+  #s7 .big small{display:block;font-size:14px;color:var(--mute)}
+  #s7 .big strong{font-size:26px;font-variant-numeric:tabular-nums}
+  #s7 .scale{position:relative;height:20px;background:var(--line);border-radius:10px;margin:12px 0 22px}
+  #s7 .scale i{display:block;height:100%;border-radius:10px;background:var(--green);transition:width .2s,background .2s}
+  #s7 .scale i.bad{background:#b3382c}
+  #s7 .scale em{position:absolute;top:22px;transform:translateX(-50%);font-style:normal;font-size:13px;color:var(--mute)}
+  #s7 .scale u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.5}
+  #s7 .stt{font-size:18px;font-weight:600;margin:0 0 8px}
+  #s7 .stt.ok{color:var(--green)}
+  #s7 .stt.bad{color:#b3382c}
+  #s7 .bt{font:inherit;font-size:16px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:7px 14px;border-radius:8px}
+  #s7 .bt:hover,#s7 .bt.on{background:var(--blue);color:#fff}
+  #s7 .why{font-size:15px;color:var(--mute);margin:10px 0 0;line-height:1.35}
+  @media (prefers-reduced-motion:reduce){#s7 .scale i{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 7</span>
+<h2 data-t="title">Полевой уровень</h2>
+<p class="intro" data-t="intro">Полевой уровень — «органы чувств и мышцы» системы: датчики измеряют, приводы действуют. Здесь самые быстрые циклы и прямой контакт с физическим процессом.</p>
+
+<div class="sig"><b data-t="sigH">Типы сигналов</b>
+  <span class="c" data-t="sg1">Аналоговые: 4–20 мА, 0–10 В</span>
+  <span class="c" data-t="sg2">Дискретные: 24 В, «вкл/выкл»</span>
+  <span class="c" data-t="sg3">Цифровые: полевые шины (Modbus, PROFIBUS, CAN, IO-Link)</span></div>
+
+<div class="grid">
+  <div>
+    <div class="tabs" role="group">
+      <button id="s7-ts" aria-pressed="true" data-t="tabS">Датчики</button><button id="s7-ta" aria-pressed="false" data-t="tabA">Приводы</button>
+    </div>
+    <div id="s7-list"></div>
+  </div>
+
+  <div class="lab">
+    <h3 data-t="lh">Эксперимент: токовая петля 4–20 мА</h3>
+    <p class="rng" data-t="rng">Датчик температуры: 0…200 °C → 4…20 мА</p>
+    <div class="sl"><span data-t="lbT">Температура, °C</span><input type="range" id="s7-r" min="0" max="200" step="1" value="85" data-t-attr="aria-label:lbT"><b id="s7-v">85</b></div>
+    <div class="big"><div><small data-t="lbI">Ток в линии</small><strong id="s7-i"></strong></div><div><small data-t="lbR">Контроллер считал</small><strong id="s7-c"></strong></div></div>
+    <div class="scale"><i id="s7-f"></i><u style="left:15%"></u><u style="left:83.3%"></u>
+      <em style="left:0">0</em><em style="left:16.7%">4</em><em style="left:83.3%">20</em><em style="left:100%">24 <span data-t="ma">мА</span></em></div>
+    <p class="stt" id="s7-s"></p>
+    <button class="bt" id="s7-b"></button>
+    <p class="why" data-t="why">Почему начало шкалы 4 мА, а не 0? Нулевой ток означает обрыв линии, а не 0 °C.</p>
+  </div>
+</div>
+
+<script>
+I18N.add('s7', {
+  ru: {
+    tag:'Слайд 7', title:'Полевой уровень',
+    intro:'Полевой уровень — «органы чувств и мышцы» системы: датчики измеряют, приводы действуют. Здесь самые быстрые циклы и прямой контакт с физическим процессом.',
+    sigH:'Типы сигналов', sg1:'Аналоговые: 4–20 мА, 0–10 В', sg2:'Дискретные: 24 В, «вкл/выкл»', sg3:'Цифровые: полевые шины (Modbus, PROFIBUS, CAN, IO-Link)',
+    tabS:'Датчики', tabA:'Приводы',
+    s1n:'Положение и скорость', s1d:'энкодер, резольвер, индуктивный датчик',
+    s2n:'Температура', s2d:'термопара, термометр сопротивления Pt100',
+    s3n:'Давление', s3d:'преобразователь давления с токовым выходом',
+    s4n:'Сила и масса', s4d:'тензодатчик, динамометр',
+    s5n:'Ток и напряжение', s5d:'шунт, датчик Холла',
+    a1n:'Электропривод', a1d:'двигатель, преобразователь частоты, сервопривод',
+    a2n:'Пневмопривод', a2d:'пневмоцилиндр, пневмораспределитель',
+    a3n:'Гидропривод', a3d:'гидроцилиндр, насос, гидрораспределитель',
+    a4n:'Клапаны и задвижки', a4d:'клапан с электроприводом, соленоидный клапан',
+    a5n:'Коммутация', a5d:'реле, контактор, твердотельное реле',
+    lh:'Эксперимент: токовая петля 4–20 мА', rng:'Датчик температуры: 0…200 °C → 4…20 мА', lbT:'Температура, °C',
+    lbI:'Ток в линии', lbR:'Контроллер считал', ma:'мА',
+    ok:'Сигнал в норме', low:'Ток ниже 3,6 мА: обрыв линии, авария', brk:'Оборвать линию', fix:'Восстановить линию',
+    why:'Почему начало шкалы 4 мА, а не 0? Нулевой ток означает обрыв линии, а не 0 °C.'
+  },
+  uz: {
+    tag:'Slayd 7', title:'Dala darajasi',
+    intro:'Dala darajasi — tizimning «sezgi organlari va mushaklari»: datchiklar oʻlchaydi, yuritmalar harakat qiladi. Bu yerda eng tez sikllar va jarayon bilan toʻgʻridan-toʻgʻri aloqa mavjud.',
+    sigH:'Signal turlari', sg1:'Analog: 4–20 mA, 0–10 V', sg2:'Diskret: 24 V, «yoniq/oʻchiq»', sg3:'Raqamli: dala shinalari (Modbus, PROFIBUS, CAN, IO-Link)',
+    tabS:'Datchiklar', tabA:'Yuritmalar',
+    s1n:'Holat va tezlik', s1d:'enkoder, rezolver, induktiv datchik',
+    s2n:'Harorat', s2d:'termojuft, Pt100 qarshilik termometri',
+    s3n:'Bosim', s3d:'tok chiqishli bosim oʻzgartirgichi',
+    s4n:'Kuch va massa', s4d:'tenzodatchik, dinamometr',
+    s5n:'Tok va kuchlanish', s5d:'shunt, Xoll datchigi',
+    a1n:'Elektr yuritma', a1d:'dvigatel, chastota oʻzgartirgichi, servoyuritma',
+    a2n:'Pnevmoyuritma', a2d:'pnevmosilindr, pnevmotaqsimlagich',
+    a3n:'Gidroyuritma', a3d:'gidrosilindr, nasos, gidrotaqsimlagich',
+    a4n:'Klapan va zadvijkalar', a4d:'elektr yuritmali klapan, solenoid klapan',
+    a5n:'Kommutatsiya', a5d:'rele, kontaktor, qattiq jismli rele',
+    lh:'Tajriba: 4–20 mA tok sirtmogʻi', rng:'Harorat datchigi: 0…200 °C → 4…20 mA', lbT:'Harorat, °C',
+    lbI:'Liniyadagi tok', lbR:'Kontroller oʻqigan qiymat', ma:'mA',
+    ok:'Signal meʼyorda', low:'Tok 3,6 mA dan past: liniya uzilgan, avariya', brk:'Liniyani uzish', fix:'Liniyani tiklash',
+    why:'Shkala boshi nega 0 emas, 4 mA? Nol tok liniya uzilganini bildiradi, 0 °C ni emas.'
+  }
+});
+
+(function () {
+  const root = document.getElementById('s7');
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s7', k);
+  const fmt = (x, d) => x.toLocaleString('ru-RU', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  // --- вкладки: датчики / приводы ---
+  let html = '';
+  for (let i = 1; i <= 5; i++) html += '<div class="it"><b id="s7-n' + i + '"></b><span id="s7-d' + i + '"></span></div>';
+  $('s7-list').innerHTML = html;
+  function tab(p) {
+    for (let i = 1; i <= 5; i++) { $('s7-n' + i).dataset.t = p + i + 'n'; $('s7-d' + i).dataset.t = p + i + 'd'; }
+    $('s7-ts').setAttribute('aria-pressed', p === 's');
+    $('s7-ta').setAttribute('aria-pressed', p === 'a');
+    I18N.apply(root);
+  }
+  $('s7-ts').onclick = () => tab('s');
+  $('s7-ta').onclick = () => tab('a');
+
+  // --- токовая петля 4–20 мА ---
+  let broken = false;
+  function render() {
+    const t = +$('s7-r').value;
+    $('s7-v').textContent = t;
+    const i = broken ? 0 : 4 + 16 * t / 200;
+    const low = i < 3.6;
+    $('s7-i').textContent = fmt(i, 2) + ' ' + T('ma');
+    $('s7-c').textContent = low ? '—' : fmt((i - 4) / 16 * 200, 1) + ' °C';
+    const f = $('s7-f'); f.style.width = (i / 24 * 100) + '%'; f.classList.toggle('bad', low);
+    const s = $('s7-s'); s.textContent = low ? T('low') : T('ok'); s.className = 'stt ' + (low ? 'bad' : 'ok');
+    const b = $('s7-b'); b.textContent = broken ? T('fix') : T('brk'); b.classList.toggle('on', broken);
+  }
+  $('s7-r').addEventListener('input', render);
+  $('s7-b').onclick = () => { broken = !broken; render(); };
+  document.addEventListener('langchange', render);
+
+  tab('s');
+  render();
+})();
+</script>

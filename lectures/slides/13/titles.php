@@ -1,0 +1,33 @@
+<?php
+// Список слайдов: порядок = номер слайда. Файл слайда: slides/slideNN.html
+// Формат: [русское название, узбекское название (латиница)]
+return [
+    ['Титульный слайд', 'Sarlavha slaydi'],
+    ['Цель и задачи лекции', 'Maʼruzaning maqsad va vazifalari'],
+    ['Проблемная ситуация', 'Muammoli vaziyat'],
+    ['Понятие мехатронной системы', 'Mexatron tizim tushunchasi'],
+    ['Понятие многоуровневого управления', 'Koʻp darajali boshqaruv tushunchasi'],
+    ['Иерархическая структура управления', 'Boshqaruvning iyerarxik tuzilmasi'],
+    ['Полевой уровень', 'Dala darajasi'],
+    ['Уровень локального управления', 'Lokal boshqaruv darajasi'],
+    ['Диспетчерский уровень SCADA', 'SCADA dispetcherlik darajasi'],
+    ['Производственный и стратегический уровни', 'Ishlab chiqarish va strategik darajalar'],
+    ['Информационные потоки между уровнями', 'Darajalar oʻrtasidagi axborot oqimlari'],
+    ['Преимущества и ограничения многоуровневых систем', 'Koʻp darajali tizimlarning afzallik va cheklovlari'],
+    ['Понятие интеллектуальной системы управления', 'Intellektual boshqaruv tizimi tushunchasi'],
+    ['Архитектура интеллектуальной системы', 'Intellektual tizim arxitekturasi'],
+    ['Нечёткая логика', 'Norav mantiq'],
+    ['Искусственные нейронные сети', 'Sunʼiy neyron tarmoqlar'],
+    ['Экспертные системы', 'Ekspert tizimlar'],
+    ['Генетические алгоритмы', 'Genetik algoritmlar'],
+    ['Обучение с подкреплением', 'Mustahkamlovchi oʻqitish'],
+    ['Сравнение интеллектуальных методов', 'Intellektual usullarni taqqoslash'],
+    ['Интеграция искусственного интеллекта в мехатронные системы', 'Sunʼiy intellektni mexatron tizimlarga integratsiya qilish'],
+    ['Интеллектуальное управление промышленным роботом', 'Sanoat robotini intellektual boshqarish'],
+    ['Практический инженерный кейс', 'Amaliy muhandislik keysi'],
+    ['Безопасность и надёжность', 'Xavfsizlik va ishonchlilik'],
+    ['Интерактивное задание № 1', '1-interaktiv topshiriq'],
+    ['Интерактивное задание № 2', '2-interaktiv topshiriq'],
+    ['Итоговый контроль знаний', 'Yakuniy bilim nazorati'],
+    ['Заключение и самостоятельная работа', 'Xulosa va mustaqil ish'],
+];

@@ -1,0 +1,62 @@
+/* ===== Общие стили презентации (работает без интернета) ===== */
+:root{
+  --bg:#dfe6ec; --paper:#f7f9fb; --ink:#14212b; --mute:#5b6b78; --line:#cbd5dd;
+  --blue:#1f5fa8; --blue-d:#154479; --amber:#d98a0b; --green:#2a8466;
+  --font:"Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font)}
+
+/* Сцена 1280x720 масштабируется под окно (см. app.js) */
+#viewport{position:absolute;inset:0 0 48px 0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{position:relative;width:1280px;height:720px;flex:none;transform-origin:center center;
+  background:var(--paper);box-shadow:0 8px 40px rgba(20,33,43,.18);border-radius:6px;overflow:hidden}
+.slide{position:absolute;inset:0;padding:48px 64px;display:none}
+.slide.active{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.active{animation:none}}
+
+h1{font-size:48px;line-height:1.08;margin:0 0 16px;font-weight:800}
+h2{font-size:30px;margin:0 0 18px;font-weight:700}
+p,li{font-size:20px;line-height:1.45}
+.mute{color:var(--mute)}
+.tag{display:inline-block;padding:3px 14px;border-radius:14px;background:var(--blue);color:#fff;font-size:16px;margin-bottom:14px}
+.btn{font:inherit;font-size:14px;cursor:pointer;border:0;background:var(--blue);color:#fff;padding:12px 28px;border-radius:8px}
+.btn:hover{background:var(--blue-d)}
+.placeholder{height:100%;display:flex;flex-direction:column;justify-content:center}
+code{background:#e6ecf1;padding:2px 8px;border-radius:4px;font-size:.85em}
+
+/* Панель управления */
+#controls{position:fixed;left:0;right:0;bottom:0;height:48px;display:flex;align-items:center;gap:10px;
+  padding:0 16px;background:var(--paper);border-top:1px solid var(--line)}
+#controls button{font:inherit;font-size:18px;min-width:40px;height:34px;cursor:pointer;border:1px solid var(--line);
+  background:#fff;color:var(--ink);border-radius:6px}
+#controls button:hover{border-color:var(--blue)}
+#counter{font-variant-numeric:tabular-nums;color:var(--mute);min-width:64px;text-align:center}
+#progress{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+#progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* Оглавление */
+#menu{position:fixed;left:0;top:0;bottom:48px;width:340px;overflow:auto;background:var(--paper);
+  border-right:1px solid var(--line);padding:16px 20px;z-index:10;box-shadow:4px 0 20px rgba(0,0,0,.12)}
+#menu[hidden]{display:none}
+#menu h3{margin:0 0 8px}
+#menu ol{padding-left:24px;margin:0}
+#menu li{font-size:15px;line-height:1.35;margin:4px 0}
+#menu a{color:var(--ink);text-decoration:none}
+#menu a:hover,#menu a.cur{color:var(--blue);font-weight:600}
+
+/* Переключатель языка */
+#lang{display:flex}
+#lang button{min-width:46px;font-size:15px;font-weight:600;border-radius:0}
+#lang button:first-child{border-radius:6px 0 0 6px}
+#lang button:last-child{border-radius:0 6px 6px 0;border-left:0}
+#lang button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* Страницы меню */
+body.menu{overflow:auto}
+.menu main{max-width:760px;margin:0 auto;padding:32px 20px;text-align:center}
+.menu .btn{display:block;margin:10px 0;font-size:18px;text-decoration:none}
+.menu #lang{justify-content:flex-end}
+.menu #lang button{height:34px;cursor:pointer;border:1px solid var(--line);background:#fff}
