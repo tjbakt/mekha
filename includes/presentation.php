@@ -1,6 +1,7 @@
 <?php
 // Показ презентации. Переменные $section, $id, $topic, $dir задаёт section.php
 $titles = require "$dir/titles.php";
+$e = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
 <html lang="ru">

@@ -1,0 +1,114 @@
+<!-- ===== Тема 14. Слайд 8. Структура мехатронного модуля (RU / UZ) ===== -->
+<style>
+  #s8 svg{display:block;width:100%;height:auto;margin-top:6px}
+  #s8 .wire{fill:none;stroke:var(--mute);stroke-width:3;marker-end:url(#s8-arrow)}
+  #s8 .blk{cursor:pointer}
+  #s8 .blk:focus{outline:none}
+  #s8 .blk rect{fill:var(--c);stroke:transparent;stroke-width:6}
+  #s8 .blk:hover rect,#s8 .blk:focus rect,#s8 .blk.on rect{stroke:var(--amber)}
+  #s8 .blk text{fill:#fff;font-size:19px;font-weight:600;text-anchor:middle;font-family:var(--font)}
+  #s8 .panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 22px;font-size:20px;line-height:1.45;min-height:96px;margin:16px 0}
+</style>
+
+<h2 data-t="title"></h2>
+<svg viewBox="-4 30 1160 315" role="group" data-t-attr="aria-label:alt">
+  <defs><marker id="s8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5b6b78"/></marker></defs>
+  <path class="wire" d="M190 85H237"/><path class="wire" d="M430 85H477"/><path class="wire" d="M670 85H717"/><path class="wire" d="M910 85H957"/>
+  <path class="wire" d="M550 130V197"/><path class="wire" d="M420 245H130V133"/>
+  <path class="wire" d="M1055 130V197"/><path class="wire" d="M1020 290V325H60V133"/>
+  <g class="blk" tabindex="0" style="--c:#154479"><rect x="0" y="40" width="190" height="90" rx="10"/>
+    <text x="95" y="80" data-t="a1"></text><text x="95" y="104" data-t="b1"></text></g>
+  <g class="blk" tabindex="0" style="--c:#1f5fa8"><rect x="240" y="40" width="190" height="90" rx="10"/>
+    <text x="335" y="80" data-t="a2"></text><text x="335" y="104" data-t="b2"></text></g>
+  <g class="blk" tabindex="0" style="--c:#9a6208"><rect x="480" y="40" width="190" height="90" rx="10"/>
+    <text x="575" y="80" data-t="a3"></text><text x="575" y="104" data-t="b3"></text></g>
+  <g class="blk" tabindex="0" style="--c:#9a6208"><rect x="720" y="40" width="190" height="90" rx="10"/>
+    <text x="815" y="80" data-t="a4"></text><text x="815" y="104" data-t="b4"></text></g>
+  <g class="blk" tabindex="0" style="--c:#2a8466"><rect x="960" y="40" width="190" height="90" rx="10"/>
+    <text x="1055" y="80" data-t="a5"></text><text x="1055" y="104" data-t="b5"></text></g>
+  <g class="blk" tabindex="0" style="--c:#2a7aa0"><rect x="420" y="200" width="260" height="90" rx="10"/>
+    <text x="550" y="240" data-t="a6"></text><text x="550" y="264" data-t="b6"></text></g>
+  <g class="blk" tabindex="0" style="--c:#2a7aa0"><rect x="890" y="200" width="260" height="90" rx="10"/>
+    <text x="1020" y="240" data-t="a7"></text><text x="1020" y="264" data-t="b7"></text></g>
+</svg>
+<div class="panel" id="s8-panel" aria-live="polite"></div>
+<button class="btn" id="s8-run" data-t="run"></button>
+
+<script>
+I18N.add('s8', {
+ "ru": {
+  "a1": "Компьютерное",
+  "b1": "управление",
+  "a2": "ЦАП",
+  "b2": "",
+  "a3": "Силовой",
+  "b3": "преобразователь",
+  "a4": "Электро-",
+  "b4": "двигатель",
+  "a5": "Механический",
+  "b5": "преобразователь",
+  "a6": "Обратная связь",
+  "b6": "по току и напряжению",
+  "a7": "Датчики положения",
+  "b7": "и скорости",
+  "d1": "<b>Устройство компьютерного управления:</b> обработка цифровых сигналов, цифровое регулирование, расчёт управляющих воздействий, обмен данными с периферией.",
+  "d2": "<b>Цифроаналоговый преобразователь:</b> информационно-электрическое преобразование.",
+  "d3": "<b>Силовой преобразователь:</b> усиливает электрический сигнал. Обычно это усилитель мощности, ШИМ и трёхфазный инвертор (для асинхронных двигателей).",
+  "d4": "<b>Управляемый электродвигатель</b> переменного или постоянного тока: преобразует электрическую энергию в механическую.",
+  "d5": "<b>Механический преобразователь:</b> взаимодействует с внешними объектами и реализует заданное управляемое движение.",
+  "d6": "<b>Устройство обратной связи:</b> контролирует напряжения и токи силового преобразователя, например в контуре регулирования момента.",
+  "d7": "<b>Датчики по положению и скорости</b> выходного звена: механико-информационное преобразование.",
+  "title": "Структура мехатронного модуля",
+  "run": "▶ Путь сигнала",
+  "start": "Нажмите на блок или запустите «Путь сигнала».",
+  "alt": "Функциональная блок-схема мехатронного модуля"
+ },
+ "uz": {
+  "a1": "Kompyuterli",
+  "b1": "boshqaruv",
+  "a2": "RAO",
+  "b2": "",
+  "a3": "Kuch",
+  "b3": "oʻzgartirgichi",
+  "a4": "Elektr",
+  "b4": "dvigatel",
+  "a5": "Mexanik",
+  "b5": "oʻzgartirgich",
+  "a6": "Teskari aloqa",
+  "b6": "tok va kuchlanish boʻyicha",
+  "a7": "Holat va tezlik",
+  "b7": "datchiklari",
+  "d1": "<b>Kompyuterli boshqaruv qurilmasi:</b> raqamli signallarni qayta ishlash, raqamli rostlash, boshqaruv taʼsirlarini hisoblash, periferiya bilan maʼlumot almashish.",
+  "d2": "<b>Raqam-analog oʻzgartirgich:</b> axborotni elektr signaliga aylantiradi.",
+  "d3": "<b>Kuch oʻzgartirgichi:</b> elektr signalini kuchaytiradi. Odatda quvvat kuchaytirgichi, KIM va uch fazali invertordan iborat (asinxron dvigatellar uchun).",
+  "d4": "<b>Boshqariladigan elektr dvigatel</b> (oʻzgaruvchan yoki oʻzgarmas tok): elektr energiyasini mexanik energiyaga aylantiradi.",
+  "d5": "<b>Mexanik oʻzgartirgich:</b> tashqi obyektlar bilan oʻzaro taʼsirlashib, berilgan boshqariladigan harakatni bajaradi.",
+  "d6": "<b>Teskari aloqa qurilmasi:</b> kuch oʻzgartirgichidagi kuchlanish va toklarni nazorat qiladi, masalan momentni rostlash konturida.",
+  "d7": "<b>Chiqish zvenosining holat va tezlik datchiklari:</b> mexanik-axborot oʻzgartirishi.",
+  "title": "Mexatron modul tuzilmasi",
+  "run": "▶ Signal yoʻli",
+  "start": "Blokni bosing yoki «Signal yoʻli»ni ishga tushiring.",
+  "alt": "Mexatron modulning funksional blok-sxemasi"
+ }
+});
+
+(function () {
+  const blocks = [...document.querySelectorAll('#s8 .blk')];
+  const panel = document.getElementById('s8-panel');
+  let cur = 0, timer = null;
+  function show(n) {
+    cur = n;
+    blocks.forEach((b, i) => b.classList.toggle('on', i + 1 === n));
+    panel.innerHTML = I18N.t('s8', n ? 'd' + n : 'start');
+  }
+  const stop = () => { clearInterval(timer); timer = null; };
+  blocks.forEach((b, i) => b.addEventListener('click', () => { stop(); b.blur(); show(i + 1); }));
+  document.getElementById('s8-run').addEventListener('click', e => {
+    e.target.blur(); stop(); show(1);
+    timer = setInterval(() => { show(cur + 1); if (cur === blocks.length) stop(); }, 4000);
+  });
+  document.addEventListener('slidechange', e => { if (e.detail.n !== 8) stop(); });
+  document.addEventListener('langchange', () => show(cur));
+  show(0);
+})();
+</script>

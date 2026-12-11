@@ -1,0 +1,57 @@
+<!-- ===== Тема 14. Слайд 3. План лекции (RU / UZ) ===== -->
+<style>
+  #s3 .block{display:grid;grid-template-columns:56px 1fr 170px;gap:18px;align-items:center;width:100%;margin-bottom:12px;
+    padding:12px 18px;font:inherit;text-align:left;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+  #s3 .block:hover,#s3 .block:focus-visible{border-color:var(--blue);background:#eef4fa}
+  #s3 .num{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font-size:22px;font-weight:700;
+    display:flex;align-items:center;justify-content:center}
+  #s3 b{display:block;font-size:22px}
+  #s3 small{display:block;font-size:17px;color:var(--mute);margin-top:2px}
+  #s3 .time{font-size:17px;text-align:right;color:var(--mute)}
+  #s3 .foot{font-size:18px;color:var(--mute);margin:8px 0 0}
+</style>
+
+<h2 data-t="title">План лекции</h2>
+
+<button class="block" data-slide="4"><span class="num">1</span>
+  <span><b data-t="t1"></b><small data-t="q1"></small></span><span class="time" data-t="m1"></span></button>
+<button class="block" data-slide="6"><span class="num">2</span>
+  <span><b data-t="t2"></b><small data-t="q2"></small></span><span class="time" data-t="m2"></span></button>
+<button class="block" data-slide="9"><span class="num">3</span>
+  <span><b data-t="t3"></b><small data-t="q3"></small></span><span class="time" data-t="m3"></span></button>
+<button class="block" data-slide="11"><span class="num">4</span>
+  <span><b data-t="t4"></b><small data-t="q4"></small></span><span class="time" data-t="m4"></span></button>
+<button class="block" data-slide="12"><span class="num">5</span>
+  <span><b data-t="t5"></b><small data-t="q5"></small></span><span class="time" data-t="m5"></span></button>
+
+<p class="foot" data-t="foot"></p>
+
+<script>
+I18N.add('s3', {
+  ru: {
+    title:'План лекции',
+    t1:'Модуль и уровни модулей', q1:'Что считать модулем и сколько уровней выделяют?',
+    t2:'Мехатронный модуль: понятие, преимущества, структура', q2:'Чем интеграция отличается от простой сборки?',
+    t3:'Модули движения и мотор-редукторы', q3:'Зачем объединять двигатель и редуктор?',
+    t4:'Интеллектуальные мехатронные модули', q4:'Что делает модуль «интеллектуальным»?',
+    t5:'Комплексный подход к конструированию', q5:'Как обеспечить точность, жёсткость и прочность?',
+    m1:'13 мин', m2:'22 мин', m3:'14 мин', m4:'7 мин', m5:'9 мин',
+    foot:'Нажмите на блок, чтобы перейти к нему. Введение и итоговый контроль: ещё 15 минут.'
+  },
+  uz: {
+    title:'Maʼruza rejasi',
+    t1:'Modul va modul darajalari', q1:'Nimani modul deb hisoblaymiz va nechta daraja bor?',
+    t2:'Mexatron modul: tushuncha, afzalliklar, tuzilma', q2:'Integratsiya oddiy yigʻishdan nimasi bilan farq qiladi?',
+    t3:'Harakat modullari va motor-reduktorlar', q3:'Dvigatel va reduktor nima uchun birlashtiriladi?',
+    t4:'Intellektual mexatron modullar', q4:'Modulni nima «intellektual» qiladi?',
+    t5:'Konstruksiyalashga kompleks yondashuv', q5:'Aniqlik, bikrlik va mustahkamlik qanday taʼminlanadi?',
+    m1:'13 daqiqa', m2:'22 daqiqa', m3:'14 daqiqa', m4:'7 daqiqa', m5:'9 daqiqa',
+    foot:'Blokka oʻtish uchun ustiga bosing. Kirish va yakuniy nazorat: yana 15 daqiqa.'
+  }
+});
+
+document.querySelectorAll('#s3 .block').forEach(b => b.addEventListener('click', () => {
+  b.blur();
+  Presentation.go(+b.dataset.slide);
+}));
+</script>

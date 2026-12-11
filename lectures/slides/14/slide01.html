@@ -1,0 +1,89 @@
+<!-- ===== Тема 14. Слайд 1. Титульный (RU / UZ) ===== -->
+<style>
+  #s1{padding:0;background:linear-gradient(135deg,#f7f9fb 0%,#e8eef4 100%)}
+  #s1 .wrap{display:grid;grid-template-columns:1fr 470px;gap:30px;height:100%;padding:56px 64px}
+  #s1 .left{display:flex;flex-direction:column;justify-content:center}
+  #s1 .kicker{font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:600;margin:0 0 18px}
+  #s1 .sub{font-size:26px;color:var(--mute);margin:0 0 36px}
+  #s1 .right{display:flex;flex-direction:column;justify-content:center}
+  #s1 svg{width:100%;height:auto}
+  #s1 .link{stroke:var(--amber);stroke-width:3;stroke-dasharray:6 8;fill:none;animation:s1dash 1.2s linear infinite}
+  @keyframes s1dash{to{stroke-dashoffset:-28}}
+  #s1 .part{cursor:pointer}
+  #s1 .part rect{fill:var(--c)}
+  #s1 .part:hover rect,#s1 .part:focus rect{stroke:var(--amber);stroke-width:5}
+  #s1 .part:focus{outline:none}
+  #s1 svg text{fill:#fff;font-size:18px;font-weight:600;text-anchor:middle;font-family:var(--font)}
+  #s1 .hint{font-size:18px;color:var(--mute);text-align:center;min-height:54px}
+  @media (prefers-reduced-motion:reduce){#s1 .link{animation:none}}
+</style>
+
+<div class="wrap">
+  <div class="left">
+    <p class="kicker" data-t="kicker">Основы мехатроники · Лекция 14</p>
+    <h1 data-t="title">Конструирование мехатронных модулей</h1>
+    <p class="sub" data-t="sub">Уровни модулей, синергетическая интеграция и основы расчёта</p>
+    <div><button class="btn" id="s1-start" data-t="start">Начать лекцию →</button></div>
+  </div>
+
+  <div class="right">
+    <svg viewBox="0 0 470 390" role="group" data-t-attr="aria-label:alt">
+      <path class="link" d="M95 70 L235 195 L375 70 M95 320 L235 195 L375 320"/>
+      <circle cx="235" cy="195" r="78" fill="#154479"/>
+      <text x="235" y="190" data-t="c1">Мехатронный</text><text x="235" y="214" data-t="c2">модуль</text>
+      <g class="part" tabindex="0" data-t-attr="data-hint:h1" style="--c:#1f5fa8">
+        <rect x="5" y="35" width="180" height="70" rx="10"/><text x="95" y="76" data-t="p1">Механика</text></g>
+      <g class="part" tabindex="0" data-t-attr="data-hint:h2" style="--c:#b7740a">
+        <rect x="285" y="35" width="180" height="70" rx="10"/><text x="375" y="76" data-t="p2">Электротехника</text></g>
+      <g class="part" tabindex="0" data-t-attr="data-hint:h3" style="--c:#2a8466">
+        <rect x="5" y="285" width="180" height="70" rx="10"/><text x="95" y="326" data-t="p3">Электроника</text></g>
+      <g class="part" tabindex="0" data-t-attr="data-hint:h4" style="--c:#2a7aa0">
+        <rect x="285" y="285" width="180" height="70" rx="10"/><text x="375" y="326" data-t="p4">Информатика</text></g>
+    </svg>
+    <p class="hint" id="s1-hint" data-t="hint">Выберите часть модуля: что в неё входит?</p>
+  </div>
+</div>
+
+<script>
+I18N.add('s1', {
+  ru: {
+    kicker:'Основы мехатроники · Лекция 14',
+    title:'Конструирование мехатронных модулей',
+    sub:'Уровни модулей, синергетическая интеграция и основы расчёта',
+    start:'Начать лекцию →',
+    alt:'Четыре составляющие мехатронного модуля',
+    c1:'Мехатронный', c2:'модуль',
+    p1:'Механика', p2:'Электротехника', p3:'Электроника', p4:'Информатика',
+    h1:'Преобразователи движения, трансмиссии, звенья',
+    h2:'Двигатели, тормоза, муфты',
+    h3:'Электронные блоки и микропроцессоры',
+    h4:'Датчики информации',
+    hint:'Выберите часть модуля: что в неё входит?'
+  },
+  uz: {
+    kicker:'Mexatronika asoslari · 14-maʼruza',
+    title:'Mexatron modullarni konstruksiyalash',
+    sub:'Modul darajalari, sinergetik integratsiya va hisoblash asoslari',
+    start:'Maʼruzani boshlash →',
+    alt:'Mexatron modulning toʻrtta tarkibiy qismi',
+    c1:'Mexatron', c2:'modul',
+    p1:'Mexanika', p2:'Elektrotexnika', p3:'Elektronika', p4:'Informatika',
+    h1:'Harakat oʻzgartirgichlari, transmissiyalar, zvenolar',
+    h2:'Dvigatellar, tormozlar, muftalar',
+    h3:'Elektron bloklar va mikroprotsessorlar',
+    h4:'Axborot datchiklari',
+    hint:'Modul qismini tanlang: unga nimalar kiradi?'
+  }
+});
+
+(function () {
+  const hint = document.getElementById('s1-hint');
+  let current = 'hint';                       // что сейчас показано под схемой
+  const show = key => { current = key; hint.textContent = I18N.t('s1', key); };
+  document.querySelectorAll('#s1 .part').forEach((g, i) => {
+    ['mouseenter', 'focus', 'click'].forEach(ev => g.addEventListener(ev, () => show('h' + (i + 1))));
+  });
+  document.addEventListener('langchange', () => show(current));
+  document.getElementById('s1-start').addEventListener('click', e => { e.target.blur(); Presentation.next(); });
+})();
+</script>

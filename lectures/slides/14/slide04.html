@@ -1,0 +1,77 @@
+<!-- ===== Тема 14. Слайд 4. Понятие модуля (RU / UZ) ===== -->
+<style>
+  #s4 .def{background:#fff;border-left:8px solid var(--blue);border-radius:8px;padding:18px 26px;font-size:24px;line-height:1.45;margin:0 0 18px}
+  #s4 .signs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+  #s4 .signs div{background:#e8eef4;border-radius:8px;padding:12px 16px;font-size:18px;line-height:1.35}
+  #s4 .signs b{display:block;color:var(--blue);font-size:20px;margin-bottom:4px}
+  #s4 h3{font-size:21px;margin:22px 0 12px}
+  #s4 .items{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  #s4 .item{font:inherit;font-size:20px;min-height:64px;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:10px;cursor:pointer}
+  #s4 .item:hover{border-color:var(--blue)}
+  #s4 .item.yes{background:var(--green);border-color:var(--green);color:#fff}
+  #s4 .item.no{background:#a8432f;border-color:#a8432f;color:#fff}
+  #s4 .answer{font-size:19px;min-height:56px;margin:14px 0 0}
+</style>
+
+<h2 data-t="title">Понятие модуля</h2>
+<p class="def" data-t="def"></p>
+
+<div class="signs">
+  <div><b data-t="a"></b><span data-t="ad"></span></div>
+  <div><b data-t="b"></b><span data-t="bd"></span></div>
+  <div><b data-t="c"></b><span data-t="cd"></span></div>
+</div>
+
+<h3 data-t="task"></h3>
+<div class="items">
+  <button class="item" data-ok="1" data-key="r1" data-t="i1"></button>
+  <button class="item" data-ok="0" data-key="r2" data-t="i2"></button>
+  <button class="item" data-ok="1" data-key="r3" data-t="i3"></button>
+  <button class="item" data-ok="0" data-key="r4" data-t="i4"></button>
+</div>
+<p class="answer" id="s4-answer" data-t="wait" aria-live="polite"></p>
+
+<script>
+I18N.add('s4', {
+  ru: {
+    title:'Понятие модуля',
+    def:'<b>Модуль</b> — конструктивно и функционально самостоятельное изделие, которое можно использовать индивидуально и в разных комбинациях с другими модулями.',
+    a:'Самостоятельность', ad:'Законченная конструкция и собственная функция',
+    b:'Индивидуальное применение', bd:'Может работать как отдельное изделие',
+    c:'Комбинируемость', cd:'Из модулей компонуют исполнительные устройства роботов',
+    task:'Модуль или нет? Обсудите и нажмите на пример',
+    i1:'Мотор-редуктор', i2:'Шпонка', i3:'Мотор-колесо', i4:'Крепёжный винт',
+    r1:'✓ Модуль: двигатель и редуктор образуют самостоятельный привод.',
+    r2:'✗ Не модуль привода: это деталь для соединения вала со ступицей, своей функции движения у неё нет.',
+    r3:'✓ Модуль: двигатель встроен в колесо, узел сам создаёт движение.',
+    r4:'✗ Не модуль: это крепёжная деталь, самостоятельно она не работает.',
+    wait:'Сначала проголосуйте, затем проверьте ответ.'
+  },
+  uz: {
+    title:'Modul tushunchasi',
+    def:'<b>Modul</b> — konstruktiv va funksional jihatdan mustaqil buyum boʻlib, uni alohida hamda boshqa modullar bilan turli birikmalarda ishlatish mumkin.',
+    a:'Mustaqillik', ad:'Tugallangan konstruksiya va oʻz funksiyasi',
+    b:'Alohida qoʻllash', bd:'Alohida buyum sifatida ishlay oladi',
+    c:'Birikuvchanlik', cd:'Modullardan robotlarning ijro qurilmalari yigʻiladi',
+    task:'Modulmi yoki yoʻq? Muhokama qiling va misolni bosing',
+    i1:'Motor-reduktor', i2:'Shponka', i3:'Motor-gʻildirak', i4:'Mahkamlash vinti',
+    r1:'✓ Modul: dvigatel va reduktor mustaqil yuritma hosil qiladi.',
+    r2:'✗ Yuritma moduli emas: bu valni gupchak bilan biriktiruvchi detal, oʻz harakat funksiyasi yoʻq.',
+    r3:'✓ Modul: dvigatel gʻildirak ichiga oʻrnatilgan, uzel harakatni oʻzi hosil qiladi.',
+    r4:'✗ Modul emas: bu mahkamlash detali, mustaqil ishlamaydi.',
+    wait:'Avval ovoz bering, keyin javobni tekshiring.'
+  }
+});
+
+(function () {
+  const answer = document.getElementById('s4-answer');
+  let current = 'wait';
+  const show = key => { current = key; answer.textContent = I18N.t('s4', key); };
+  document.querySelectorAll('#s4 .item').forEach(b => b.addEventListener('click', () => {
+    b.classList.add(b.dataset.ok === '1' ? 'yes' : 'no');
+    b.blur();
+    show(b.dataset.key);
+  }));
+  document.addEventListener('langchange', () => show(current));
+})();
+</script>

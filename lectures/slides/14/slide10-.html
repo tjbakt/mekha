@@ -1,0 +1,88 @@
+<!-- ===== Тема 14. Слайд 10. Мотор-редукторы (RU / UZ) ===== -->
+<style>
+  #s10{padding-top:36px}
+  #s10 .tabs{display:flex;gap:10px;margin-bottom:14px}
+  #s10 .tab,#s10 .num{font:inherit;font-size:19px;padding:8px 20px;background:#fff;color:var(--ink);border:2px solid var(--blue);border-radius:8px;cursor:pointer}
+  #s10 .tab[aria-pressed="true"]{background:var(--blue);color:#fff}
+  #s10 .main{display:grid;grid-template-columns:480px 1fr;gap:30px;height:380px}
+  #s10 .pic{background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center}
+  #s10 img{max-width:440px;max-height:350px}
+  #s10 .nums{display:flex;gap:8px;margin:14px 0}
+  #s10 .num{padding:6px 16px;border-color:var(--line)}
+  #s10 .num[aria-pressed="true"]{background:var(--amber);border-color:var(--amber)}
+  #s10 .info{min-height:60px;font-weight:600}
+  #s10 .why{background:#fdf3e1;border-left:8px solid var(--amber);border-radius:8px;padding:12px 20px;font-size:19px;line-height:1.4;margin-top:16px;display:flex;gap:18px;align-items:center}
+</style>
+
+<h2 data-t="title"></h2>
+<div class="tabs">
+  <button class="tab" data-t="t1"></button>
+  <button class="tab" data-t="t2"></button>
+</div>
+<div class="main">
+  <div class="pic"><img id="s10-img" alt=""></div>
+  <div>
+    <p id="s10-how"></p>
+    <div class="nums" id="s10-nums"></div>
+    <p class="info" id="s10-info" aria-live="polite"></p>
+  </div>
+</div>
+<div class="why">
+  <button class="btn" id="s10-btn" data-t="ask"></button>
+  <span id="s10-why" aria-live="polite"></span>
+</div>
+
+<script>
+I18N.add('s10', {
+  ru: {
+    title:'Мотор-редукторы: устройство и принцип работы',
+    t1:'Зубчатый', t2:'Червячный',
+    how1:'Двигатель и редуктор объединены в один модуль. Зубчатые ступени снижают скорость вращения и повышают момент.',
+    how2:'Вал двигателя и преобразователя движения единый. Червяк вращает червячное колесо: скорость сильно снижается.',
+    a1:'Электродвигатель.', a2:'Преобразователь движения (редуктор).', a3:'Стыковочная поверхность с отверстиями для крепления двигателя.',
+    a4:'Винты или болты крепления двигателя.', a5:'Вал электродвигателя.', a6:'Входной полый вал редуктора: в него вставляют вал 5.', a7:'Шпонка, закрепляющая вал в полом валу.',
+    c1:'Червячный преобразователь движения.', c2:'Единый вал двигателя и преобразователя.', c3:'Винты, соединяющие части в общий корпус.', c4:'Электродвигатель.',
+    pick:'Выберите номер позиции на схеме.', ask:'Что даёт отказ от муфты?',
+    wait:'Обсудите в парах, затем проверьте.',
+    why:'Меньше габариты и число присоединительных деталей, ниже затраты на установку, отладку и запуск. Первый мотор-редуктор: фирма «Bayer», 1927 г.'
+  },
+  uz: {
+    title:'Motor-reduktorlar: tuzilishi va ishlash prinsipi',
+    t1:'Tishli', t2:'Chervyakli',
+    how1:'Dvigatel va reduktor bitta modulga birlashtirilgan. Tishli pogʻonalar aylanish tezligini kamaytirib, momentni oshiradi.',
+    how2:'Dvigatel va harakat oʻzgartirgichining vali yagona. Chervyak chervyak gʻildiragini aylantiradi: tezlik keskin kamayadi.',
+    a1:'Elektr dvigatel.', a2:'Harakat oʻzgartirgichi (reduktor).', a3:'Dvigatelni mahkamlash teshiklari bor biriktirish yuzasi.',
+    a4:'Dvigatelni mahkamlovchi vint yoki boltlar.', a5:'Elektr dvigatel vali.', a6:'Reduktorning ichi boʻsh kirish vali: unga 5-val kiritiladi.', a7:'Valni ichi boʻsh valda mahkamlovchi shponka.',
+    c1:'Chervyakli harakat oʻzgartirgichi.', c2:'Dvigatel va oʻzgartirgichning yagona vali.', c3:'Qismlarni umumiy korpusga biriktiruvchi vintlar.', c4:'Elektr dvigatel.',
+    pick:'Sxemadagi pozitsiya raqamini tanlang.', ask:'Muftadan voz kechish nima beradi?',
+    wait:'Juftlikda muhokama qiling, keyin tekshiring.',
+    why:'Gabaritlar va biriktirish detallari soni kamayadi, oʻrnatish, sozlash va ishga tushirish xarajatlari pasayadi. Birinchi motor-reduktor: «Bayer» firmasi, 1927-y.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById('s10-' + id);
+  const t = k => I18N.t('s10', k);
+  const tabs = [...document.querySelectorAll('#s10 .tab')];
+  let tab = 0, cur = 0, open = false;
+  function render() {
+    tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === tab));
+    $('img').src = '../assets/img/t14-fig16' + (tab ? 3 : 2) + '.png';
+    $('img').alt = t(tab ? 't2' : 't1');
+    $('how').textContent = t(tab ? 'how2' : 'how1');
+    $('info').textContent = t(cur ? (tab ? 'c' : 'a') + cur : 'pick');
+    $('why').textContent = t(open ? 'why' : 'wait');
+    $('nums').replaceChildren(...Array.from({ length: tab ? 4 : 7 }, (_, i) => {
+      const b = document.createElement('button');
+      b.className = 'num'; b.textContent = i + 1;
+      b.setAttribute('aria-pressed', i + 1 === cur);
+      b.onclick = () => { cur = i + 1; render(); };
+      return b;
+    }));
+  }
+  tabs.forEach((b, i) => b.onclick = () => { b.blur(); tab = i; cur = 0; render(); });
+  $('btn').onclick = () => { $('btn').blur(); open = true; render(); };
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

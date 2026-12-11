@@ -1,0 +1,102 @@
+<!-- ===== Тема 14. Слайд 9. Модули движения (RU / UZ) ===== -->
+<style>
+  #s9{padding-top:36px}
+  #s9 .tabs{display:flex;gap:10px;margin-bottom:14px}
+  #s9 .tab{font:inherit;font-size:19px;padding:9px 22px;background:#fff;color:var(--ink);border:2px solid var(--blue);border-radius:8px;cursor:pointer}
+  #s9 .tab[aria-pressed="true"]{background:var(--blue);color:#fff}
+  #s9 .def{background:#fff;border-left:8px solid var(--blue);border-radius:8px;padding:12px 20px;font-size:20px;line-height:1.4;margin:0 0 14px}
+  #s9 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+  #s9 .grid div{background:#e8eef4;border-radius:10px;padding:30px 14px;text-align:center;font-size:21px;font-weight:600}
+  #s9 .fig{display:grid;grid-template-columns:700px 1fr;gap:22px}
+  #s9 img{width:100%;background:#fff;border:1px solid var(--line);border-radius:8px}
+  #s9 .nums{display:flex;flex-wrap:wrap;gap:8px}
+  #s9 .num{font:inherit;font-size:18px;width:52px;height:40px;background:#fff;border:2px solid var(--line);border-radius:8px;cursor:pointer}
+  #s9 .num[aria-pressed="true"]{background:var(--amber);border-color:var(--amber)}
+  #s9 .info{font-size:19px;line-height:1.45}
+  #s9 [hidden]{display:none}
+</style>
+
+<h2 data-t="title"></h2>
+<div class="tabs">
+  <button class="tab" aria-pressed="true" data-t="t1"></button>
+  <button class="tab" aria-pressed="false" data-t="t2"></button>
+</div>
+
+<div class="pane">
+  <p class="def" data-t="md"></p>
+  <p data-t="feature"></p>
+  <div class="grid"><div data-t="e1"></div><div data-t="e2"></div><div data-t="e3"></div><div data-t="e4"></div></div>
+</div>
+
+<div class="pane" hidden>
+  <p class="def" data-t="mmd"></p>
+  <div class="fig">
+    <div><img src="../assets/img/t14-fig165.png" data-t-attr="alt:alt"><p class="mute" data-t="cap"></p></div>
+    <div>
+      <div class="nums" id="s9-nums"></div>
+      <p class="info" id="s9-info" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+I18N.add('s9', {
+  ru: {
+    title:'Модули движения', t1:'Модуль движения (МД)', t2:'Мехатронный модуль движения (ММД)',
+    md:'<b>МД</b> — самостоятельное изделие, включающее механическую и электротехническую части, которое можно использовать индивидуально и в комбинациях с другими модулями.',
+    feature:'<b>Главное отличие от общепромышленного привода:</b> вал двигателя служит одним из элементов механического преобразователя.',
+    e1:'Мотор-редуктор', e2:'Мотор-колесо', e3:'Мотор-барабан', e4:'Электрошпиндель',
+    mmd:'<b>ММД</b> = механическая + электротехническая + <b>информационная</b> части. Наличие электронных и информационных устройств отличает его от МД.',
+    cap:'Мехатронный модуль линейного движения', alt:'Разрез мехатронного модуля линейного движения',
+    pick:'Выберите номер позиции на рисунке.',
+    p1:'Асинхронный электродвигатель.', p2:'Полый вал двигателя.', p3:'Три ряда шариков: через них вал 2 вращает винт 4.',
+    p4:'Винт с двумя участками резьбы разных шагов.', p5:'Шарики шарико-винтовой передачи.', p6:'Шарики шарико-винтовой передачи.',
+    p7:'Составная гайка, жёстко скреплённая с направляющей 9.', p8:'Составная гайка, жёстко скреплённая с выходным звеном 10.',
+    p9:'Направляющая с тремя продольными пазами.', p10:'Выходное звено: движется вместе с винтом и относительно него.',
+    p11:'Шарики в пазах: не дают выходному звену проворачиваться и уменьшают трение.',
+    p12:'Электромагнитный тормоз: при отключении энергии останавливает выходное звено.',
+    p13:'Фотоимпульсный датчик: фиксирует перемещение выходного звена.', p14:'Корпус.'
+  },
+  uz: {
+    title:'Harakat modullari', t1:'Harakat moduli (HM)', t2:'Mexatron harakat moduli (MHM)',
+    md:'<b>HM</b> — mexanik va elektrotexnik qismlarni oʻz ichiga olgan, alohida va boshqa modullar bilan birga ishlatiladigan mustaqil buyum.',
+    feature:'<b>Umumsanoat yuritmasidan asosiy farqi:</b> dvigatel vali mexanik oʻzgartirgich elementlaridan biri boʻlib xizmat qiladi.',
+    e1:'Motor-reduktor', e2:'Motor-gʻildirak', e3:'Motor-baraban', e4:'Elektrshpindel',
+    mmd:'<b>MHM</b> = mexanik + elektrotexnik + <b>axborot</b> qismlari. Elektron va axborot qurilmalari uni HM dan farqlaydi.',
+    cap:'Chiziqli harakat mexatron moduli', alt:'Chiziqli harakat mexatron modulining kesimi',
+    pick:'Rasmdagi pozitsiya raqamini tanlang.',
+    p1:'Asinxron elektr dvigatel.', p2:'Dvigatelning ichi boʻsh vali.', p3:'Uch qator sharik: ular orqali 2-val 4-vintni aylantiradi.',
+    p4:'Qadamlari har xil ikki rezba qismiga ega vint.', p5:'Sharik-vintli uzatma shariklari.', p6:'Sharik-vintli uzatma shariklari.',
+    p7:'9-yoʻnaltiruvchiga bikr mahkamlangan tarkibli gayka.', p8:'10-chiqish zvenosiga bikr mahkamlangan tarkibli gayka.',
+    p9:'Uchta boʻylama ariqchali yoʻnaltiruvchi.', p10:'Chiqish zvenosi: vint bilan birga va unga nisbatan harakatlanadi.',
+    p11:'Ariqchalardagi shariklar: zvenoning burilishiga yoʻl qoʻymaydi va ishqalanishni kamaytiradi.',
+    p12:'Elektromagnit tormoz: elektr uzilganda chiqish zvenosini toʻxtatadi.',
+    p13:'Fotoimpulsli datchik: chiqish zvenosining siljishini qayd etadi.', p14:'Korpus.'
+  }
+});
+
+(function () {
+  const tabs = [...document.querySelectorAll('#s9 .tab')];
+  const panes = [...document.querySelectorAll('#s9 .pane')];
+  const info = document.getElementById('s9-info');
+  let cur = 0;
+  const nums = Array.from({ length: 14 }, (_, i) => {
+    const b = document.createElement('button');
+    b.className = 'num'; b.textContent = i + 1;
+    b.onclick = () => { b.blur(); cur = i + 1; render(); };
+    document.getElementById('s9-nums').appendChild(b);
+    return b;
+  });
+  function render() {
+    info.textContent = I18N.t('s9', cur ? 'p' + cur : 'pick');
+    nums.forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === cur));
+  }
+  tabs.forEach((t, i) => t.onclick = () => {
+    t.blur();
+    tabs.forEach((x, k) => x.setAttribute('aria-pressed', k === i));
+    panes.forEach((p, k) => p.hidden = k !== i);
+  });
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

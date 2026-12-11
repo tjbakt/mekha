@@ -1,0 +1,86 @@
+<!-- ===== Тема 14. Слайд 11. Интеллектуальные мехатронные модули (RU / UZ) ===== -->
+<style>
+  #s11{padding-top:36px}
+  #s11 .def{background:#fff;border-left:8px solid var(--blue);border-radius:8px;padding:12px 20px;font-size:20px;line-height:1.4;margin:0 0 16px}
+  #s11 .main{display:grid;grid-template-columns:340px 1fr;gap:28px}
+  #s11 figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+  #s11 img{max-width:100%;height:300px;object-fit:contain}
+  #s11 figcaption{font-size:15px;color:var(--mute);line-height:1.35}
+  #s11 .steps{display:flex;gap:10px;margin-bottom:12px}
+  #s11 .step{flex:1;font:inherit;font-size:19px;padding:9px;background:#fff;color:var(--ink);border:2px solid var(--blue);border-radius:8px;cursor:pointer}
+  #s11 .step[aria-pressed="true"]{background:var(--blue);color:#fff}
+  #s11 .parts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  #s11 .part{min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 10px;font-size:18px;
+    border:2px dashed var(--line);border-radius:8px;color:var(--mute);transition:background .3s}
+  #s11 .part.on{border:2px solid var(--green);background:#e4f2ec;color:var(--ink);font-weight:600}
+  #s11 h3{font-size:20px;margin:16px 0 6px}
+  #s11 ul{margin:0;padding-left:22px}
+  #s11 li{font-size:18px;line-height:1.4}
+</style>
+
+<h2 data-t="title"></h2>
+<p class="def" data-t="def"></p>
+<div class="main">
+  <figure>
+    <img src="../assets/img/t14-fig166.png" data-t-attr="alt:cap">
+    <figcaption data-t="cap"></figcaption>
+  </figure>
+  <div>
+    <div class="steps">
+      <button class="step" data-t="s1"></button>
+      <button class="step" data-t="s2"></button>
+      <button class="step" data-t="s3"></button>
+    </div>
+    <div class="parts">
+      <div class="part" data-from="1" data-t="p1"></div>
+      <div class="part" data-from="1" data-t="p2"></div>
+      <div class="part" data-from="2" data-t="p3"></div>
+      <div class="part" data-from="3" data-t="p4"></div>
+      <div class="part" data-from="3" data-t="p5"></div>
+      <div class="part" data-from="3" data-t="p6"></div>
+    </div>
+    <h3 data-t="can"></h3>
+    <ul><li data-t="c1"></li><li data-t="c2"></li><li data-t="c3"></li><li data-t="c4"></li></ul>
+  </div>
+</div>
+
+<script>
+I18N.add('s11', {
+  ru: {
+    title:'Интеллектуальные мехатронные модули',
+    def:'<b>ИММ</b> — самостоятельное изделие с синергетической интеграцией механической, электротехнической, информационной и компьютерной (электронной) частей.',
+    cap:'Интеллектуальный мехатронный модуль: 1— асинхронный двигатель, 2— механический преобразователь, 3— силовой преобразователь',
+    s1:'МД', s2:'ММД', s3:'ИММ',
+    p1:'Электродвигатель', p2:'Механический преобразователь', p3:'Датчики обратной связи и сенсоры',
+    p4:'Управляющий контроллер', p5:'Силовой преобразователь', p6:'Устройства сопряжения и связи',
+    can:'Функциональные возможности ИММ',
+    c1:'выполняет сложные движения без обращения к верхнему уровню управления',
+    c2:'упрощает интерфейсы с другими модулями и центральным устройством',
+    c3:'реализует интеллектуальные функции управления движением',
+    c4:'обеспечивает высокую точность измерения и повышенную надёжность'
+  },
+  uz: {
+    title:'Intellektual mexatron modullar',
+    def:'<b>IMM</b> — mexanik, elektrotexnik, axborot va kompyuter (elektron) qismlari sinergetik integratsiyalashgan mustaqil buyum.',
+    cap:'Imtellektual mexatron modul: 1— asinxron dvigatel, 2— mexanik oʻzgartirgich, 3— kuch oʻzgartirgichi',
+    s1:'HM', s2:'MHM', s3:'IMM',
+    p1:'Elektr dvigatel', p2:'Mexanik oʻzgartirgich', p3:'Teskari aloqa datchiklari va sensorlar',
+    p4:'Boshqaruvchi kontroller', p5:'Kuch oʻzgartirgichi', p6:'Moslashtirish va aloqa qurilmalari',
+    can:'IMM ning funksional imkoniyatlari',
+    c1:'yuqori boshqaruv darajasiga murojaat qilmasdan murakkab harakatlarni bajaradi',
+    c2:'boshqa modullar va markaziy qurilma bilan interfeyslarni soddalashtiradi',
+    c3:'harakatni boshqarishning intellektual funksiyalarini amalga oshiradi',
+    c4:'yuqori oʻlchash aniqligi va ishonchlilikni taʼminlaydi'
+  }
+});
+
+(function () {
+  const steps = [...document.querySelectorAll('#s11 .step')];
+  const show = level => {
+    steps.forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === level));
+    document.querySelectorAll('#s11 .part').forEach(p => p.classList.toggle('on', +p.dataset.from <= level));
+  };
+  steps.forEach((b, i) => b.onclick = () => { b.blur(); show(i + 1); });
+  show(1);
+})();
+</script>

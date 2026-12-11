@@ -1,0 +1,103 @@
+<!-- ===== Тема 14. Слайд 13. Контроль знаний и итоги (RU / UZ) ===== -->
+<style>
+  #s13{padding-top:36px}
+  #s13 .cols{display:grid;grid-template-columns:1fr 430px;gap:24px}
+  #s13 .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 24px;min-height:500px}
+  #s13 .q{font-size:22px;font-weight:600;margin:8px 0 16px;min-height:64px}
+  #s13 .opt{display:block;width:100%;margin-bottom:10px;padding:12px 16px;font:inherit;font-size:19px;text-align:left;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;cursor:pointer}
+  #s13 .opt.ok{background:#e4f2ec;border-color:var(--green)}
+  #s13 .opt.no{background:#fbe9e5;border-color:#a8432f}
+  #s13 h3{font-size:21px;margin:0 0 10px}
+  #s13 li{font-size:18px;line-height:1.4;margin-bottom:8px}
+  #s13 aside p{font-size:18px;line-height:1.4}
+</style>
+
+<h2 data-t="title"></h2>
+<div class="cols">
+  <div class="box">
+    <div id="s13-count"></div>
+    <p class="q" id="s13-q" aria-live="polite"></p>
+    <div id="s13-opts"></div>
+    <button class="btn" id="s13-next"></button>
+  </div>
+  <aside class="box">
+    <h3 data-t="sum"></h3>
+    <ul><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li></ul>
+    <p data-t="reflect"></p>
+    <p data-t="home"></p>
+  </aside>
+</div>
+
+<script>
+I18N.add('s13', {
+  ru: {
+    title:'Контроль знаний и итоги',
+    q1:'Корпус какого модуля является несущим?', q1a:'Модуль-привод', q1b:'Моноблок (1-й уровень)', q1c:'Преобразователь движения',
+    q2:'Что отличает ММД от МД?', q2a:'Наличие редуктора', q2b:'Наличие электродвигателя', q2c:'Информационные и электронные устройства',
+    q3:'Что дополнительно встроено в ИММ по сравнению с ММД?', q3a:'Микропроцессор и силовой преобразователь', q3b:'Муфта', q3c:'Вторая передача',
+    q4:'Как соединены вал двигателя и редуктора в мотор-редукторе?', q4a:'Только через муфту', q4b:'Без муфты: шпонкой в полом валу или единым валом', q4c:'Ременной передачей',
+    q5:'Как располагать передачи, считая от двигателя?', q5a:'По убыванию передаточного отношения', q5b:'В любом порядке', q5c:'По возрастанию передаточного отношения',
+    count:'Вопрос', next:'Далее →', done:'Результат', again:'Пройти ещё раз',
+    sum:'Выводы',
+    r1:'Модули исполнительных устройств делят на пять уровней.',
+    r2:'Мехатронный модуль основан на синергетической интеграции.',
+    r3:'Развитие идёт от МД к ММД и ИММ.',
+    r4:'При конструировании учитывают точность, жёсткость и прочность.',
+    reflect:'<b>Рефлексия:</b> вернитесь к слайду 2. Что вы теперь умеете?',
+    home:'<b>Домашнее задание:</b> выберите мехатронный модуль, составьте его структурную схему и определите уровень интеграции.'
+  },
+  uz: {
+    title:'Bilim nazorati va xulosalar',
+    q1:'Qaysi modulning korpusi yuk koʻtaruvchi?', q1a:'Yuritma-modul', q1b:'Monoblok (1-daraja)', q1c:'Harakat oʻzgartirgichi',
+    q2:'MHM ni HM dan nima farqlaydi?', q2a:'Reduktor mavjudligi', q2b:'Elektr dvigatel mavjudligi', q2c:'Axborot va elektron qurilmalar',
+    q3:'MHM ga nisbatan IMM ga qoʻshimcha nima oʻrnatiladi?', q3a:'Mikroprotsessor va kuch oʻzgartirgichi', q3b:'Mufta', q3c:'Ikkinchi uzatma',
+    q4:'Motor-reduktorda dvigatel va reduktor vali qanday biriktiriladi?', q4a:'Faqat mufta orqali', q4b:'Muftasiz: ichi boʻsh valda shponka bilan yoki yagona val', q4c:'Tasmali uzatma bilan',
+    q5:'Uzatmalar dvigateldan boshlab qanday joylashtiriladi?', q5a:'Uzatish nisbati kamayishi boʻyicha', q5b:'Istalgan tartibda', q5c:'Uzatish nisbati oʻsishi boʻyicha',
+    count:'Savol', next:'Keyingi →', done:'Natija', again:'Qayta ishlash',
+    sum:'Xulosalar',
+    r1:'Ijro qurilmalari modullari besh darajaga boʻlinadi.',
+    r2:'Mexatron modul sinergetik integratsiyaga asoslanadi.',
+    r3:'Rivojlanish HM dan MHM va IMM tomon boradi.',
+    r4:'Konstruksiyalashda aniqlik, bikrlik va mustahkamlik hisobga olinadi.',
+    reflect:'<b>Refleksiya:</b> 2-slaydga qayting. Endi nimalarni qila olasiz?',
+    home:'<b>Uy vazifasi:</b> bitta mexatron modulni tanlang, tuzilma sxemasini tuzing va integratsiya darajasini aniqlang.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById('s13-' + id);
+  const t = k => I18N.t('s13', k);
+  const right = ['b', 'c', 'a', 'b', 'c'];
+  let i = 0, picked = '', score = 0;
+
+  function render() {
+    const end = i >= right.length;
+    $('count').textContent = end ? t('done') : `${t('count')} ${i + 1} / ${right.length}`;
+    $('q').textContent = end ? `${score} / ${right.length}` : t('q' + (i + 1));
+    $('next').textContent = t(end ? 'again' : 'next');
+    $('next').hidden = !end && !picked;
+    $('opts').replaceChildren(...(end ? [] : ['a', 'b', 'c']).map(k => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = t('q' + (i + 1) + k);
+      if (picked && k === right[i]) b.classList.add('ok');
+      else if (k === picked) b.classList.add('no');
+      b.onclick = () => {
+        if (picked) return;
+        picked = k;
+        if (k === right[i]) score++;
+        render();
+      };
+      return b;
+    }));
+  }
+  $('next').onclick = () => {
+    $('next').blur();
+    if (i >= right.length) { i = 0; score = 0; } else i++;
+    picked = '';
+    render();
+  };
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

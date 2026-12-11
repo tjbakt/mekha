@@ -1,0 +1,151 @@
+<!-- ===== Тема 14. Слайд 9. Модули движения (RU / UZ) ===== -->
+<style>
+  #s9{padding-top:36px}
+  #s9 .tabs{display:flex;gap:10px;margin-bottom:14px}
+  #s9 .tab{font:inherit;font-size:19px;padding:9px 22px;background:#fff;color:var(--ink);border:2px solid var(--blue);border-radius:8px;cursor:pointer}
+  #s9 .tab[aria-pressed="true"]{background:var(--blue);color:#fff}
+  #s9 .def{background:#fff;border-left:8px solid var(--blue);border-radius:8px;padding:12px 20px;font-size:20px;line-height:1.4;margin:0 0 14px}
+  #s9 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+  #s9 .grid div{background:#e8eef4;border-radius:10px;padding:30px 14px;text-align:center;font-size:21px;font-weight:600}
+  #s9 .fig{display:grid;grid-template-columns:700px 1fr;gap:22px}
+  #s9 img{width:100%;background:#fff;border:1px solid var(--line);border-radius:8px}
+  #s9 .nums{display:flex;flex-wrap:wrap;gap:8px}
+  #s9 .num{font:inherit;font-size:18px;width:52px;height:40px;background:#fff;border:2px solid var(--line);border-radius:8px;cursor:pointer}
+  #s9 .num[aria-pressed="true"]{background:var(--amber);border-color:var(--amber)}
+  #s9 .info{font-size:19px;line-height:1.45}
+  #s9 [hidden]{display:none}
+  #s9 .fig{grid-template-columns:790px 1fr;gap:16px}
+  #s9 .pic{background:#fff;border:1px solid var(--line);border-radius:8px}
+  #s9 svg{display:block;width:100%;height:335px}
+  #s9 .nums{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+  #s9 .num{width:auto;height:43px;font-size:14px;line-height:1.15;padding:2px 4px}
+  #s9 .ctl{display:flex;gap:10px;align-items:center;margin-top:12px}
+  #s9 .info{margin:0 0 0 8px;flex:1}
+  #s9 .unit{cursor:pointer;transition:opacity .4s}
+  #s9 .pop{transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.3,1.6,.5,1),filter .4s}
+  #s9 svg.has .unit:not(.sel){opacity:.25}
+  #s9 .unit.sel .pop{transform:translateY(-14px) scale(1.3);filter:drop-shadow(8px 14px 7px rgba(10,30,50,.45))}
+  #s9 .unit.big.sel .pop{transform:translateY(-8px) scale(1.07)}
+  #s9 .run .screw{animation:s9screw 3s ease-in-out infinite alternate}
+  #s9 .run .link{animation:s9link 3s ease-in-out infinite alternate}
+  #s9 .run .thr{animation:s9thr .5s linear infinite}
+  #s9 .run .led{animation:s9led .4s steps(2) infinite}
+  #s9 .paused *{animation-play-state:paused!important}
+  #s9 .paused [data-n="12"] rect{fill:#ff2d16;stroke:#ffd000;stroke-width:6}
+  @keyframes s9screw{to{transform:translateX(-30px)}}
+  @keyframes s9link{to{transform:translateX(-65px)}}
+  @keyframes s9thr{to{transform:translateX(var(--p))}}
+  @keyframes s9led{50%{fill:#ffe600}}
+</style>
+
+<h2 data-t="title"></h2>
+<div class="tabs">
+  <button class="tab" aria-pressed="true" data-t="t1"></button>
+  <button class="tab" aria-pressed="false" data-t="t2"></button>
+</div>
+
+<div class="pane">
+  <p class="def" data-t="md"></p>
+  <p data-t="feature"></p>
+  <div class="grid"><div data-t="e1"></div><div data-t="e2"></div><div data-t="e3"></div><div data-t="e4"></div></div>
+</div>
+
+<div class="pane" hidden>
+  <p class="def" data-t="mmd"></p>
+  <div class="fig">
+    <div class="pic"><svg id="s9-svg" viewBox="-70 40 1250 530" role="img">
+<g class="unit big" data-n="14"><g class="mv"><g class="pop"><path d="M305 228L405 65H1078L1155 235V371L1078 541H405L305 378V366H345L420 522H1068L1135 366V240L1068 84H420L345 240H305Z" fill="#8d9ca8" stroke="#1d2b38" stroke-width="2"/><rect x="345" y="170" width="100" height="48" rx="3" fill="#c3ced6" stroke="#1d2b38" stroke-width="1.5"/><rect x="1045" y="196" width="40" height="48" rx="3" fill="#c3ced6" stroke="#1d2b38" stroke-width="1.5"/><rect x="345" y="388" width="100" height="48" rx="3" fill="#c3ced6" stroke="#1d2b38" stroke-width="1.5"/><rect x="1045" y="362" width="40" height="48" rx="3" fill="#c3ced6" stroke="#1d2b38" stroke-width="1.5"/><circle cx="366" cy="195" r="15" fill="#eef2f5" stroke="#6b4e00" stroke-width="1.5"/><circle cx="418" cy="195" r="15" fill="#eef2f5" stroke="#6b4e00" stroke-width="1.5"/><circle cx="366" cy="411" r="15" fill="#eef2f5" stroke="#6b4e00" stroke-width="1.5"/><circle cx="418" cy="411" r="15" fill="#eef2f5" stroke="#6b4e00" stroke-width="1.5"/><circle cx="1065" cy="220" r="15" fill="#eef2f5" stroke="#6b4e00" stroke-width="1.5"/><circle cx="1065" cy="386" r="15" fill="#eef2f5" stroke="#6b4e00" stroke-width="1.5"/></g></g></g>
+<g class="unit big" data-n="9"><g class="mv"><g class="pop"><rect x="15" y="226" width="335" height="16" rx="3" fill="#a9b8c4" stroke="#1d2b38" stroke-width="1.5"/><rect x="15" y="364" width="335" height="16" rx="3" fill="#a9b8c4" stroke="#1d2b38" stroke-width="1.5"/></g></g></g>
+<g class="unit big" data-n="1"><g class="mv"><g class="pop"><rect x="590" y="86" width="412" height="72" rx="3" fill="#3d7fc4" stroke="#1d2b38" stroke-width="1.5"/><rect x="588" y="172" width="415" height="70" rx="3" fill="#79b8f2" stroke="#1d2b38" stroke-width="1.5"/><rect x="605" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="623" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="641" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="659" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="677" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="695" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="713" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="731" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="749" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="767" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="785" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="803" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="821" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="839" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="857" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="875" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="893" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="911" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="929" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="947" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="965" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="983" y="92" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="550" y="96" width="40" height="52" rx="3" fill="#d9823b" stroke="#1d2b38" stroke-width="1.5"/><rect x="1002" y="96" width="40" height="52" rx="3" fill="#d9823b" stroke="#1d2b38" stroke-width="1.5"/><rect x="590" y="448" width="412" height="72" rx="3" fill="#3d7fc4" stroke="#1d2b38" stroke-width="1.5"/><rect x="588" y="364" width="415" height="70" rx="3" fill="#79b8f2" stroke="#1d2b38" stroke-width="1.5"/><rect x="605" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="623" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="641" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="659" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="677" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="695" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="713" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="731" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="749" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="767" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="785" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="803" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="821" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="839" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="857" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="875" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="893" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="911" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="929" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="947" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="965" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="983" y="454" width="3" height="60" rx="3" fill="#1b5090" stroke="#1d2b38" stroke-width="1.5"/><rect x="550" y="458" width="40" height="52" rx="3" fill="#d9823b" stroke="#1d2b38" stroke-width="1.5"/><rect x="1002" y="458" width="40" height="52" rx="3" fill="#d9823b" stroke="#1d2b38" stroke-width="1.5"/></g></g></g>
+<g class="unit big" data-n="12"><g class="mv"><g class="pop"><rect x="448" y="112" width="50" height="92" rx="3" fill="#e8604c" stroke="#1d2b38" stroke-width="1.5"/><rect x="500" y="140" width="48" height="64" rx="3" fill="#f29d8f" stroke="#1d2b38" stroke-width="1.5"/><rect x="448" y="402" width="50" height="92" rx="3" fill="#e8604c" stroke="#1d2b38" stroke-width="1.5"/><rect x="500" y="402" width="48" height="64" rx="3" fill="#f29d8f" stroke="#1d2b38" stroke-width="1.5"/></g></g></g>
+<g class="unit big" data-n="2"><g class="mv"><g class="pop"><rect x="528" y="244" width="557" height="18" rx="3" fill="#2d6fb5" stroke="#1d2b38" stroke-width="1.5"/><rect x="528" y="344" width="557" height="18" rx="3" fill="#2d6fb5" stroke="#1d2b38" stroke-width="1.5"/></g></g></g>
+<g class="unit" data-n="3"><g class="mv"><g class="pop"><circle cx="762" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="781" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="800" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="819" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="838" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="857" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="876" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="895" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="914" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="933" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="952" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="971" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="990" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="1009" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="1028" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="1047" cy="271" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="762" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="781" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="800" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="819" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="838" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="857" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="876" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="895" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="914" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="933" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="952" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="971" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="990" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="1009" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="1028" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="1047" cy="335" r="9" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/></g></g></g>
+<g class="unit big" data-n="10"><g class="mv link"><g class="pop"><rect x="25" y="268" width="225" height="14" rx="3" fill="#2f9a73" stroke="#1d2b38" stroke-width="1.5"/><rect x="25" y="324" width="225" height="14" rx="3" fill="#2f9a73" stroke="#1d2b38" stroke-width="1.5"/><rect x="25" y="268" width="12" height="70" rx="3" fill="#2f9a73" stroke="#1d2b38" stroke-width="1.5"/><rect x="247" y="247" width="105" height="17" rx="3" fill="#2f9a73" stroke="#1d2b38" stroke-width="1.5"/><rect x="247" y="342" width="105" height="17" rx="3" fill="#2f9a73" stroke="#1d2b38" stroke-width="1.5"/></g></g></g>
+<g class="unit big" data-n="4"><g class="mv screw"><g class="pop"><rect x="135" y="290" width="250" height="28" rx="3" fill="#c9b2ee" stroke="#1d2b38" stroke-width="1.5"/><clipPath id="s9-c1"><rect x="135" y="290" width="250" height="28"/></clipPath><g clip-path="url(#s9-c1)"><g class="thr" style="--p:13px"><path d="M109 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M122 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M135 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M148 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M161 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M174 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M187 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M200 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M213 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M226 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M239 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M252 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M265 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M278 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M291 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M304 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M317 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M330 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M343 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M356 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M369 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M382 288l9 32" stroke="#4a2c78" stroke-width="4.5"/><path d="M395 288l9 32" stroke="#4a2c78" stroke-width="4.5"/></g></g><rect x="385" y="278" width="320" height="50" rx="3" fill="#a98bdd" stroke="#1d2b38" stroke-width="1.5"/><clipPath id="s9-c2"><rect x="385" y="278" width="320" height="50"/></clipPath><g clip-path="url(#s9-c2)"><g class="thr" style="--p:22px"><path d="M341 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M363 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M385 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M407 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M429 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M451 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M473 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M495 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M517 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M539 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M561 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M583 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M605 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M627 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M649 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M671 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M693 276l15 54" stroke="#4a2c78" stroke-width="7.7"/><path d="M715 276l15 54" stroke="#4a2c78" stroke-width="7.7"/></g></g><rect x="705" y="280" width="315" height="46" rx="3" fill="#c9b2ee" stroke="#1d2b38" stroke-width="1.5"/></g></g></g>
+<g class="unit" data-n="8"><g class="mv link"><g class="pop"><rect x="264" y="264" width="82" height="25" rx="3" fill="#58c49a" stroke="#1d2b38" stroke-width="1.5"/><rect x="264" y="317" width="82" height="25" rx="3" fill="#58c49a" stroke="#1d2b38" stroke-width="1.5"/></g></g></g>
+<g class="unit" data-n="6"><g class="mv link"><g class="pop"><circle cx="276" cy="290" r="7" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="292" cy="290" r="7" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="308" cy="290" r="7" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="324" cy="290" r="7" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="340" cy="290" r="7" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="276" cy="316" r="7" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="292" cy="316" r="7" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="308" cy="316" r="7" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="324" cy="316" r="7" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="340" cy="316" r="7" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/></g></g></g>
+<g class="unit" data-n="11"><g class="mv link"><g class="pop"><circle cx="280" cy="245" r="6" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="293" cy="245" r="6" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="306" cy="245" r="6" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="319" cy="245" r="6" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="332" cy="245" r="6" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="345" cy="245" r="6" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="280" cy="361" r="6" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="293" cy="361" r="6" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="306" cy="361" r="6" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="319" cy="361" r="6" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="332" cy="361" r="6" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="345" cy="361" r="6" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/></g></g></g>
+<g class="unit" data-n="7"><g class="mv"><g class="pop"><rect x="440" y="238" width="88" height="40" rx="3" fill="#7d8b96" stroke="#1d2b38" stroke-width="1.5"/><rect x="440" y="328" width="88" height="40" rx="3" fill="#7d8b96" stroke="#1d2b38" stroke-width="1.5"/></g></g></g>
+<g class="unit" data-n="5"><g class="mv"><g class="pop"><circle cx="452" cy="278" r="8" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="469" cy="278" r="8" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="486" cy="278" r="8" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="503" cy="278" r="8" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="520" cy="278" r="8" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="452" cy="328" r="8" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="469" cy="328" r="8" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="486" cy="328" r="8" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="503" cy="328" r="8" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/><circle cx="520" cy="328" r="8" fill="#fff1c2" stroke="#6b4e00" stroke-width="1.5"/></g></g></g>
+<g class="unit" data-n="13"><g class="mv"><g class="pop"><rect x="1088" y="296" width="16" height="14" rx="3" fill="#35444f" stroke="#1d2b38" stroke-width="1.5"/><rect x="1102" y="274" width="44" height="56" rx="5" fill="#17a2b8" stroke="#1d2b38" stroke-width="1.5"/><circle class="led" cx="1124" cy="302" r="8" fill="#d7f7fb"/></g></g></g>
+</svg></div>
+    <div class="nums" id="s9-nums"></div>
+  </div>
+  <div class="ctl"><button class="btn" id="s9-move"></button><button class="btn" id="s9-power"></button><p class="info" id="s9-info" aria-live="polite"></p></div>
+</div>
+
+<script>
+I18N.add('s9', {
+  ru: {
+    title:'Модули движения', move:'Движение', stop:'Стоп', off:'Отключить питание', on:'Включить питание', braked:'Питание отключено: сработал тормоз и остановил выходное звено.', n1:'Двигатель', n2:'Полый вал', n3:'Шарики вала', n4:'Винт', n5:'Шарики гайки 1', n6:'Шарики гайки 2', n7:'Гайка 1 (неподв.)', n8:'Гайка 2 (выходная)', n9:'Направляющая', n10:'Выходное звено', n11:'Шарики пазов', n12:'Тормоз', n13:'Датчик', n14:'Корпус', t1:'Модуль движения (МД)', t2:'Мехатронный модуль движения (ММД)',
+    md:'<b>МД</b> — самостоятельное изделие, включающее механическую и электротехническую части, которое можно использовать индивидуально и в комбинациях с другими модулями.',
+    feature:'<b>Главное отличие от общепромышленного привода:</b> вал двигателя служит одним из элементов механического преобразователя.',
+    e1:'Мотор-редуктор', e2:'Мотор-колесо', e3:'Мотор-барабан', e4:'Электрошпиндель',
+    mmd:'<b>ММД</b> = механическая + электротехническая + <b>информационная</b> части. Наличие электронных и информационных устройств отличает его от МД.',
+    pick:'Выберите деталь на рисунке или кнопку.',
+    p1:'Асинхронный электродвигатель.', p2:'Полый вал двигателя.', p3:'Три ряда шариков: через них полый вал вращает винт.',
+    p4:'Винт с двумя участками резьбы разных шагов.', p5:'Шарики шарико-винтовой передачи.', p6:'Шарики шарико-винтовой передачи.',
+    p7:'Составная гайка, жёстко скреплённая с направляющей.', p8:'Составная гайка, жёстко скреплённая с выходным звеном.',
+    p9:'Направляющая с тремя продольными пазами.', p10:'Выходное звено: движется вместе с винтом и относительно него.',
+    p11:'Шарики в пазах: не дают выходному звену проворачиваться и уменьшают трение.',
+    p12:'Электромагнитный тормоз: при отключении энергии останавливает выходное звено.',
+    p13:'Фотоимпульсный датчик: фиксирует перемещение выходного звена.', p14:'Корпус.'
+  },
+  uz: {
+    title:'Harakat modullari', move:'Harakat', stop:'Toʻxtatish', off:'Quvvatni uzish', on:'Quvvatni ulash', braked:'Quvvat uzildi: tormoz ishlab, chiqish zvenosini toʻxtatdi.', n1:'Dvigatel', n2:'Ichi boʻsh val', n3:'Val shariklari', n4:'Vint', n5:'1-gayka shariklari', n6:'2-gayka shariklari', n7:'1-gayka (qoʻzgʻalmas)', n8:'2-gayka (chiqish)', n9:'Yoʻnaltiruvchi', n10:'Chiqish zvenosi', n11:'Ariqcha shariklari', n12:'Tormoz', n13:'Datchik', n14:'Korpus', t1:'Harakat moduli (HM)', t2:'Mexatron harakat moduli (MHM)',
+    md:'<b>HM</b> — mexanik va elektrotexnik qismlarni oʻz ichiga olgan, alohida va boshqa modullar bilan birga ishlatiladigan mustaqil buyum.',
+    feature:'<b>Umumsanoat yuritmasidan asosiy farqi:</b> dvigatel vali mexanik oʻzgartirgich elementlaridan biri boʻlib xizmat qiladi.',
+    e1:'Motor-reduktor', e2:'Motor-gʻildirak', e3:'Motor-baraban', e4:'Elektrshpindel',
+    mmd:'<b>MHM</b> = mexanik + elektrotexnik + <b>axborot</b> qismlari. Elektron va axborot qurilmalari uni HM dan farqlaydi.',
+    pick:'Rasmdagi detalni yoki tugmani tanlang.',
+    p1:'Asinxron elektr dvigatel.', p2:'Dvigatelning ichi boʻsh vali.', p3:'Uch qator sharik: ular orqali ichi boʻsh val vintni aylantiradi.',
+    p4:'Qadamlari har xil ikki rezba qismiga ega vint.', p5:'Sharik-vintli uzatma shariklari.', p6:'Sharik-vintli uzatma shariklari.',
+    p7:'Yoʻnaltiruvchiga bikr mahkamlangan tarkibli gayka.', p8:'Chiqish zvenosiga bikr mahkamlangan tarkibli gayka.',
+    p9:'Uchta boʻylama ariqchali yoʻnaltiruvchi.', p10:'Chiqish zvenosi: vint bilan birga va unga nisbatan harakatlanadi.',
+    p11:'Ariqchalardagi shariklar: zvenoning burilishiga yoʻl qoʻymaydi va ishqalanishni kamaytiradi.',
+    p12:'Elektromagnit tormoz: elektr uzilganda chiqish zvenosini toʻxtatadi.',
+    p13:'Fotoimpulsli datchik: chiqish zvenosining siljishini qayd etadi.', p14:'Korpus.'
+  }
+});
+
+(function () {
+  const tabs = [...document.querySelectorAll('#s9 .tab')];
+  const panes = [...document.querySelectorAll('#s9 .pane')];
+  const info = document.getElementById('s9-info');
+  let cur = 0;
+  const $ = id => document.getElementById('s9-' + id);
+  const units = [...document.querySelectorAll('#s9 .unit')];
+  let move = false, off = false;
+  const pick = n => { cur = cur === n ? 0 : n; render(); };
+  const nums = Array.from({ length: 14 }, (_, i) => {
+    const b = document.createElement('button');
+    b.className = 'num';
+    b.onclick = () => { b.blur(); pick(i + 1); };
+    $('nums').appendChild(b);
+    return b;
+  });
+  units.forEach(u => u.onclick = () => pick(+u.dataset.n));
+  $('move').onclick = () => { $('move').blur(); move = !move; off = false; render(); };
+  $('power').onclick = () => { $('power').blur(); off = !off; cur = 0; render(); };
+  function render() {
+    info.textContent = I18N.t('s9', off ? 'braked' : cur ? 'p' + cur : 'pick');
+    nums.forEach((b, i) => {
+      b.textContent = I18N.t('s9', 'n' + (i + 1));
+      b.setAttribute('aria-pressed', i + 1 === cur);
+    });
+    units.forEach(u => u.classList.toggle('sel', +u.dataset.n === cur));
+    $('svg').classList.toggle('has', cur > 0);
+    $('svg').classList.toggle('run', move);
+    $('svg').classList.toggle('paused', off);
+    $('move').textContent = I18N.t('s9', move && !off ? 'stop' : 'move');
+    $('power').textContent = I18N.t('s9', off ? 'on' : 'off');
+  }
+  tabs.forEach((t, i) => t.onclick = () => {
+    t.blur();
+    tabs.forEach((x, k) => x.setAttribute('aria-pressed', k === i));
+    panes.forEach((p, k) => p.hidden = k !== i);
+  });
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

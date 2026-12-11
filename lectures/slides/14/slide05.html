@@ -1,0 +1,88 @@
+<!-- ===== Тема 14. Слайд 5. Пять уровней модулей (RU / UZ) ===== -->
+<style>
+  #s5 .cols{display:grid;grid-template-columns:520px 1fr;gap:28px}
+  #s5 .lv{display:block;width:100%;height:66px;margin-bottom:10px;padding:0 18px;font:inherit;font-size:19px;font-weight:600;
+    text-align:left;color:#fff;background:var(--c);border:4px solid transparent;border-radius:10px;cursor:pointer}
+  #s5 .lv[aria-pressed="true"]{border-color:var(--amber)}
+  #s5 .panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 26px;font-size:21px;line-height:1.5}
+  #s5 .quiz{display:flex;gap:18px;align-items:center;margin-top:22px}
+  #s5 .quiz p{margin:0;font-size:19px}
+</style>
+
+<h2 data-t="title">Пять уровней модулей исполнительных устройств</h2>
+<div class="cols">
+  <div>
+    <button class="lv" style="--c:#154479" data-t="l1"></button>
+    <button class="lv" style="--c:#1f5fa8" data-t="l2"></button>
+    <button class="lv" style="--c:#2a7aa0" data-t="l3"></button>
+    <button class="lv" style="--c:#2a8466" data-t="l4"></button>
+    <button class="lv" style="--c:#9a6208" data-t="l5"></button>
+  </div>
+  <div class="panel" id="s5-panel" data-t="start" aria-live="polite"></div>
+</div>
+<div class="quiz">
+  <button class="btn" id="s5-ask" data-t="ask"></button>
+  <p id="s5-quiz" aria-live="polite"></p>
+</div>
+
+<script>
+I18N.add('s5', {
+  ru: {
+    title:'Пять уровней модулей исполнительных устройств',
+    l1:'1. Моноблок (1–3 степени подвижности)', l2:'2. Модуль-привод (1 степень подвижности)',
+    l3:'3. Функциональные блоки', l4:'4. Преобразователи движения', l5:'5. Унифицированные единицы',
+    start:'Нажмите на уровень. Самые независимые модули: 1-го и 2-го уровней.',
+    d1:'Электромеханическая и управляющая части. <b>Корпус несущий</b>: воспринимает 3 силы и 3 момента.<br><br>Базовые модели (В — вращательная, П — поступательная пара):<br>1 степень: В, П<br>2 степени: ВП (ПВ), ВВ, ПП<br>3 степени: ВВВ; два В и один П; два П и один В; ППП',
+    d2:'Электромеханическая и управляющая части. <b>Корпус не является несущим</b>.<br><br>Базовые модели: вращательная (В) и поступательная (П).',
+    d3:'Блоки для компоновки модулей высших уровней: механические, электротехнические, информационные.<br><br>Примеры: тормозные и демпфирующие механизмы, датчики обратной связи.',
+    d4:'Преобразователи движения с одной степенью подвижности.<br><br>Например: зубчатая, червячная, винтовая передача.',
+    d5:'Простейшие механические и аппаратурные единицы для модулей более высокого уровня.<br><br>Примеры: люфтовыбирающие механизмы, направляющие, интерфейсные устройства.',
+    ask:'Проверь себя', q1:'Датчик обратной связи', q2:'Направляющая', q3:'Привод одной степени с ненесущим корпусом',
+    q4:'Червячная передача', q5:'Блок двух степеней с несущим корпусом',
+    pick:'Какой это уровень? Нажмите слева:', ok:'✓ Верно!', no:'✗ Подумайте ещё:'
+  },
+  uz: {
+    title:'Ijro qurilmalari modullarining besh darajasi',
+    l1:'1. Monoblok (1–3 erkinlik darajasi)', l2:'2. Yuritma-modul (1 erkinlik darajasi)',
+    l3:'3. Funksional bloklar', l4:'4. Harakat oʻzgartirgichlari', l5:'5. Unifikatsiyalangan birliklar',
+    start:'Darajani bosing. Eng mustaqil modullar: 1- va 2-daraja.',
+    d1:'Elektromexanik va boshqaruv qismlari. <b>Korpus yuk koʻtaruvchi</b>: 3 ta kuch va 3 ta momentni qabul qiladi.<br><br>Asosiy modellar (A — aylanma, I — ilgarilanma juftlik):<br>1 daraja: A, I<br>2 daraja: AI (IA), AA, II<br>3 daraja: AAA; ikkita A va bitta I; ikkita I va bitta A; III',
+    d2:'Elektromexanik va boshqaruv qismlari. <b>Korpus yuk koʻtaruvchi emas</b>.<br><br>Asosiy modellar: aylanma (A) va ilgarilanma (I).',
+    d3:'Yuqori darajadagi modullarni yigʻish uchun bloklar: mexanik, elektrotexnik, axborot.<br><br>Misollar: tormoz va dempferlash mexanizmlari, teskari aloqa datchiklari.',
+    d4:'Bitta erkinlik darajasiga ega harakat oʻzgartirgichlari.<br><br>Masalan: tishli, chervyakli, vintli uzatma.',
+    d5:'Yuqoriroq darajadagi modullar uchun eng sodda mexanik va apparat birliklari.<br><br>Misollar: lyuftni yoʻqotuvchi mexanizmlar, yoʻnaltiruvchilar, interfeys qurilmalari.',
+    ask:'Oʻzingizni tekshiring', q1:'Teskari aloqa datchigi', q2:'Yoʻnaltiruvchi', q3:'Korpusi yuk koʻtarmaydigan bir darajali yuritma',
+    q4:'Chervyakli uzatma', q5:'Yuk koʻtaruvchi korpusli ikki darajali blok',
+    pick:'Bu qaysi daraja? Chapdan tanlang:', ok:'✓ Toʻgʻri!', no:'✗ Yana oʻylab koʻring:'
+  }
+});
+
+(function () {
+  const t = k => I18N.t('s5', k);
+  const levels = [...document.querySelectorAll('#s5 .lv')];
+  const panel = document.getElementById('s5-panel');
+  const out = document.getElementById('s5-quiz');
+  const right = [3, 5, 2, 4, 1];               // верный уровень для q1…q5
+  let level = 0, q = -1, state = 'pick';
+
+  function render() {
+    panel.innerHTML = t(level ? 'd' + level : 'start');
+    levels.forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === level));
+    out.textContent = q < 0 ? '' : t(state) + ' ' + t('q' + (q + 1));
+  }
+  levels.forEach((b, i) => b.addEventListener('click', () => {
+    b.blur();
+    if (q >= 0 && state !== 'ok') {            // идёт проверка: подсказку не открываем
+      state = i + 1 === right[q] ? 'ok' : 'no';
+      level = state === 'ok' ? i + 1 : 0;
+    } else level = i + 1;
+    render();
+  }));
+  document.getElementById('s5-ask').addEventListener('click', e => {
+    e.target.blur();
+    q = (q + 1) % right.length; state = 'pick'; level = 0;
+    render();
+  });
+  document.addEventListener('langchange', render);
+})();
+</script>

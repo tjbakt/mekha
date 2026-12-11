@@ -1,0 +1,73 @@
+<!-- ===== Тема 14. Слайд 7. Преимущества мехатронных модулей (RU / UZ) ===== -->
+<style>
+  #s7 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  #s7 .card{height:190px;padding:16px 20px;font:inherit;font-size:19px;line-height:1.4;text-align:left;color:var(--ink);
+    background:#fff;border:2px solid var(--line);border-top:8px solid var(--blue);border-radius:10px;cursor:pointer}
+  #s7 .card b{display:block;font-size:22px;margin-bottom:10px}
+  #s7 .card[aria-pressed="true"]{background:#eef6f2;border-color:var(--green)}
+  #s7 .case{grid-column:span 1;background:#fdf3e1;border-top-color:var(--amber)}
+  #s7 .hint{font-size:18px;color:var(--mute);margin:20px 0 0}
+</style>
+
+<h2 data-t="title">Преимущества мехатронных модулей</h2>
+<div class="cards">
+  <button class="card" aria-pressed="false" data-front="f1" data-back="b1"></button>
+  <button class="card" aria-pressed="false" data-front="f2" data-back="b2"></button>
+  <button class="card" aria-pressed="false" data-front="f3" data-back="b3"></button>
+  <button class="card" aria-pressed="false" data-front="f4" data-back="b4"></button>
+  <button class="card" aria-pressed="false" data-front="f5" data-back="b5"></button>
+  <button class="card case" aria-pressed="false" data-front="f6" data-back="b6"></button>
+</div>
+<p class="hint" data-t="hint"></p>
+
+<script>
+I18N.add('s7', {
+  ru: {
+    title:'Преимущества мехатронных модулей',
+    f1:'<b>Точность и динамика</b>За счёт чего?',
+    b1:'<b>Точность и динамика</b>Нет многоступенчатого преобразования энергии и информации, кинематические цепи проще.',
+    f2:'<b>Компактность</b>За счёт чего?',
+    b2:'<b>Компактность</b>Элементы объединены конструктивно, поэтому улучшаются массогабаритные характеристики.',
+    f3:'<b>Реконфигурация</b>За счёт чего?',
+    b3:'<b>Реконфигурация</b>Модули объединяются в сложные системы и комплексы, которые можно быстро перестраивать.',
+    f4:'<b>Низкие затраты</b>За счёт чего?',
+    b4:'<b>Низкие затраты</b>Модульность и унификация удешевляют установку, настройку и обслуживание.',
+    f5:'<b>Сложные движения</b>За счёт чего?',
+    b5:'<b>Сложные движения</b>Применяются методы адаптивного и интеллектуального управления.',
+    f6:'<b>Дискуссия</b>Всегда ли выгоден модуль со встроенной электроникой?',
+    b6:'<b>Вывод</b>Нет. Применение должно быть технологически и экономически обосновано для каждой задачи.',
+    hint:'Сначала предложите своё объяснение, затем нажмите на карточку.'
+  },
+  uz: {
+    title:'Mexatron modullarning afzalliklari',
+    f1:'<b>Aniqlik va dinamika</b>Nima hisobiga?',
+    b1:'<b>Aniqlik va dinamika</b>Energiya va axborotni koʻp bosqichli oʻzgartirish yoʻq, kinematik zanjirlar soddaroq.',
+    f2:'<b>Ixchamlik</b>Nima hisobiga?',
+    b2:'<b>Ixchamlik</b>Elementlar konstruktiv birlashtirilgani uchun massa va gabarit koʻrsatkichlari yaxshilanadi.',
+    f3:'<b>Qayta konfiguratsiya</b>Nima hisobiga?',
+    b3:'<b>Qayta konfiguratsiya</b>Modullar tez qayta quriladigan murakkab tizim va komplekslarga birlashadi.',
+    f4:'<b>Kam xarajat</b>Nima hisobiga?',
+    b4:'<b>Kam xarajat</b>Modullilik va unifikatsiya oʻrnatish, sozlash va xizmat koʻrsatishni arzonlashtiradi.',
+    f5:'<b>Murakkab harakatlar</b>Nima hisobiga?',
+    b5:'<b>Murakkab harakatlar</b>Adaptiv va intellektual boshqaruv usullari qoʻllanadi.',
+    f6:'<b>Munozara</b>Ichiga elektronika oʻrnatilgan modul har doim foydalimi?',
+    b6:'<b>Xulosa</b>Yoʻq. Qoʻllash har bir vazifa uchun texnologik va iqtisodiy jihatdan asoslanishi kerak.',
+    hint:'Avval oʻz izohingizni ayting, keyin kartochkani bosing.'
+  }
+});
+
+(function () {
+  const cards = [...document.querySelectorAll('#s7 .card')];
+  const render = () => cards.forEach(c => {
+    const open = c.getAttribute('aria-pressed') === 'true';
+    c.innerHTML = I18N.t('s7', open ? c.dataset.back : c.dataset.front);
+  });
+  cards.forEach(c => c.addEventListener('click', () => {
+    c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true');
+    c.blur();
+    render();
+  }));
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

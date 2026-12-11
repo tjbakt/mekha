@@ -1,0 +1,92 @@
+<!-- ===== Тема 14. Слайд 12. Комплексный подход к конструированию (RU / UZ) ===== -->
+<style>
+  #s12{padding-top:36px}
+  #s12 .tabs{display:flex;gap:10px;margin-bottom:14px}
+  #s12 .tab,#s12 .ord{font:inherit;font-size:19px;padding:8px 22px;background:#fff;color:var(--ink);border:2px solid var(--blue);border-radius:8px;cursor:pointer}
+  #s12 .tab[aria-pressed="true"],#s12 .ord[aria-pressed="true"]{background:var(--blue);color:#fff}
+  #s12 .pane{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 26px;height:360px;font-size:20px;line-height:1.5}
+  #s12 .pane p{margin:0 0 14px}
+  #s12 [hidden]{display:none}
+  #s12 .res{background:#e4f2ec;border-radius:8px;padding:12px 18px;margin-top:14px}
+  #s12 input{font:inherit;width:100px;padding:4px 8px;margin-right:24px}
+  #s12 .flow{margin-top:14px;background:#fdf3e1;border-left:8px solid var(--amber);border-radius:8px;padding:12px 20px;font-size:18px}
+</style>
+
+<h2 data-t="title"></h2>
+<div class="tabs">
+  <button class="tab" data-t="t1"></button><button class="tab" data-t="t2"></button><button class="tab" data-t="t3"></button>
+</div>
+
+<div class="pane">
+  <p data-t="acc"></p>
+  <p data-t="task"></p>
+  <button class="ord" data-u="25">3 → 25</button> <button class="ord" data-u="3">25 → 3</button>
+  <div class="res" id="s12-err" aria-live="polite"></div>
+</div>
+<div class="pane" hidden>
+  <p data-t="stiff"></p>
+  <p data-t="shaft"></p>
+  <label><span data-t="torque"></span> <input id="s12-T" type="number" min="1" value="20"></label>
+  <label>[φ₀]·10⁻⁶ <input id="s12-f" type="number" min="5" max="15" value="10"></label>
+  <div class="res" id="s12-d" aria-live="polite"></div>
+</div>
+<div class="pane" hidden><p data-t="strong"></p></div>
+
+<div class="flow" data-t="flow"></div>
+
+<script>
+I18N.add('s12', {
+  ru: {
+    title:'Комплексный подход к конструированию',
+    t1:'Точность', t2:'Жёсткость', t3:'Прочность',
+    acc:'<b>Условие точности:</b> Δq = ΣΔqᵢ ≤ [Δq]. Учитывают погрешности ввода координаты, кинематическую, мёртвый ход, деформации валов, зубьев и винтов.',
+    task:'Две передачи с u = 3 и u = 25, погрешность каждой равна δ. В каком порядке от двигателя их поставить?',
+    stiff:'<b>Допускаемые деформации:</b><br>закручивание вала [φ₀] = (5…15)·10⁻⁶ рад/мм<br>поворот вершины зуба [Θ] = (5…10)·10⁻⁴ рад<br>удлинение винта [Δℓ] = (1…2)·10⁻³ ℓ',
+    shaft:'<b>Диаметр сплошного стального вала:</b> Jp = T / (G[φ₀]), d = ⁴√(32Jp / π), G = 8,1·10⁴ МПа',
+    torque:'T, Н·м',
+    strong:'<b>Модуль зубьев находят из условия прочности</b> и затем уточняют по требуемой точности.<br><br>Чем меньше модуль зубьев, тем меньше кинематическая погрешность и мёртвый ход передачи.<br><br><b>Вопрос группе:</b> можно ли уменьшать модуль зубьев без ограничений?<br>Нет: зуб должен выдерживать нагрузку.',
+    flow:'<b>Порядок расчёта:</b> двигатель → передаточное отношение u₀ = Ω<sub>дв</sub> / Ω<sub>вых</sub> → распределение погрешности → расчёт элементов → тормоз и датчики → компоновка',
+    pick:'Выберите порядок и сравните погрешность на выходе.',
+    out:'Погрешность на выходе', good:'Лучше: большее передаточное отношение стоит последним.', bad:'Хуже: сравните с другим порядком.',
+    dia:'Расчётный диаметр вала d', mm:'мм', wrong:'Введите положительные значения.'
+  },
+  uz: {
+    title:'Konstruksiyalashga kompleks yondashuv',
+    t1:'Aniqlik', t2:'Bikrlik', t3:'Mustahkamlik',
+    acc:'<b>Aniqlik sharti:</b> Δq = ΣΔqᵢ ≤ [Δq]. Koordinatani kiritish, kinematik, oʻlik yurish xatoliklari hamda val, tish va vint deformatsiyalari hisobga olinadi.',
+    task:'u = 3 va u = 25 boʻlgan ikki uzatma, har birining xatoligi δ. Dvigateldan boshlab qaysi tartibda joylashtiriladi?',
+    stiff:'<b>Ruxsat etilgan deformatsiyalar:</b><br>valning buralishi [φ₀] = (5…15)·10⁻⁶ rad/mm<br>tish uchining burilishi [Θ] = (5…10)·10⁻⁴ rad<br>vintning uzayishi [Δℓ] = (1…2)·10⁻³ ℓ',
+    shaft:'<b>Yaxlit poʻlat val diametri:</b> Jp = T / (G[φ₀]), d = ⁴√(32Jp / π), G = 8,1·10⁴ MPa',
+    torque:'T, N·m',
+    strong:'<b>Tish moduli mustahkamlik shartidan topiladi</b>, keyin talab etilgan aniqlik boʻyicha aniqlashtiriladi.<br><br>Tish moduli qancha kichik boʻlsa, uzatmaning kinematik xatoligi va oʻlik yurishi shuncha kichik.<br><br><b>Guruhga savol:</b> tish modulini cheksiz kichraytirish mumkinmi?<br>Yoʻq: tish yuklamaga bardosh berishi kerak.',
+    flow:'<b>Hisoblash tartibi:</b> dvigatel → uzatish nisbati u₀ = Ω<sub>dv</sub> / Ω<sub>chiq</sub> → xatolikni taqsimlash → elementlarni hisoblash → tormoz va datchiklar → joylashtirish',
+    pick:'Tartibni tanlang va chiqishdagi xatolikni solishtiring.',
+    out:'Chiqishdagi xatolik', good:'Yaxshiroq: uzatish nisbati katta uzatma oxirida turibdi.', bad:'Yomonroq: boshqa tartib bilan solishtiring.',
+    dia:'Valning hisobiy diametri d', mm:'mm', wrong:'Musbat qiymatlarni kiriting.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById('s12-' + id);
+  const t = k => I18N.t('s12', k);
+  const all = s => [...document.querySelectorAll('#s12 ' + s)];
+  const tabs = all('.tab'), panes = all('.pane'), orders = all('.ord');
+  let tab = 0, last = 0;                       // last: u последней ступени
+  function render() {
+    tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === tab));
+    panes.forEach((p, i) => p.hidden = i !== tab);
+    orders.forEach(b => b.setAttribute('aria-pressed', +b.dataset.u === last));
+    $('err').textContent = last
+      ? `${t('out')}: δ + δ/${last} = ${(1 + 1 / last).toFixed(2)}δ. ${t(last === 25 ? 'good' : 'bad')}`
+      : t('pick');
+    const T = +$('T').value, f = +$('f').value;
+    const d = Math.pow(32 * T * 1000 / (Math.PI * 8.1e4 * f * 1e-6), 0.25);
+    $('d').textContent = T > 0 && f > 0 ? `${t('dia')} = ${d.toFixed(1)} ${t('mm')}` : t('wrong');
+  }
+  tabs.forEach((b, i) => b.onclick = () => { b.blur(); tab = i; render(); });
+  orders.forEach(b => b.onclick = () => { b.blur(); last = +b.dataset.u; render(); });
+  $('T').oninput = $('f').oninput = render;
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

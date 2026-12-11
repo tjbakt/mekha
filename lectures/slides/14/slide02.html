@@ -1,0 +1,79 @@
+<!-- ===== Тема 14. Слайд 2. Цель и задачи (RU / UZ) ===== -->
+<style>
+  #s2 .goal{background:var(--blue);color:#fff;border-radius:10px;padding:18px 26px;font-size:23px;line-height:1.4;margin:0 0 22px}
+  #s2 .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  #s2 h3{font-size:22px;margin:0 0 12px;padding-bottom:8px;border-bottom:4px solid var(--c)}
+  #s2 .task{display:flex;gap:14px;align-items:center;width:100%;min-height:76px;margin-bottom:10px;padding:10px 16px;
+    font:inherit;font-size:19px;text-align:left;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+  #s2 .task::before{content:"";flex:none;width:22px;height:22px;border:2px solid var(--c);border-radius:5px}
+  #s2 .task[aria-pressed="true"]{border-color:var(--c)}
+  #s2 .task[aria-pressed="true"]::before{content:"✓";background:var(--c);color:#fff;text-align:center;line-height:18px}
+  #s2 .foot{display:flex;justify-content:space-between;gap:20px;margin-top:8px;font-size:18px;color:var(--mute)}
+</style>
+
+<h2 data-t="title">Цель и задачи занятия</h2>
+<p class="goal" data-t="goal"></p>
+
+<div class="cols">
+  <div style="--c:#1f5fa8">
+    <h3 data-t="edu">Образовательные задачи</h3>
+    <button class="task" aria-pressed="false" data-t="e1"></button>
+    <button class="task" aria-pressed="false" data-t="e2"></button>
+    <button class="task" aria-pressed="false" data-t="e3"></button>
+  </div>
+  <div style="--c:#2a8466">
+    <h3 data-t="dev">Развивающие задачи</h3>
+    <button class="task" aria-pressed="false" data-t="d1"></button>
+    <button class="task" aria-pressed="false" data-t="d2"></button>
+    <button class="task" aria-pressed="false" data-t="d3"></button>
+  </div>
+</div>
+
+<div class="foot"><span data-t="hint"></span><strong id="s2-count"></strong></div>
+
+<script>
+I18N.add('s2', {
+  ru: {
+    title:'Цель и задачи занятия',
+    goal:'<b>Цель:</b> сформировать представление о построении мехатронных модулей и основах их конструирования.',
+    edu:'Образовательные задачи', dev:'Развивающие задачи',
+    e1:'Изучить уровни модулей и их признаки',
+    e2:'Различать модули движения, мехатронные и интеллектуальные модули',
+    e3:'Понять основы расчёта: передаточное отношение и точность модуля',
+    d1:'Развивать системное инженерное мышление',
+    d2:'Учиться читать и анализировать конструктивные схемы',
+    d3:'Аргументированно выбирать техническое решение',
+    hint:'Входной самоконтроль: отметьте то, что уже умеете',
+    count:'Отмечено'
+  },
+  uz: {
+    title:'Mashgʻulotning maqsad va vazifalari',
+    goal:'<b>Maqsad:</b> mexatron modullarning tuzilishi va ularni konstruksiyalash asoslari haqida tasavvur hosil qilish.',
+    edu:'Taʼlimiy vazifalar', dev:'Rivojlantiruvchi vazifalar',
+    e1:'Modul darajalari va ularning belgilarini oʻrganish',
+    e2:'Harakat modullari, mexatron va intellektual modullarni farqlash',
+    e3:'Hisoblash asoslarini tushunish: uzatish nisbati va modul aniqligi',
+    d1:'Tizimli muhandislik tafakkurini rivojlantirish',
+    d2:'Konstruktiv sxemalarni oʻqish va tahlil qilishni oʻrganish',
+    d3:'Texnik yechimni asoslab tanlash',
+    hint:'Dastlabki oʻz-oʻzini nazorat: hozir qila oladiganlaringizni belgilang',
+    count:'Belgilandi'
+  }
+});
+
+(function () {
+  const tasks = [...document.querySelectorAll('#s2 .task')];
+  const count = document.getElementById('s2-count');
+  const update = () => {
+    const n = tasks.filter(b => b.getAttribute('aria-pressed') === 'true').length;
+    count.textContent = I18N.t('s2', 'count') + ': ' + n + ' / ' + tasks.length;
+  };
+  tasks.forEach(b => b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+    b.blur();                                  // чтобы пробел и стрелки листали слайды
+    update();
+  }));
+  document.addEventListener('langchange', update);
+  update();
+})();
+</script>

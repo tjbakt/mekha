@@ -1,0 +1,71 @@
+<!-- ===== Тема 14. Слайд 6. Понятие мехатронного модуля (RU / UZ) ===== -->
+<style>
+  #s6 .def{background:#fff;border-left:8px solid var(--blue);border-radius:8px;padding:16px 24px;font-size:22px;line-height:1.45;margin:0 0 22px}
+  #s6 .modes{display:flex;gap:12px;justify-content:center;margin-bottom:20px}
+  #s6 .mode{font:inherit;font-size:19px;padding:10px 22px;background:#fff;color:var(--ink);border:2px solid var(--blue);border-radius:8px;cursor:pointer}
+  #s6 .mode[aria-pressed="true"]{background:var(--blue);color:#fff}
+  #s6 .parts{display:flex;justify-content:center;gap:56px;padding:14px;border:4px solid transparent;border-radius:18px;transition:gap .6s,border-color .6s}
+  #s6 .part{position:relative;width:235px;height:150px;padding:18px 14px;background:var(--c);color:#fff;border-radius:12px;text-align:center;font-size:17px;line-height:1.4;transition:border-radius .6s}
+  #s6 .part b{display:block;font-size:20px;margin-bottom:10px}
+  #s6 .part + .part::before{content:"";position:absolute;left:-48px;top:72px;width:40px;border-top:5px dashed var(--mute)}
+  #s6 .parts.syn{gap:0;border-color:var(--amber)}
+  #s6 .syn .part{border-radius:0}
+  #s6 .syn .part::before{display:none}
+  #s6 .explain{font-size:20px;text-align:center;margin:20px 0 0;min-height:60px}
+</style>
+
+<h2 data-t="title">Понятие мехатронного модуля</h2>
+<p class="def" data-t="def"></p>
+
+<div class="modes">
+  <button class="mode" aria-pressed="true" data-t="b1"></button>
+  <button class="mode" aria-pressed="false" data-t="b2"></button>
+</div>
+
+<div class="parts" id="s6-parts">
+  <div class="part" style="--c:#1f5fa8"><b data-t="p1"></b><span data-t="d1"></span></div>
+  <div class="part" style="--c:#9a6208"><b data-t="p2"></b><span data-t="d2"></span></div>
+  <div class="part" style="--c:#2a8466"><b data-t="p3"></b><span data-t="d3"></span></div>
+  <div class="part" style="--c:#2a7aa0"><b data-t="p4"></b><span data-t="d4"></span></div>
+</div>
+<p class="explain" id="s6-explain" data-t="x1" aria-live="polite"></p>
+
+<script>
+I18N.add('s6', {
+  ru: {
+    title:'Понятие мехатронного модуля',
+    def:'<b>Мехатронный модуль</b> — функционально и конструктивно самостоятельное изделие для реализации движений с взаимопроникновением и синергетической аппаратно-программной интеграцией элементов различной физической природы.',
+    b1:'Простое соединение', b2:'Синергетическая интеграция',
+    p1:'Механические', d1:'преобразователи движения, трансмиссии, звенья',
+    p2:'Электротехнические', d2:'двигатели, тормоза, муфты',
+    p3:'Электронные', d3:'электронные блоки и микропроцессоры',
+    p4:'Информационные', d4:'датчики информации',
+    x1:'Отдельные части связаны типовыми соединениями и преобразователями.',
+    x2:'Конструктивные связи неразрывны: части проникают друг в друга и работают как единое целое.'
+  },
+  uz: {
+    title:'Mexatron modul tushunchasi',
+    def:'<b>Mexatron modul</b> — harakatlarni amalga oshirish uchun funksional va konstruktiv mustaqil buyum boʻlib, unda turli fizik tabiatli elementlar oʻzaro singib, sinergetik apparat-dasturiy integratsiyalashadi.',
+    b1:'Oddiy biriktirish', b2:'Sinergetik integratsiya',
+    p1:'Mexanik', d1:'harakat oʻzgartirgichlari, transmissiyalar, zvenolar',
+    p2:'Elektrotexnik', d2:'dvigatellar, tormozlar, muftalar',
+    p3:'Elektron', d3:'elektron bloklar va mikroprotsessorlar',
+    p4:'Axborot', d4:'axborot datchiklari',
+    x1:'Alohida qismlar tipik birikmalar va oʻzgartirgichlar orqali bogʻlangan.',
+    x2:'Konstruktiv bogʻlanishlar ajralmas: qismlar bir-biriga singib, yagona butun sifatida ishlaydi.'
+  }
+});
+
+(function () {
+  const modes = [...document.querySelectorAll('#s6 .mode')];
+  const explain = document.getElementById('s6-explain');
+  let syn = false;
+  function render() {
+    document.getElementById('s6-parts').classList.toggle('syn', syn);
+    modes.forEach((b, i) => b.setAttribute('aria-pressed', (i === 1) === syn));
+    explain.textContent = I18N.t('s6', syn ? 'x2' : 'x1');
+  }
+  modes.forEach((b, i) => b.addEventListener('click', () => { b.blur(); syn = i === 1; render(); }));
+  document.addEventListener('langchange', render);
+})();
+</script>
