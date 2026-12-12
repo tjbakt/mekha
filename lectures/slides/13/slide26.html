@@ -1,0 +1,114 @@
+<!-- ===== Слайд 26. Интерактивное задание № 2 (RU / UZ) ===== -->
+<style>
+  #s26 .ins{font-size:16px;line-height:1.4;color:var(--mute);margin:0 0 8px;max-width:none}
+  #s26 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+  #s26 .cd{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+  #s26 .cd.g{border-color:#2a8466;background:#f3faf7}
+  #s26 .cd.a{border-color:#d98a0b;background:#fffaf0}
+  #s26 .cd.r{border-color:#b3382c;background:#fdf3f2}
+  #s26 .cd p{margin:0 0 6px;font-size:14px;line-height:1.35}
+  #s26 .cd p b{color:var(--blue)}
+  #s26 .ch{display:flex;flex-wrap:wrap;gap:5px}
+  #s26 .m{font:inherit;font-size:12.5px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:4px 10px;border-radius:12px}
+  #s26 .m:hover{border-color:var(--blue)}
+  #s26 .m[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  #s26 .m.best{outline:3px solid #2a8466;outline-offset:1px}
+  #s26 .ex{margin:6px 0 0;font-size:12.5px;line-height:1.35;color:var(--mute)}
+  #s26 .ex b{color:var(--ink)}
+  #s26 .ct{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+  #s26 .bt{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:7px 18px;border-radius:8px}
+  #s26 .bt:hover{background:var(--blue);color:#fff}
+  #s26 .bt.main{background:var(--blue);color:#fff}
+  #s26 .rs{font-size:16px;font-weight:700;color:var(--blue)}
+  #s26 .vd{font-size:14px;font-weight:600}
+  #s26 .cp{font-size:12px;color:var(--mute);margin-left:auto}
+</style>
+
+<span class="tag" data-t="tag">Слайд 26</span>
+<h2 data-t="title">Интерактивное задание № 2</h2>
+<p class="ins" data-t="ins">Для каждой ситуации выберите наиболее подходящий метод управления, затем нажмите «Проверить». Лучший ответ — 2 балла, допустимый — 1 балл.</p>
+
+<div class="grid" id="s26-g"></div>
+<div class="ct"><button class="bt main" id="s26-ck" data-t="ck">Проверить</button><button class="bt" id="s26-rs" data-t="rs">Сбросить</button>
+  <span class="rs" id="s26-sc"></span><span class="vd" id="s26-vd"></span><span class="cp" data-t="cp">ПИД — классический регулятор, RL — обучение с подкреплением.</span></div>
+
+<script>
+I18N.add('s26', {
+  ru: {
+    tag:'Слайд 26', title:'Интерактивное задание № 2',
+    ins:'Для каждой ситуации выберите наиболее подходящий метод управления, затем нажмите «Проверить». Лучший ответ — 2 балла, допустимый — 1 балл.',
+    m0:'ПИД', m1:'Нечёткая', m2:'Нейросеть', m3:'Экспертная', m4:'Генетика', m5:'RL',
+    f0:'Классический ПИД', f1:'Нечёткая логика', f2:'Нейронная сеть', f3:'Экспертная система', f4:'Генетический алгоритм', f5:'Обучение с подкреплением',
+    sit:'Ситуация', ck:'Проверить', rs:'Сбросить', cp:'ПИД — классический регулятор, RL — обучение с подкреплением.',
+    all:'Ответьте на все ситуации', score:'Результат', of:'из', att:'Попытка', best:'Лучший ответ',
+    v3:'Отлично! Вы уверенно выбираете метод.', v2:'Хорошо, но повторите слайды 15–21.', v1:'Вернитесь к слайдам 15–21 и попробуйте ещё раз.',
+    s1:'Модель печи неизвестна, но оператор знает правила: «если температура высокая и растёт — убавить нагрев».',
+    s2:'По снимкам с камеры нужно отличать годные детали от бракованных; есть 5000 размеченных изображений.',
+    s3:'Система диагностики должна выдавать вывод с объяснением по правилам, составленным инженерами по обслуживанию.',
+    s4:'Нужно подобрать параметры регулятора и порядок заказов; есть симулятор для оценки каждого варианта.',
+    s5:'Мобильный робот должен научиться ездить по складу методом проб и ошибок в симуляторе; за цель даётся награда, за аварию штраф.',
+    s6:'Контур поддержания температуры воды: модель известна, нагрузка стабильна, нужны простота и максимальная надёжность.',
+    e1:'Опыт оператора записывается нечёткими правилами «ЕСЛИ — ТО» (слайд 15). ПИД возможен, но нужна настройка по модели.',
+    e2:'Распознавание изображений при большом наборе данных — задача нейросети (слайд 16).',
+    e3:'Нужны объяснимые выводы по правилам экспертов — экспертная система (слайд 17). Нечёткая логика цепочку объяснений не строит.',
+    e4:'Решение ищется перебором по оценке на модели — генетический алгоритм (слайд 18). RL тоже подходит, но требует много эпизодов.',
+    e5:'Решение ищется пробами и ошибками по награде — обучение с подкреплением (слайд 19).',
+    e6:'Задача простая, модель известна: классический ПИД надёжнее и проще, ИИ здесь лишний (слайды 7–8, 21).'
+  },
+  uz: {
+    tag:'Slayd 26', title:'2-interaktiv topshiriq',
+    ins:'Har bir vaziyat uchun eng mos boshqaruv usulini tanlang, soʻng «Tekshirish» ni bosing. Eng yaxshi javob — 2 ball, mumkin boʻlgan javob — 1 ball.',
+    m0:'PID', m1:'Norav', m2:'Neyron', m3:'Ekspert', m4:'Genetik', m5:'RL',
+    f0:'Klassik PID', f1:'Norav mantiq', f2:'Neyron tarmoq', f3:'Ekspert tizim', f4:'Genetik algoritm', f5:'Mustahkamlovchi oʻqitish',
+    sit:'Vaziyat', ck:'Tekshirish', rs:'Tozalash', cp:'PID — klassik rostlagich, RL — mustahkamlovchi oʻqitish.',
+    all:'Barcha vaziyatlarga javob bering', score:'Natija', of:'dan', att:'Urinish', best:'Eng yaxshi javob',
+    v3:'Ajoyib! Siz usulni ishonchli tanlaysiz.', v2:'Yaxshi, lekin 15–21-slaydlarni takrorlang.', v1:'15–21-slaydlarga qaytib, yana urinib koʻring.',
+    s1:'Pech modeli nomaʼlum, lekin operator qoidalarni biladi: «harorat yuqori va oshayotgan boʻlsa — qizdirishni kamaytirish».',
+    s2:'Kamera tasvirlari boʻyicha yaroqli detallarni brakdan ajratish kerak; 5000 ta belgilangan tasvir bor.',
+    s3:'Diagnostika tizimi xizmat koʻrsatish muhandislari tuzgan qoidalar boʻyicha xulosani tushuntirish bilan berishi kerak.',
+    s4:'Rostlagich parametrlari va buyurtmalar tartibini tanlash kerak; har bir variantni baholash uchun simulyator bor.',
+    s5:'Mobil robot omborda simulyatorda sinash va xato qilish yoʻli bilan yurishni oʻrganishi kerak; maqsad uchun mukofot, avariya uchun jarima beriladi.',
+    s6:'Suv haroratini ushlab turish konturi: model maʼlum, yuklama barqaror, oddiylik va maksimal ishonchlilik kerak.',
+    e1:'Operator tajribasi norav «AGAR — U HOLDA» qoidalari bilan yoziladi (15-slayd). PID ham mumkin, lekin model boʻyicha sozlash kerak.',
+    e2:'Maʼlumotlar koʻp boʻlganda tasvirlarni tanish — neyron tarmoq vazifasi (16-slayd).',
+    e3:'Ekspertlar qoidalari boʻyicha tushuntiriladigan xulosa kerak — ekspert tizim (17-slayd). Norav mantiq tushuntirish zanjirini qurmaydi.',
+    e4:'Yechim modeldagi baho boʻyicha tanlab izlanadi — genetik algoritm (18-slayd). RL ham mos, lekin koʻp epizod talab qiladi.',
+    e5:'Yechim mukofot boʻyicha sinov va xato bilan izlanadi — mustahkamlovchi oʻqitish (19-slayd).',
+    e6:'Masala oddiy, model maʼlum: klassik PID ishonchliroq va oddiyroq, SI bu yerda ortiqcha (7–8, 21-slaydlar).'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s26', k);
+  const BEST = [1, 2, 3, 4, 5, 0], OK = [0, null, 1, 5, null, 1];          // лучший и допустимый метод для ситуаций 1..6
+  let pick = Array(6).fill(null), checked = false, tries = 0;
+
+  function points(i) { return pick[i] === BEST[i] ? 2 : pick[i] === OK[i] ? 1 : 0; }
+
+  function render() {
+    let h = '';
+    for (let i = 0; i < 6; i++) {
+      const p = checked ? points(i) : null, cls = p === null ? '' : ['r', 'a', 'g'][p];
+      h += '<div class="cd ' + cls + '"><p><b>' + T('sit') + ' ' + (i + 1) + '.</b> ' + T('s' + (i + 1)) + '</p><div class="ch">';
+      for (let m = 0; m < 6; m++) h += '<button class="m' + (checked && m === BEST[i] && pick[i] !== BEST[i] ? ' best' : '') + '" data-i="' + i + '" data-m="' + m + '" title="' + T('f' + m) + '" aria-pressed="' + (pick[i] === m) + '">' + T('m' + m) + '</button>';
+      h += '</div>' + (checked ? '<p class="ex"><b>' + (p === 2 ? '✓ ' : p === 1 ? '◐ ' : '✗ ') + T('best') + ': ' + T('f' + BEST[i]) + '.</b> ' + T('e' + (i + 1)) + '</p>' : '') + '</div>';
+    }
+    $('s26-g').innerHTML = h;
+    $('s26-g').querySelectorAll('.m').forEach(b => b.onclick = () => { pick[+b.dataset.i] = +b.dataset.m; checked = false; render(); });
+    const sc = $('s26-sc'), vd = $('s26-vd');
+    if (checked) {
+      const s = pick.reduce((a, _, i) => a + points(i), 0);
+      sc.textContent = T('score') + ': ' + s + ' ' + T('of') + ' 12 · ' + T('att') + ' ' + tries; vd.textContent = T(s >= 10 ? 'v3' : s >= 7 ? 'v2' : 'v1');
+    } else { sc.textContent = tries ? '' : ''; vd.textContent = ''; }
+  }
+
+  $('s26-ck').onclick = () => {
+    if (pick.some(x => x === null)) { $('s26-sc').textContent = T('all'); $('s26-vd').textContent = ''; return; }
+    checked = true; tries++; render();
+  };
+  $('s26-rs').onclick = () => { pick = Array(6).fill(null); checked = false; tries = 0; render(); };
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

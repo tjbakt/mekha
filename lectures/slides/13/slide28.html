@@ -1,0 +1,111 @@
+<!-- ===== Слайд 28. Заключение и самостоятельная работа (RU / UZ) ===== -->
+<style>
+  #s28 .grid{display:grid;grid-template-columns:520px 1fr;gap:20px;margin-top:2px}
+  #s28 .h{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:0 0 6px}
+  #s28 .tk{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 7px}
+  #s28 .tk i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center}
+  #s28 .tk span{flex:1;font-size:15px;line-height:1.35}
+  #s28 .go{flex:none;font:inherit;font-size:12.5px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:3px 10px;border-radius:12px;align-self:center}
+  #s28 .go:hover{background:var(--blue);color:#fff}
+  #s28 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:0 0 10px}
+  #s28 .card h3{margin:0 0 4px;font-size:17px;color:var(--blue)}
+  #s28 .card p{margin:0 0 6px;font-size:14px;line-height:1.35}
+  #s28 .bar{display:grid;grid-template-columns:150px 1fr 54px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+  #s28 .bar div{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+  #s28 .bar i{display:block;height:100%;background:#7a9fc7;border-radius:7px}
+  #s28 .bar.ok i{background:#2a8466}
+  #s28 .bar span:last-child{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+  #s28 .an{background:#e7f3ee;border-left:5px solid #2a8466;border-radius:8px;padding:6px 12px;font-size:14px;line-height:1.35;margin-top:6px}
+  #s28 .em{font-size:13px;color:var(--mute);margin:4px 0}
+  #s28 .pills{display:flex;gap:5px;margin-bottom:6px}
+  #s28 .pl{font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:4px 12px;border-radius:14px}
+  #s28 .pl[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  #s28 .hw{background:#fff8ea;border-left:5px solid var(--amber);border-radius:8px;padding:6px 12px;font-size:14px;line-height:1.35;min-height:62px}
+  #s28 .th{font-size:20px;font-weight:700;margin:8px 0 0}
+</style>
+
+<span class="tag" data-t="tag">Слайд 28</span>
+<h2 data-t="title">Заключение и самостоятельная работа</h2>
+
+<div class="grid">
+  <div>
+    <p class="h" data-t="kh">Главные выводы</p>
+    <div id="s28-tk"></div>
+  </div>
+  <div>
+    <div class="card"><h3 data-t="ph">Возвращаемся к проблеме</h3>
+      <p data-t="pt">Манипулятор подхватил груз вдвое тяжелее расчётного. Что произойдёт и что делать?</p>
+      <div id="s28-pb"></div>
+      <div class="an" data-t="pa">Вариант B описывает последствие, C — решение: адаптация коэффициентов под новую массу (слайды 13–14). A неверен, D дорог и не всегда нужен.</div></div>
+    <div class="card"><h3 data-t="hh">Самостоятельная работа</h3>
+      <div class="pills" id="s28-pl"></div>
+      <div class="hw" id="s28-hw"></div>
+      <p class="em" data-t="hf">Объём: 1–2 страницы; срок сдачи: ____. Подготовьте также один вопрос по лекции.</p>
+      <p class="em" data-t="hc">Критерии: правильность уровней, обоснование метода, безопасность, оформление.</p></div>
+    <p class="th" data-t="thx">Спасибо за внимание! Вопросы?</p>
+  </div>
+</div>
+
+<script>
+I18N.add('s28', {
+  ru: {
+    tag:'Слайд 28', title:'Заключение и самостоятельная работа', kh:'Главные выводы',
+    t1:'Управление строится уровнями: полевой, локальный, диспетчерский, производственный, стратегический; чем выше уровень, тем медленнее цикл.',
+    t2:'Информация идёт вниз заданиями, вверх данными; быстрые и защитные функции остаются на нижних уровнях.',
+    t3:'Интеллектуальные методы (нечёткая логика, нейросети, экспертные системы, генетические алгоритмы, RL) дополняют классическое управление, а не заменяют его.',
+    t4:'Метод выбирают по задаче: есть ли модель и данные, нужна ли объяснимость, обучение, какие ограничения.',
+    t5:'В мехатронике ИИ работает внутри безопасных границ: защита остаётся классической.', slide:'слайд',
+    ph:'Возвращаемся к проблеме', pt:'Манипулятор подхватил груз вдвое тяжелее расчётного. Что произойдёт и что делать?',
+    pa:'Вариант B описывает последствие, C — решение: адаптация коэффициентов под новую массу (слайды 13–14). A неверен, D дорог и не всегда нужен.',
+    oA:'A · Ничего', oB:'B · Замедлится, просядет', oC:'C · Нужна адаптация', oD:'D · Более мощный привод', pv:'Голосование на слайде 3:', pn:'Результаты голосования не найдены (проведите его на слайде 3).',
+    hh:'Самостоятельная работа', v1:'Базовый', v2:'Продвинутый', v3:'Творческий',
+    w1:'Нарисуйте иерархию управления выбранной мехатронной системы (5 уровней) и укажите оборудование, цикл и информационные потоки между уровнями.',
+    w2:'Для той же системы выберите один интеллектуальный метод для одного из уровней, обоснуйте выбор по критериям слайда 20 и опишите безопасные ограничения.',
+    w3:'Разработайте мини-кейс (как на слайде 23) для другой системы (теплица, лифт, 3D-принтер): три варианта решений с разбором.',
+    hf:'Объём: 1–2 страницы; срок сдачи: ____. Подготовьте также один вопрос по лекции.', hc:'Критерии: правильность уровней, обоснование метода, безопасность, оформление.', thx:'Спасибо за внимание! Вопросы?'
+  },
+  uz: {
+    tag:'Slayd 28', title:'Xulosa va mustaqil ish', kh:'Asosiy xulosalar',
+    t1:'Boshqaruv darajalar boʻyicha quriladi: dala, lokal, dispetcherlik, ishlab chiqarish, strategik; daraja qanchalik yuqori boʻlsa, sikl shunchalik sekin.',
+    t2:'Axborot pastga topshiriqlar, yuqoriga maʼlumotlar shaklida ketadi; tezkor va himoya funksiyalari quyi darajalarda qoladi.',
+    t3:'Intellektual usullar (norav mantiq, neyron tarmoqlar, ekspert tizimlar, genetik algoritmlar, RL) klassik boshqaruvni toʻldiradi, uning oʻrnini bosmaydi.',
+    t4:'Usul masalaga qarab tanlanadi: model va maʼlumotlar bormi, tushuntirish kerakmi, oʻrganish, qanday cheklovlar.',
+    t5:'Mexatronikada SI xavfsiz chegaralar ichida ishlaydi: himoya klassik boʻlib qoladi.', slide:'slayd',
+    ph:'Muammoga qaytamiz', pt:'Manipulyator hisobiydan ikki baravar ogʻir yukni koʻtardi. Nima sodir boʻladi va nima qilish kerak?',
+    pa:'B variant oqibatni tasvirlaydi, C — yechimni: yangi massaga koeffitsiyentlarni moslashtirish (13–14-slaydlar). A notoʻgʻri, D qimmat va har doim ham kerak emas.',
+    oA:'A · Hech narsa', oB:'B · Sekinlashadi, choʻkadi', oC:'C · Moslashuv kerak', oD:'D · Quvvatliroq yuritma', pv:'3-slaydda ovoz berish:', pn:'Ovoz berish natijalari topilmadi (uni 3-slaydda oʻtkazing).',
+    hh:'Mustaqil ish', v1:'Bazaviy', v2:'Murakkab', v3:'Ijodiy',
+    w1:'Tanlangan mexatron tizimning boshqaruv iyerarxiyasini (5 daraja) chizing va uskunalar, sikl hamda darajalar oʻrtasidagi axborot oqimlarini koʻrsating.',
+    w2:'Shu tizim uchun darajalardan biriga bitta intellektual usulni tanlang, 20-slayd mezonlari boʻyicha asoslang va xavfsiz cheklovlarni tavsiflang.',
+    w3:'Boshqa tizim (issiqxona, lift, 3D-printer) uchun mini-keys (23-slayd kabi) ishlab chiqing: tahlili bilan uchta yechim varianti.',
+    hf:'Hajmi: 1–2 sahifa; topshirish muddati: ____. Maʼruza boʻyicha bitta savol ham tayyorlang.', hc:'Mezonlar: darajalarning toʻgʻriligi, usulni asoslash, xavfsizlik, rasmiylashtirish.', thx:'Eʼtiboringiz uchun rahmat! Savollar?'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s28', k);
+  const SL = [6, 11, 20, 23, 21];                                    // ссылки на слайды для выводов
+  let hw = 1;
+
+  function poll() {                                                  // результаты голосования со слайда 3 (localStorage)
+    try { const s = JSON.parse(localStorage.getItem('poll3')); if (s && Array.isArray(s.counts) && s.counts.length === 4) return s.counts; } catch (e) {}
+    return null;
+  }
+
+  function render() {
+    $('s28-tk').innerHTML = SL.map((n, i) => '<div class="tk"><i>' + (i + 1) + '</i><span>' + T('t' + (i + 1)) + '</span><button class="go" data-n="' + n + '">' + T('slide') + ' ' + n + ' →</button></div>').join('');
+    $('s28-tk').querySelectorAll('.go').forEach(b => b.onclick = () => Presentation.go(+b.dataset.n));
+
+    const c = poll(), tot = c ? c.reduce((a, b) => a + b, 0) : 0;
+    $('s28-pb').innerHTML = tot ? '<p class="em">' + T('pv') + ' ' + tot + '</p>' + ['A', 'B', 'C', 'D'].map((k, i) => '<div class="bar' + (k === 'C' ? ' ok' : '') + '"><span>' + T('o' + k) + '</span><div><i style="width:' + (c[i] / tot * 100) + '%"></i></div><span>' + c[i] + '</span></div>').join('')
+                              : '<p class="em">' + T('pn') + '</p>';
+    $('s28-pl').innerHTML = [1, 2, 3].map(k => '<button class="pl" data-k="' + k + '" aria-pressed="' + (k === hw) + '">' + T('v' + k) + '</button>').join('');
+    $('s28-pl').querySelectorAll('.pl').forEach(b => b.onclick = () => { hw = +b.dataset.k; render(); });
+    $('s28-hw').textContent = T('w' + hw);
+  }
+  document.addEventListener('langchange', render);
+  document.addEventListener('slidechange', e => { if (e.detail.n === 28) render(); });
+  render();
+})();
+</script>

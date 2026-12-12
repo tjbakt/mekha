@@ -1,0 +1,206 @@
+<!-- ===== Слайд 22. Интеллектуальное управление промышленным роботом (RU / UZ) ===== -->
+<style>
+  #s22 .grid{display:grid;grid-template-columns:330px 1fr;gap:18px;margin-top:2px}
+  #s22 .bk{background:#fff;border:2px solid var(--line);border-left:6px solid var(--c);border-radius:10px;padding:6px 12px;margin:0 0 7px;transition:background .2s,border-color .2s}
+  #s22 .bk b{display:block;font-size:15px}
+  #s22 .bk span{font-size:13px;line-height:1.3;color:var(--mute)}
+  #s22 .bk.on{background:#fff8ea;border-color:var(--amber);border-left-color:var(--c)}
+  #s22 .bk.mon{border-color:#cfe3da}
+  #s22 .sim{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  #s22 canvas{width:100%;height:auto;display:block;border-radius:8px;background:var(--paper)}
+  #s22 .msg{background:#fff8ea;border-left:5px solid var(--amber);border-radius:8px;padding:6px 12px;font-size:15px;line-height:1.35;min-height:52px;margin:8px 0 6px}
+  #s22 .ct{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  #s22 .bt{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:6px 14px;border-radius:8px}
+  #s22 .bt:hover:not(:disabled),#s22 .bt[aria-pressed="true"]{background:var(--blue);color:#fff}
+  #s22 .bt:disabled{opacity:.45;cursor:not-allowed}
+  #s22 .bt.w[aria-pressed="true"]{background:#b3382c;border-color:#b3382c}
+  #s22 .sl{display:flex;align-items:center;gap:6px;font-size:13px}
+  #s22 .sl input{width:110px}
+  #s22 .tl{font-size:13px;color:var(--mute);margin:6px 0 0;line-height:1.45;font-variant-numeric:tabular-nums}
+  #s22 .tl b{color:var(--ink)}
+  @media (prefers-reduced-motion:reduce){#s22 .bk{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 22</span>
+<h2 data-t="title">Интеллектуальное управление промышленным роботом</h2>
+
+<div class="grid">
+  <div>
+    <div class="bk" id="s22-b0" style="--c:#b7740a"><b data-t="b0">Восприятие</b><span data-t="d0">Камера, датчики силы и положения; нейросеть находит деталь.</span></div>
+    <div class="bk" id="s22-b1" style="--c:#154479"><b data-t="b1">Планирование</b><span data-t="d1">Выбор захвата и траектории, обход препятствий (поиск, оптимизация).</span></div>
+    <div class="bk" id="s22-b2" style="--c:#2a7aa0"><b data-t="b2">Управление</b><span data-t="d2">Сервоприводы звеньев: ПИД с адаптацией под массу детали.</span></div>
+    <div class="bk" id="s22-b3" style="--c:#b3382c"><b data-t="b3">Безопасность</b><span data-t="d3">Контроль зоны, ограничение скорости, аварийный останов: классическая логика.</span></div>
+    <div class="bk" id="s22-b4" style="--c:#2a8466"><b data-t="b4">Обучение</b><span data-t="d4">Накопление опыта: уточнение положения захвата и настроек.</span></div>
+  </div>
+
+  <div class="sim">
+    <canvas id="s22-cv" width="780" height="330" role="img" data-t-attr="aria-label:alt" aria-label="Промышленный робот переносит деталь с конвейера в контейнер"></canvas>
+    <div class="msg" id="s22-msg" aria-live="polite"></div>
+    <div class="ct">
+      <button class="bt" id="s22-go" data-t="go">Запустить цикл</button>
+      <button class="bt" id="s22-rs" data-t="rs">Сброс</button>
+      <span class="sl"><span data-t="pos">Положение детали</span><input type="range" id="s22-x" min="150" max="270" value="210"></span>
+      <button class="bt" id="s22-hv" aria-pressed="false" data-t="hv">Тяжёлая деталь</button>
+      <button class="bt w" id="s22-hm" aria-pressed="false" data-t="hm">Человек в зоне</button>
+    </div>
+    <p class="tl" id="s22-tl"></p>
+  </div>
+</div>
+
+<script>
+I18N.add('s22', {
+  ru: {
+    tag:'Слайд 22', title:'Интеллектуальное управление промышленным роботом', alt:'Промышленный робот переносит деталь с конвейера в контейнер',
+    b0:'Восприятие', d0:'Камера, датчики силы и положения; нейросеть находит деталь.',
+    b1:'Планирование', d1:'Выбор захвата и траектории, обход препятствий (поиск, оптимизация).',
+    b2:'Управление', d2:'Сервоприводы звеньев: ПИД с адаптацией под массу детали.',
+    b3:'Безопасность', d3:'Контроль зоны, ограничение скорости, аварийный останов: классическая логика.',
+    b4:'Обучение', d4:'Накопление опыта: уточнение положения захвата и настроек.',
+    go:'Запустить цикл', rs:'Сброс', pos:'Положение детали', hv:'Тяжёлая деталь', hm:'Человек в зоне',
+    idle:'Нажмите «Запустить цикл». Можно менять положение детали, массу и присутствие человека, в том числе во время работы.',
+    detect:'Камера и нейросеть находят деталь: x = {x} мм, уверенность {c} %.',
+    plan:'Планировщик выбирает захват и подход сверху, чтобы не задеть конвейер.',
+    approach:'Сервоприводы ведут захват к детали: регуляторы звеньев замыкают быстрые контуры.',
+    grasp:'Датчик силы подтверждает захват; контроллер оценивает массу детали.',
+    transport:'Перенос к контейнеру; безопасный слой следит за скоростью.',
+    release:'Деталь отпущена в контейнер.', ret:'Робот возвращается в исходное положение.',
+    learn:'Система запоминает результат: ошибка положения захвата уменьшилась до {e} мм.',
+    t1:'Скорость', t2:'Масса детали (оценка)', t3:'Усиление Kp', t4:'Циклов', t5:'Ошибка захвата', mm:'мм', kg:'кг', lim:'ограничена безопасным слоем'
+  },
+  uz: {
+    tag:'Slayd 22', title:'Sanoat robotini intellektual boshqarish', alt:'Sanoat roboti detalni konveyerdan konteynerga olib oʻtmoqda',
+    b0:'Idrok etish', d0:'Kamera, kuch va holat datchiklari; neyron tarmoq detalni topadi.',
+    b1:'Rejalashtirish', d1:'Tutish va traektoriyani tanlash, toʻsiqlardan oʻtish (izlash, optimallashtirish).',
+    b2:'Boshqaruv', d2:'Bogʻinlar servoyuritmalari: detal massasiga moslashuvchi PID.',
+    b3:'Xavfsizlik', d3:'Zonani nazorat qilish, tezlikni cheklash, avariyaviy toʻxtatish: klassik mantiq.',
+    b4:'Oʻrganish', d4:'Tajriba toʻplash: tutqich holati va sozlamalarni aniqlashtirish.',
+    go:'Siklni ishga tushirish', rs:'Tozalash', pos:'Detal joylashuvi', hv:'Ogʻir detal', hm:'Zonada odam bor',
+    idle:'«Siklni ishga tushirish» tugmasini bosing. Detal joylashuvi, massa va odam borligini, jumladan ish vaqtida ham, oʻzgartirish mumkin.',
+    detect:'Kamera va neyron tarmoq detalni topadi: x = {x} mm, ishonch {c} %.',
+    plan:'Rejalashtirgich tutish usuli va yuqoridan yondashuvni tanlaydi, konveyerga tegmaslik uchun.',
+    approach:'Servoyuritmalar tutqichni detalga olib boradi: bogʻin rostlagichlari tezkor konturlarni yopadi.',
+    grasp:'Kuch datchigi tutilganini tasdiqlaydi; kontroller detal massasini baholaydi.',
+    transport:'Konteynerga olib borish; xavfsiz qatlam tezlikni nazorat qiladi.',
+    release:'Detal konteynerga qoʻyib yuborildi.', ret:'Robot boshlangʻich holatga qaytmoqda.',
+    learn:'Tizim natijani eslab qoladi: tutqich joylashuvi xatosi {e} mm gacha kamaydi.',
+    t1:'Tezlik', t2:'Detal massasi (baho)', t3:'Kuchaytirish Kp', t4:'Sikllar', t5:'Tutish xatosi', mm:'mm', kg:'kg', lim:'xavfsiz qatlam bilan cheklangan'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s22', k);
+  const cv = $('s22-cv'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const BX = 390, BY = 296, L1 = 150, L2 = 140, BIN = 560;           // основание робота, длины звеньев, центр контейнера
+  const err = n => 14 * Math.pow(0.55, n);                           // ошибка захвата уменьшается с опытом
+
+  function ik(dx, h, s) {                                            // обратная кинематика двух звеньев, s — знак положения локтя
+    const d = Math.min(Math.hypot(dx, h), L1 + L2 - 0.5), c = Math.max(-1, Math.min(1, (d * d - L1 * L1 - L2 * L2) / (2 * L1 * L2))), a2 = s * Math.acos(c);
+    return [Math.atan2(h, dx) - Math.atan2(L2 * Math.sin(a2), L1 + L2 * Math.cos(a2)), a2];
+  }
+  const fk = q => { const ex = L1 * Math.cos(q[0]), ey = L1 * Math.sin(q[0]); return { el: [ex, ey], end: [ex + L2 * Math.cos(q[0] + q[1]), ey + L2 * Math.sin(q[0] + q[1])] }; };
+  const HOME = ik(0, 250, 1);
+
+  let q = HOME.slice(), steps = [], si = -1, prog = 0, qFrom = q, running = false, holding = false, part = null, cycles = 0, phase = 'idle', grip = 0, massKnown = false, raf = null, last = 0, partFall = null;
+
+  function plan() {
+    const xp = +$('s22-x').value, gx = xp + err(cycles) - BX, bx = BIN - BX;
+    return [
+      { ph: 'detect', wait: 1.3 }, { ph: 'plan', wait: 1.3 },
+      { ph: 'approach', to: ik(gx, 90, 1), dur: 1.5 }, { ph: 'approach', to: ik(gx, 22, 1), dur: 0.8, open: 1 },
+      { ph: 'grasp', wait: 0.7, act: 'grab' },
+      { ph: 'transport', to: ik(gx, 110, 1), dur: 0.8 }, { ph: 'transport', to: ik(0, 280, 1), dur: 0.9 }, { ph: 'transport', to: ik(bx, 120, -1), dur: 1.2 },
+      { ph: 'release', to: ik(bx, 62, -1), dur: 0.7 }, { ph: 'release', wait: 0.6, act: 'release' },
+      { ph: 'ret', to: HOME, dur: 1.4 }, { ph: 'learn', wait: 1.6, act: 'learn' }
+    ];
+  }
+  const speed = () => $('s22-hm').getAttribute('aria-pressed') === 'true' ? 0.25 : ($('s22-hv').getAttribute('aria-pressed') === 'true' ? 0.7 : 1);
+  const human = () => $('s22-hm').getAttribute('aria-pressed') === 'true', heavy = () => $('s22-hv').getAttribute('aria-pressed') === 'true';
+
+  function start() {
+    if (running) return;
+    steps = plan(); si = 0; prog = 0; qFrom = q.slice(); running = true; holding = false; massKnown = false; part = null; partFall = null; phase = steps[0].ph; $('s22-go').disabled = true;
+    last = performance.now(); loop();
+  }
+  function reset() {
+    if (raf) cancelAnimationFrame(raf); raf = null; running = false; q = HOME.slice(); holding = false; massKnown = false; part = null; partFall = null; phase = 'idle'; grip = 0; cycles = 0; $('s22-go').disabled = false; render();
+  }
+  function loop() {
+    const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000) * speed(); last = now;
+    const st = steps[si]; if (st) {
+      if (st.open) grip = Math.max(grip, 1);
+      prog += dt / (st.wait || st.dur);
+      if (st.to) q = [qFrom[0] + (st.to[0] - qFrom[0]) * ease(Math.min(prog, 1)), qFrom[1] + (st.to[1] - qFrom[1]) * ease(Math.min(prog, 1))];
+      if (prog >= 1) {
+        if (st.to) q = st.to.slice();
+        if (st.act === 'grab') { holding = true; grip = 0; massKnown = true; }
+        if (st.act === 'release') { holding = false; partFall = { x: fk(q).end[0] + BX, y: BY - fk(q).end[1] + 14, v: 0 }; grip = 1; }
+        if (st.act === 'learn') cycles++;
+        si++; prog = 0; qFrom = q.slice();
+        if (si >= steps.length) { running = false; phase = 'idle'; $('s22-go').disabled = false; part = null; partFall = null; render(); return; }
+        if (steps[si].ph === 'ret') grip = 0;
+        phase = steps[si].ph;
+      }
+    }
+    if (partFall) { partFall.v += 900 * dt; partFall.y = Math.min(BY - 16, partFall.y + partFall.v * dt); }
+    render(); raf = requestAnimationFrame(loop);
+  }
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+  function render() {
+    g.clearRect(0, 0, W, H);
+    // пол, конвейер, контейнер
+    g.fillStyle = '#cbd5dd'; g.fillRect(0, BY, W, 4);
+    g.fillStyle = '#7a8a97'; g.fillRect(80, BY + 4, 240, 16); g.fillStyle = '#4a5a67'; for (let x = 96; x < 320; x += 30) { g.beginPath(); g.arc(x, BY + 12, 6, 0, 7); g.fill(); }
+    g.fillStyle = '#d7e0e7'; g.beginPath(); g.moveTo(BIN - 70, BY - 52); g.lineTo(BIN + 70, BY - 52); g.lineTo(BIN + 56, BY); g.lineTo(BIN - 56, BY); g.closePath(); g.fill(); g.strokeStyle = '#5b6b78'; g.lineWidth = 3; g.stroke();
+    // зона безопасности и человек
+    if (human()) {
+      g.fillStyle = 'rgba(217,138,11,.16)'; g.fillRect(330, 10, 440, BY - 10); g.setLineDash([8, 6]); g.strokeStyle = '#d98a0b'; g.lineWidth = 2; g.strokeRect(330, 10, 440, BY - 10); g.setLineDash([]);
+      g.fillStyle = '#b3382c'; g.beginPath(); g.arc(710, BY - 70, 13, 0, 7); g.fill(); g.fillRect(702, BY - 54, 16, 38); g.fillRect(698, BY - 16, 8, 16); g.fillRect(714, BY - 16, 8, 16);
+    }
+    // деталь на конвейере
+    const xp = +$('s22-x').value, hv = heavy(), sz = hv ? 34 : 24;
+    const drawPart = (x, y) => { g.fillStyle = hv ? '#4a3a1a' : '#d98a0b'; g.fillRect(x - sz / 2, y - sz, sz, sz); g.strokeStyle = '#14212b'; g.lineWidth = 2; g.strokeRect(x - sz / 2, y - sz, sz, sz); };
+    const f = fk(q), ex = BX + f.end[0], ey = BY - f.end[1];
+    if (holding) drawPart(ex, ey + sz + 2);
+    else if (partFall) drawPart(partFall.x, partFall.y);
+    else if (!(running && si > 4)) drawPart(xp, BY);
+    // обнаружение (зрение)
+    if (phase === 'detect' || phase === 'plan') {
+      g.strokeStyle = '#b7740a'; g.lineWidth = 2; g.setLineDash([5, 4]); g.strokeRect(xp - sz / 2 - 8, BY - sz - 8, sz + 16, sz + 16); g.setLineDash([]);
+      g.fillStyle = '#b7740a'; g.font = '12px "Segoe UI",Arial,sans-serif'; g.fillText('NN ' + (92 + cycles % 5) + '%', xp - 20, BY - sz - 13);
+    }
+    if (phase === 'plan') {                                              // показываем запланированную траекторию
+      g.setLineDash([6, 6]); g.strokeStyle = '#154479'; g.lineWidth = 2; g.beginPath();
+      [[xp, BY - 90], [xp, BY - 22], [BX, BY - 280], [BIN, BY - 120], [BIN, BY - 62]].forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); g.setLineDash([]);
+    }
+    // робот
+    g.fillStyle = '#5b6b78'; g.fillRect(BX - 40, BY - 24, 80, 24);
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = '#154479'; g.lineWidth = 16; g.beginPath(); g.moveTo(BX, BY - 12); g.lineTo(BX + f.el[0], BY - f.el[1]); g.stroke();
+    g.strokeStyle = '#2a7aa0'; g.lineWidth = 12; g.beginPath(); g.moveTo(BX + f.el[0], BY - f.el[1]); g.lineTo(ex, ey); g.stroke();
+    [[BX, BY - 12], [BX + f.el[0], BY - f.el[1]]].forEach(p => { g.fillStyle = '#14212b'; g.beginPath(); g.arc(p[0], p[1], 9, 0, 7); g.fill(); });
+    const ang = q[0] + q[1], open = holding ? 6 : (grip ? 14 : 9);                  // захват
+    const nx = -Math.sin(ang), ny = Math.cos(ang);
+    g.strokeStyle = '#14212b'; g.lineWidth = 5; g.beginPath();
+    [-1, 1].forEach(s => { const cx = ex + s * nx * open, cy = ey - s * ny * open; g.moveTo(ex - Math.cos(ang) * 0, ey); g.lineTo(cx, cy); g.lineTo(cx + Math.cos(ang) * 16, cy - Math.sin(ang) * 16); });
+    g.stroke();
+
+    // подписи, блоки, телеметрия
+    const x = Math.round(xp + err(cycles)), c = 92 + cycles % 5, e = Math.round(err(cycles)), key = phase === 'ret' ? 'ret' : phase;
+    $('s22-msg').textContent = (T(key) || T('idle')).replace('{x}', x).replace('{c}', c).replace('{e}', e);
+    const act = { detect: [0], plan: [1], approach: [2], grasp: [2], transport: [2], release: [2], ret: [2], learn: [4] }[phase] || [];
+    for (let i = 0; i < 5; i++) { const b = $('s22-b' + i); b.classList.toggle('on', act.includes(i) || (i === 3 && human())); b.classList.toggle('mon', i === 3 && !human() && phase !== 'idle'); }
+    const sp = Math.round(speed() * 100), kp = 40 * (hv ? 2 : 1);
+    $('s22-tl').innerHTML = '<b>' + T('t1') + ':</b> ' + sp + ' %' + (human() ? ' (' + T('lim') + ')' : '') + ' · <b>' + T('t2') + ':</b> ' + (massKnown ? (hv ? 2 : 1) + ' ' + T('kg') : '—') +
+      ' · <b>' + T('t3') + ':</b> ' + (massKnown ? kp : 40) + ' · <b>' + T('t4') + ':</b> ' + cycles + ' · <b>' + T('t5') + ':</b> ' + e + ' ' + T('mm');
+  }
+
+  $('s22-go').onclick = start; $('s22-rs').onclick = reset;
+  ['s22-hv', 's22-hm'].forEach(id => $(id).onclick = () => { const b = $(id); b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); render(); });
+  $('s22-x').addEventListener('input', () => { if (!running) render(); });
+  document.addEventListener('langchange', render);
+  document.addEventListener('slidechange', e => { if (e.detail.n !== 22) reset(); });
+  render();
+})();
+</script>

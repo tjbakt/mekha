@@ -1,0 +1,142 @@
+<!-- ===== Слайд 24. Безопасность и надёжность (RU / UZ) ===== -->
+<style>
+  #s24 .grid{display:grid;grid-template-columns:340px 1fr;gap:18px;margin-top:2px}
+  #s24 .pills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+  #s24 .pl{font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:5px 10px;border-radius:14px}
+  #s24 .pl:hover{border-color:var(--blue)}
+  #s24 .pl[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  #s24 .dt{background:#fff;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:10px;padding:10px 14px;min-height:150px}
+  #s24 .dt h3{margin:0 0 6px;font-size:18px;color:var(--blue)}
+  #s24 .dt p{margin:0;font-size:15px;line-height:1.4}
+  #s24 .nt{font-size:12px;color:var(--mute);line-height:1.35;margin:8px 0 0}
+  #s24 .sim{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  #s24 .sim h3{margin:0 0 6px;font-size:18px}
+  #s24 .sls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+  #s24 .sls label{font-size:13px;display:flex;align-items:center;gap:8px}
+  #s24 .sls input{flex:1}
+  #s24 .sls b{min-width:46px;text-align:right;color:var(--blue);font-size:15px}
+  #s24 .ar{display:grid;grid-template-columns:150px 1fr 96px;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin-bottom:6px}
+  #s24 .ar .lb{font-size:13px;font-weight:600;line-height:1.25}
+  #s24 .chn{display:flex;align-items:center;gap:3px;margin:2px 0}
+  #s24 .chn u{text-decoration:none;color:#9aa7b1;font-size:13px}
+  #s24 .bk{font:inherit;font-size:12px;font-weight:700;cursor:pointer;width:38px;height:24px;border:2px solid #2a8466;background:#e7f3ee;color:#1d6b50;border-radius:6px;padding:0}
+  #s24 .bk:hover{filter:brightness(.95)}
+  #s24 .bk.x{border-color:#b3382c;background:#b3382c;color:#fff}
+  #s24 .stt{text-align:center;font-size:13px;font-weight:700;border-radius:8px;padding:4px 2px}
+  #s24 .stt.g{background:#e7f3ee;color:#1d6b50}
+  #s24 .stt.r{background:#b3382c;color:#fff}
+  #s24 .stt small{display:block;font-weight:600;font-size:12px;opacity:.85}
+  #s24 .pb{display:grid;grid-template-columns:150px 1fr 120px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+  #s24 .pb div{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+  #s24 .pb i{display:block;height:100%;background:var(--blue);border-radius:6px;transition:width .2s}
+  #s24 .pb span{font-variant-numeric:tabular-nums;color:var(--mute);text-align:right}
+  #s24 .ct{display:flex;align-items:center;gap:10px;margin-top:6px}
+  #s24 .bt{font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:5px 11px;border-radius:8px}
+  #s24 .bt:hover{background:var(--blue);color:#fff}
+  #s24 .ct span{font-size:12px;color:var(--mute);line-height:1.3}
+  @media (prefers-reduced-motion:reduce){#s24 .pb i{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 24</span>
+<h2 data-t="title">Безопасность и надёжность</h2>
+
+<div class="grid">
+  <div>
+    <div class="pills" id="s24-pl"></div>
+    <div class="dt" aria-live="polite"><h3 id="s24-h"></h3><p id="s24-d"></p></div>
+    <p class="nt" data-t="nt">Расчёт упрощён: отказы элементов независимы, голосующий элемент идеален.</p>
+  </div>
+
+  <div class="sim">
+    <h3 data-t="sh">Эксперимент: резервирование каналов</h3>
+    <div class="sls">
+      <label><span data-t="lp">Надёжность элемента за год</span><input type="range" id="s24-p" min="90" max="99.9" step="0.1" value="95"><b id="s24-pv"></b></label>
+      <label><span data-t="ln">Элементов в канале</span><input type="range" id="s24-n" min="1" max="6" step="1" value="3"><b id="s24-nv"></b></label>
+    </div>
+    <div id="s24-ar"></div>
+    <div id="s24-pb"></div>
+    <div class="ct"><button class="bt" id="s24-rs" data-t="rs">Сбросить отказы</button><span data-t="lg">Элементы: 1 — датчик, 2 — контроллер, 3 — привод, далее — прочие. Нажимайте на элементы, чтобы имитировать отказ.</span></div>
+  </div>
+</div>
+
+<script>
+I18N.add('s24', {
+  ru: {
+    tag:'Слайд 24', title:'Безопасность и надёжность',
+    nt:'Расчёт упрощён: отказы элементов независимы, голосующий элемент идеален.',
+    c1:'Надёжность', t1:'Способность выполнять функцию без отказов. Показатели: вероятность безотказной работы, наработка на отказ (MTBF).',
+    c2:'Безопасность', t2:'Отсутствие недопустимого риска для людей и среды. Безопасная система может остановиться, а надёжная продолжает работать.',
+    c3:'Отказобезопасность', t3:'При отказе система переходит в безопасное состояние (fail-safe): например, привод обесточивается, тормоз срабатывает.',
+    c4:'Резервирование', t4:'Дублирование каналов и голосование «2 из 3» повышают работоспособность и безопасность, но усложняют систему и удорожают её.',
+    c5:'Функциональная безопасность', t5:'Стандарты IEC 61508 и ISO 13849: уровни SIL и PL задают требования к защитным функциям.',
+    c6:'Кибербезопасность', t6:'Больше интерфейсов — больше уязвимостей: сегментация сетей, обновления, контроль доступа (IEC 62443).',
+    c7:'ИИ и безопасность', t7:'Решения ИИ трудно проверить: защитные функции остаются классическими, а вокруг ИИ ставятся безопасные ограничения (слайды 21–22).',
+    sh:'Эксперимент: резервирование каналов', lp:'Надёжность элемента за год', ln:'Элементов в канале',
+    a1:'Один канал', a2:'Дублирование (достаточно 1 из 2)', a3:'Голосование «2 из 3»', ok:'работает', fail:'отказ', rel:'безотказность', per:'отказов на 1000 систем в год',
+    rs:'Сбросить отказы', lg:'Элементы: 1 — датчик, 2 — контроллер, 3 — привод, далее — прочие. Нажимайте на элементы, чтобы имитировать отказ.'
+  },
+  uz: {
+    tag:'Slayd 24', title:'Xavfsizlik va ishonchlilik',
+    nt:'Hisob soddalashtirilgan: elementlar nosozliklari bogʻliq emas, ovoz beruvchi element ideal.',
+    c1:'Ishonchlilik', t1:'Funksiyani nosozliksiz bajarish qobiliyati. Koʻrsatkichlar: nosozliksiz ishlash ehtimoli, nosozlikkacha ishlash vaqti (MTBF).',
+    c2:'Xavfsizlik', t2:'Odamlar va muhit uchun qabul qilib boʻlmaydigan xavfning yoʻqligi. Xavfsiz tizim toʻxtashi mumkin, ishonchli tizim esa ishlashda davom etadi.',
+    c3:'Nosozlikda xavfsizlik', t3:'Nosozlik yuz berganda tizim xavfsiz holatga oʻtadi (fail-safe): masalan, yuritma oʻchiriladi, tormoz ishlaydi.',
+    c4:'Rezervlash', t4:'Kanallarni dublyaj qilish va «3 dan 2» ovoz berish ishlash qobiliyati va xavfsizlikni oshiradi, lekin tizimni murakkablashtiradi va qimmatlashtiradi.',
+    c5:'Funksional xavfsizlik', t5:'IEC 61508 va ISO 13849 standartlari: SIL va PL darajalari himoya funksiyalariga talablarni belgilaydi.',
+    c6:'Kiberxavfsizlik', t6:'Interfeyslar qancha koʻp boʻlsa, zaifliklar shuncha koʻp: tarmoqlarni segmentlash, yangilanishlar, kirishni nazorat qilish (IEC 62443).',
+    c7:'SI va xavfsizlik', t7:'SI qarorlarini tekshirish qiyin: himoya funksiyalari klassik boʻlib qoladi, SI atrofida esa xavfsiz cheklovlar oʻrnatiladi (21–22-slaydlar).',
+    sh:'Tajriba: kanallarni rezervlash', lp:'Elementning yillik ishonchliligi', ln:'Kanaldagi elementlar',
+    a1:'Bitta kanal', a2:'Dublyaj (2 tadan 1 tasi yetarli)', a3:'«3 dan 2» ovoz berish', ok:'ishlaydi', fail:'nosozlik', rel:'nosozliksizlik', per:'1000 ta tizimda yillik nosozliklar',
+    rs:'Nosozliklarni tozalash', lg:'Elementlar: 1 — datchik, 2 — kontroller, 3 — yuritma, keyin — boshqalar. Nosozlikni imitatsiya qilish uchun elementlarni bosing.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s24', k);
+  const f1 = x => x.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const ARCH = [['a1', 1], ['a2', 2], ['a3', 3]];                       // архитектуры: название, число каналов
+  let sel = 1, F = {};                                                  // F[arch][канал][элемент] = true, если отказал
+
+  // --- пояснения ---
+  for (let i = 1; i <= 7; i++) { const b = document.createElement('button'); b.className = 'pl'; b.dataset.k = i; b.onclick = () => { sel = i; render(); }; $('s24-pl').appendChild(b); }
+
+  function ensure() {
+    const n = +$('s24-n').value;
+    ARCH.forEach(([a, c]) => { F[a] = F[a] || []; for (let k = 0; k < c; k++) { F[a][k] = (F[a][k] || []).slice(0, n); while (F[a][k].length < n) F[a][k].push(false); } });
+  }
+  const chainOk = ch => ch.every(x => !x);
+
+  function render() {
+    ensure();
+    const p = +$('s24-p').value / 100, n = +$('s24-n').value, rc = Math.pow(p, n);        // надёжность канала
+    $('s24-pv').textContent = f1(p * 100) + ' %'; $('s24-nv').textContent = n;
+    document.querySelectorAll('#s24 .pl').forEach(b => { b.textContent = T('c' + b.dataset.k); b.setAttribute('aria-pressed', +b.dataset.k === sel); });
+    $('s24-h').textContent = T('c' + sel); $('s24-d').textContent = T('t' + sel);
+
+    // схема каналов и состояние
+    const alive = { a1: chainOk(F.a1[0]), a2: F.a2.some(chainOk), a3: F.a3.filter(chainOk).length >= 2 };
+    const R = { a1: rc, a2: 1 - Math.pow(1 - rc, 2), a3: 3 * rc * rc - 2 * rc * rc * rc };
+    let h = '';
+    ARCH.forEach(([a, c]) => {
+      h += '<div class="ar"><div class="lb">' + T(a) + '</div><div>';
+      for (let k = 0; k < c; k++) {
+        h += '<div class="chn">';
+        for (let i = 0; i < n; i++) h += (i ? '<u>→</u>' : '') + '<button class="bk' + (F[a][k][i] ? ' x' : '') + '" data-a="' + a + '" data-k="' + k + '" data-i="' + i + '">' + (F[a][k][i] ? '✕' : i + 1) + '</button>';
+        h += '</div>';
+      }
+      h += '</div><div class="stt ' + (alive[a] ? 'g' : 'r') + '">' + T(alive[a] ? 'ok' : 'fail') + '</div></div>';
+    });
+    $('s24-ar').innerHTML = h;
+    $('s24-ar').querySelectorAll('.bk').forEach(b => b.onclick = () => { const x = F[b.dataset.a][+b.dataset.k]; x[+b.dataset.i] = !x[+b.dataset.i]; render(); });
+
+    // вероятности
+    $('s24-pb').innerHTML = ARCH.map(([a]) => '<div class="pb"><span style="text-align:left;color:var(--ink)">' + T(a) + '</span><div><i style="width:' + (R[a] * 100) + '%"></i></div><span>' + f1(R[a] * 100) + ' % · ' + Math.round((1 - R[a]) * 1000) + ' / 1000</span></div>').join('') +
+      '<div class="pb"><span></span><span style="text-align:left;grid-column:2/4">' + T('rel') + ' · ' + T('per') + '</span></div>';
+  }
+  $('s24-p').addEventListener('input', render); $('s24-n').addEventListener('input', render);
+  $('s24-rs').onclick = () => { F = {}; render(); };
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

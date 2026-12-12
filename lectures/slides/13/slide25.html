@@ -1,0 +1,166 @@
+<!-- ===== Слайд 25. Интерактивное задание № 1 (RU / UZ) ===== -->
+<style>
+  #s25 .grid{display:grid;grid-template-columns:440px 1fr;gap:22px;margin-top:2px}
+  #s25 .ins{font-size:17px;line-height:1.4;color:var(--mute);margin:0 0 10px}
+  #s25 .pg{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:8px}
+  #s25 .pg div{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+  #s25 .pg i{display:block;height:100%;background:var(--blue);transition:width .25s}
+  #s25 .qc{background:#fff;border:2px solid var(--line);border-radius:14px;padding:18px 20px;min-height:128px;display:flex;align-items:center}
+  #s25 .qc span{font-size:26px;font-weight:700;line-height:1.25}
+  #s25 .fb{border-radius:10px;padding:8px 14px;margin-top:10px;font-size:16px;line-height:1.4;min-height:78px;background:var(--paper);border-left:6px solid #b6c0c8}
+  #s25 .fb.g{background:#e7f3ee;border-left-color:#2a8466}
+  #s25 .fb.r{background:#fbe9e7;border-left-color:#b3382c}
+  #s25 .fb b{display:block;font-size:17px;margin-bottom:2px}
+  #s25 .ct{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+  #s25 .bt{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:7px 16px;border-radius:8px}
+  #s25 .bt:hover:not(:disabled),#s25 .bt[aria-pressed="true"]{background:var(--blue);color:#fff}
+  #s25 .bt:disabled{opacity:.4;cursor:not-allowed}
+  #s25 .sc{margin-left:auto;font-size:15px;color:var(--mute)}
+  #s25 .sc b{color:var(--blue);font-size:20px}
+  #s25 .res{background:#fff;border:2px solid var(--blue);border-radius:14px;padding:14px 20px}
+  #s25 .res h3{margin:0 0 4px;font-size:22px}
+  #s25 .res .big{font-size:34px;font-weight:800;color:var(--blue);margin:0}
+  #s25 .res p{margin:6px 0;font-size:15px;line-height:1.4}
+  #s25 .res ul{margin:4px 0 0;padding-left:18px;font-size:14px;line-height:1.4}
+  #s25 .res li{font-size:14px;margin:0 0 2px}
+  #s25 .lv{cursor:pointer;outline:none}
+  #s25 .lv polygon{stroke:transparent;stroke-width:5;transition:filter .15s}
+  #s25 .lv:hover polygon,#s25 .lv:focus polygon{filter:brightness(1.15)}
+  #s25 .lv.ok polygon{stroke:#2a8466;stroke-width:7}
+  #s25 .lv.no polygon{stroke:#b3382c;stroke-width:7}
+  #s25 .lv:focus-visible polygon{stroke:var(--amber)}
+  #s25 .lv.off{cursor:default}
+  #s25 .lt{font-family:var(--font);font-size:16px;font-weight:700;fill:#fff;text-anchor:middle;pointer-events:none}
+  #s25 .lh{font-family:var(--font);font-size:13px;fill:#fff;opacity:.9;text-anchor:middle;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){#s25 .pg i{transition:none}}
+</style>
+
+<span class="tag" data-t="tag">Слайд 25</span>
+<h2 data-t="title">Интерактивное задание № 1</h2>
+
+<div class="grid">
+  <div>
+    <p class="ins" data-t="ins">Определите, к какому уровню управления относится элемент. Нажмите на уровень пирамиды (класс может голосовать, а вы нажимаете выбранный ответ).</p>
+    <div id="s25-q">
+      <div class="pg"><span id="s25-pn"></span><div><i id="s25-pb"></i></div><span class="sc"><span data-t="ok">Верно</span>: <b id="s25-sc">0</b></span></div>
+      <div class="qc"><span id="s25-it"></span></div>
+      <div class="fb" id="s25-fb" aria-live="polite"></div>
+      <div class="ct"><button class="bt" id="s25-nx" data-t="nx">Далее</button><button class="bt" id="s25-hn" aria-pressed="false"></button></div>
+    </div>
+    <div class="res" id="s25-res" hidden aria-live="polite"></div>
+  </div>
+
+  <div><svg id="s25-svg" viewBox="0 0 600 332" role="img" data-t-attr="aria-label:alt" aria-label="Пирамида из пяти уровней управления" style="width:100%;height:auto;display:block"></svg></div>
+</div>
+
+<script>
+I18N.add('s25', {
+  ru: {
+    tag:'Слайд 25', title:'Интерактивное задание № 1', alt:'Пирамида из пяти уровней управления',
+    ins:'Определите, к какому уровню управления относится элемент. Нажмите на уровень пирамиды (класс может голосовать, а вы нажимаете выбранный ответ).',
+    l5:'Стратегический', l4:'Производственный', l3:'Диспетчерский (SCADA)', l2:'Локальное управление', l1:'Полевой',
+    h5:'дни — годы', h4:'минуты — часы', h3:'0,1–1 с', h2:'1–100 мс', h1:'мкс — мс',
+    ok:'Верно', nx:'Далее', fin:'Завершить', q:'Вопрос', hint:'Показать время цикла', hintH:'Скрыть время цикла',
+    good:'Верно!', bad:'Неверно. Правильный уровень:', pick:'Выберите уровень на пирамиде.',
+    rt:'Задание завершено', rs:'Результат', of:'из', again:'Начать заново', mis:'Ошибки:',
+    v3:'Отлично! Вы уверенно различаете уровни управления.', v2:'Хорошо, но повторите слайды 6–11.', v1:'Стоит вернуться к слайдам 6–11 и пройти задание ещё раз.',
+    q1:'Энкодер на валу двигателя', e1:'Датчик измеряет положение и скорость: это полевой уровень.',
+    q2:'Серводвигатель', e2:'Привод — исполнительное устройство полевого уровня.',
+    q3:'Датчик тока и температуры обмотки', e3:'Измерение физических величин происходит на полевом уровне.',
+    q4:'ПЛК с программой самоподхвата двигателя', e4:'ПЛК выполняет логику и последовательность операций: это локальное управление.',
+    q5:'ПИД-регулятор скорости конвейера', e5:'Быстрый контур регулирования замыкает локальный контроллер.',
+    q6:'Аварийный останов при входе человека в зону', e6:'Защитная функция выполняется на нижнем уровне за миллисекунды и не зависит от верхних.',
+    q7:'Мнемосхема и тренд на экране оператора', e7:'Визуализация и наблюдение за процессом — задача SCADA.',
+    q8:'Журнал тревог и квитирование', e8:'Сигнализация и журнал событий относятся к диспетчерскому уровню.',
+    q9:'Расписание смен и очерёдность заказов', e9:'Планирование производства на смену — задача MES.',
+    q10:'Учёт брака и простоев по партиям', e10:'Учёт выпуска и качества ведёт производственный уровень (MES).',
+    q11:'Прогноз спроса и план закупок', e11:'Планирование ресурсов предприятия — стратегический уровень (ERP).',
+    q12:'Расчёт себестоимости заказа', e12:'Финансовые расчёты предприятия выполняет ERP.'
+  },
+  uz: {
+    tag:'Slayd 25', title:'1-interaktiv topshiriq', alt:'Besh boshqaruv darajasidan iborat piramida',
+    ins:'Element qaysi boshqaruv darajasiga tegishli ekanini aniqlang. Piramida darajasini bosing (sinf ovoz berishi mumkin, siz tanlangan javobni bosasiz).',
+    l5:'Strategik', l4:'Ishlab chiqarish', l3:'Dispetcherlik (SCADA)', l2:'Lokal boshqaruv', l1:'Dala',
+    h5:'kunlar — yillar', h4:'daqiqalar — soatlar', h3:'0,1–1 s', h2:'1–100 ms', h1:'mks — ms',
+    ok:'Toʻgʻri', nx:'Keyingisi', fin:'Yakunlash', q:'Savol', hint:'Sikl vaqtini koʻrsatish', hintH:'Sikl vaqtini yashirish',
+    good:'Toʻgʻri!', bad:'Notoʻgʻri. Toʻgʻri daraja:', pick:'Piramidadan darajani tanlang.',
+    rt:'Topshiriq yakunlandi', rs:'Natija', of:'dan', again:'Qaytadan boshlash', mis:'Xatolar:',
+    v3:'Ajoyib! Siz boshqaruv darajalarini ishonchli ajratasiz.', v2:'Yaxshi, lekin 6–11-slaydlarni takrorlang.', v1:'6–11-slaydlarga qaytib, topshiriqni yana bajarish kerak.',
+    q1:'Dvigatel validagi enkoder', e1:'Datchik holat va tezlikni oʻlchaydi: bu dala darajasi.',
+    q2:'Servodvigatel', e2:'Yuritma — dala darajasining ijro qurilmasi.',
+    q3:'Oʻramning tok va harorat datchigi', e3:'Fizik kattaliklarni oʻlchash dala darajasida amalga oshadi.',
+    q4:'Dvigatelni oʻz-oʻzini ushlab turish dasturli PLK', e4:'PLK mantiq va operatsiyalar ketma-ketligini bajaradi: bu lokal boshqaruv.',
+    q5:'Konveyer tezligining PID-rostlagichi', e5:'Tezkor rostlash konturini lokal kontroller yopadi.',
+    q6:'Odam zonaga kirganda avariyaviy toʻxtatish', e6:'Himoya funksiyasi quyi darajada millisekundlarda bajariladi va yuqori darajalarga bogʻliq emas.',
+    q7:'Operator ekranidagi mnemosxema va trend', e7:'Jarayonni vizuallashtirish va kuzatish — SCADA vazifasi.',
+    q8:'Avariyalar jurnali va tasdiqlash', e8:'Signalizatsiya va hodisalar jurnali dispetcherlik darajasiga tegishli.',
+    q9:'Smena jadvali va buyurtmalar navbati', e9:'Smena uchun ishlab chiqarishni rejalashtirish — MES vazifasi.',
+    q10:'Partiyalar boʻyicha brak va toʻxtashlar hisobi', e10:'Ishlab chiqarish va sifat hisobini ishlab chiqarish darajasi (MES) yuritadi.',
+    q11:'Talabni bashorat qilish va xaridlar rejasi', e11:'Korxona resurslarini rejalashtirish — strategik daraja (ERP).',
+    q12:'Buyurtma tannarxini hisoblash', e12:'Korxonaning moliyaviy hisob-kitoblarini ERP bajaradi.'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s25', k);
+  const LVL = [1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 5];                  // правильный уровень для вопросов q1..q12
+  const COL = { 5: '#154479', 4: '#1f5fa8', 3: '#2a7aa0', 2: '#2a8466', 1: '#b7740a' };
+  const N = LVL.length;
+  let order, idx, ans, score, wrong, hint = false;
+
+  function start() { order = [...Array(N).keys()].map(i => i + 1).sort(() => Math.random() - 0.5); idx = 0; ans = null; score = 0; wrong = []; render(); }
+
+  function pick(l) {
+    if (ans !== null || idx >= N) return;
+    ans = l; const q = order[idx];
+    if (LVL[q - 1] === l) score++; else wrong.push(q);
+    render();
+  }
+
+  function svg() {
+    const cx = 300, H = 58, G = 6, y0 = 6, hw = y => 80 + (y - y0) * 0.5, q = idx < N ? order[idx] : 0, correct = ans !== null ? LVL[q - 1] : 0;
+    let s = '';
+    for (let i = 0; i < 5; i++) {
+      const l = 5 - i, t = y0 + i * (H + G), b = t + H;
+      const p = [[cx - hw(t), t], [cx + hw(t), t], [cx + hw(b), b], [cx - hw(b), b]].map(a => a[0].toFixed(1) + ',' + a[1]).join(' ');
+      const cls = ans === null ? '' : (l === correct ? ' ok' : (l === ans ? ' no' : ''));
+      s += '<g class="lv' + cls + (ans !== null || idx >= N ? ' off' : '') + '" data-l="' + l + '" tabindex="0" role="button"><polygon points="' + p + '" fill="' + COL[l] + '"/>' +
+           '<text class="lt" x="' + cx + '" y="' + (t + (hint ? 25 : 34)) + '">' + l + ' · ' + T('l' + l) + '</text>' + (hint ? '<text class="lh" x="' + cx + '" y="' + (t + 45) + '">' + T('h' + l) + '</text>' : '') + '</g>';
+    }
+    $('s25-svg').innerHTML = s;
+    $('s25-svg').querySelectorAll('.lv').forEach(g => {
+      g.onclick = () => pick(+g.dataset.l);
+      g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); pick(+g.dataset.l); } };
+    });
+  }
+
+  function render() {
+    const done = idx >= N;
+    $('s25-q').hidden = done; $('s25-res').hidden = !done;
+    svg();
+    $('s25-hn').textContent = hint ? T('hintH') : T('hint'); $('s25-hn').setAttribute('aria-pressed', hint);
+    if (!done) {
+      const q = order[idx];
+      $('s25-pn').textContent = T('q') + ' ' + (idx + 1) + ' / ' + N; $('s25-pb').style.width = (idx / N * 100) + '%'; $('s25-sc').textContent = score;
+      $('s25-it').textContent = T('q' + q);
+      const f = $('s25-fb');
+      if (ans === null) { f.className = 'fb'; f.textContent = T('pick'); }
+      else { const ok = LVL[q - 1] === ans; f.className = 'fb ' + (ok ? 'g' : 'r'); f.innerHTML = '<b>' + (ok ? T('good') : T('bad') + ' ' + LVL[q - 1] + ' · ' + T('l' + LVL[q - 1])) + '</b>' + T('e' + q); }
+      $('s25-nx').disabled = ans === null; $('s25-nx').textContent = idx === N - 1 ? T('fin') : T('nx');
+    } else {
+      const v = score >= 11 ? 'v3' : score >= 8 ? 'v2' : 'v1';
+      $('s25-res').innerHTML = '<h3>' + T('rt') + '</h3><p class="big">' + score + ' ' + T('of') + ' ' + N + '</p><p><b>' + T(v) + '</b></p>' +
+        (wrong.length ? '<p>' + T('mis') + '</p><ul>' + wrong.map(q => '<li>' + T('q' + q) + ' → ' + LVL[q - 1] + ' · ' + T('l' + LVL[q - 1]) + '</li>').join('') + '</ul>' : '') +
+        '<div class="ct"><button class="bt" id="s25-ag">' + T('again') + '</button></div>';
+      $('s25-ag').onclick = start;
+      $('s25-pb') && ($('s25-pb').style.width = '100%');
+    }
+  }
+
+  $('s25-nx').onclick = () => { if (ans !== null) { idx++; ans = null; render(); } };
+  $('s25-hn').onclick = () => { hint = !hint; render(); };
+  document.addEventListener('langchange', render);
+  start();
+})();
+</script>

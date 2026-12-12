@@ -1,0 +1,152 @@
+<!-- ===== Слайд 23. Практический инженерный кейс (RU / UZ) ===== -->
+<style>
+  #s23 .grid{display:grid;grid-template-columns:350px 1fr;gap:20px;margin-top:2px}
+  #s23 .cs{background:#fff;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:10px;padding:10px 14px;margin:0 0 8px}
+  #s23 .cs h3{margin:0 0 4px;font-size:17px;color:var(--blue)}
+  #s23 .cs p{margin:0;font-size:14px;line-height:1.4}
+  #s23 .rq{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.25;background:var(--paper);border-radius:8px;padding:5px 10px;margin:0 0 5px;border-left:5px solid #b6c0c8}
+  #s23 .rq b{flex:none}
+  #s23 .rq.g{border-left-color:#2a8466;background:#e7f3ee}
+  #s23 .rq.a{border-left-color:#d98a0b;background:#fff4de}
+  #s23 .rq.r{border-left-color:#b3382c;background:#fbe9e7}
+  #s23 .pn{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  #s23 .tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+  #s23 .tb{font:inherit;font-size:13px;cursor:pointer;border:2px solid var(--line);background:#fff;color:var(--ink);padding:5px 10px;border-radius:14px}
+  #s23 .tb:hover{border-color:var(--blue)}
+  #s23 .tb[aria-pressed="true"]{box-shadow:0 0 0 2px rgba(31,95,168,.35);border-color:var(--blue)}
+  #s23 .tb.g{background:#e7f3ee}#s23 .tb.a{background:#fff4de}#s23 .tb.r{background:#fbe9e7}
+  #s23 h4{margin:0 0 6px;font-size:17px}
+  #s23 .op{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:14.5px;line-height:1.35;cursor:pointer;background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:8px 12px;margin:0 0 7px;color:var(--ink)}
+  #s23 .op:hover{border-color:var(--blue)}
+  #s23 .op i{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid #9aa7b1;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+  #s23 .op.sel{border-color:var(--blue);background:#e3edf8}
+  #s23 .op.sel i{background:var(--blue);border-color:var(--blue);color:#fff}
+  #s23 .op .st{margin-left:auto;flex:none;font-size:12px;font-weight:700;color:#8a5600}
+  #s23 .fb{border-radius:8px;padding:6px 12px;font-size:14px;line-height:1.35;min-height:48px;margin-bottom:8px;background:var(--paper);border-left:5px solid #b6c0c8}
+  #s23 .fb.g{background:#e7f3ee;border-left-color:#2a8466}
+  #s23 .fb.a{background:#fff4de;border-left-color:#d98a0b}
+  #s23 .fb.r{background:#fbe9e7;border-left-color:#b3382c}
+  #s23 .sm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  #s23 .sm .sc{font-size:20px;font-weight:800;color:var(--blue)}
+  #s23 .sm .vd{flex:1;min-width:200px;font-size:14px;font-weight:600}
+  #s23 .bt{font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue);padding:5px 11px;border-radius:8px}
+  #s23 .bt:hover,#s23 .bt[aria-pressed="true"]{background:var(--blue);color:#fff}
+  #s23 .tm{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--mute)}
+  #s23 .tm b{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;min-width:56px}
+</style>
+
+<span class="tag" data-t="tag">Слайд 23</span>
+<h2 data-t="title">Практический инженерный кейс</h2>
+
+<div class="grid">
+  <div>
+    <div class="cs"><h3 data-t="ch">Складской AGV</h3><p data-t="cp">Складской AGV возит паллеты 10–900 кг по цеху, где работают люди. Пол местами скользкий, маршруты меняются каждый день, данные нужны MES. Выберите архитектуру: по одному решению в каждом из пяти пунктов.</p></div>
+    <div id="s23-rq"></div>
+    <div class="tm"><span data-t="tmL">Обсуждение в группах:</span><b id="s23-tm"></b><button class="bt" id="s23-tg"></button><button class="bt" id="s23-tr" data-t="tr">Сброс</button></div>
+  </div>
+
+  <div class="pn">
+    <div class="tabs" id="s23-tabs"></div>
+    <h4 id="s23-h"></h4>
+    <div id="s23-ops"></div>
+    <div class="fb" id="s23-fb" aria-live="polite"></div>
+    <div class="sm"><span class="sc" id="s23-sc"></span><span class="vd" id="s23-vd"></span>
+      <button class="bt" id="s23-ref" aria-pressed="false" data-t="ref">Показать эталон</button><button class="bt" id="s23-rs" data-t="rs">Сначала</button></div>
+  </div>
+</div>
+
+<script>
+I18N.add('s23', {
+  ru: {
+    tag:'Слайд 23', title:'Практический инженерный кейс', ch:'Складской AGV',
+    cp:'Складской AGV возит паллеты 10–900 кг по цеху, где работают люди. Пол местами скользкий, маршруты меняются каждый день, данные нужны MES. Выберите архитектуру: по одному решению в каждом из пяти пунктов.',
+    r1:'Груз от 10 до 900 кг', r2:'Люди рядом: безопасность важнее всего', r3:'Скользкий пол: сцепление меняется', r4:'Маршруты меняются каждый день', r5:'Обмен данными и заданиями с MES',
+    d1:'Полевой уровень: датчики', d2:'Локальное управление: привод', d3:'Безопасность', d4:'Планирование маршрутов', d5:'Верхние уровни: SCADA и MES',
+    o11:'Энкодеры колёс, IMU, лидар, датчик нагрузки, аварийный бампер', f11:'Верно: нагрузку измеряем, проскальзывание видно по энкодерам и IMU, лидар и бампер защищают людей.',
+    o12:'Только энкодеры колёс', f12:'Недостаточно: не видно людей и препятствий, масса груза неизвестна, проскальзывание плохо заметно.',
+    o13:'Энкодеры и камера, без лидара и датчика нагрузки', f13:'Частично: камера помогает с навигацией, но нагрузка не измеряется, а безопасность на одной нейросетевой камере трудно обосновать.',
+    o21:'ПИД с фиксированными коэффициентами', f21:'Риск: настройка под один груз; при 10 и 900 кг качество сильно различается (слайды 3 и 13).',
+    o22:'ПИД с адаптацией по массе груза и сцеплению', f22:'Верно: классический контур остаётся основой, а коэффициенты подстраиваются под груз и пол.',
+    o23:'Нечёткая подстройка коэффициентов ПИД по правилам', f23:'Допустимо: правила по опыту работают без точной модели, но их придётся настраивать вручную (слайд 15).',
+    o31:'Лидарные зоны, ограничение скорости и аварийный останов на ПЛК безопасности', f31:'Верно: защита работает за миллисекунды на нижнем уровне и не зависит ни от сети, ни от ИИ (слайды 9, 11, 21).',
+    o32:'Решение о торможении принимает нейросеть на удалённом сервере', f32:'Опасно: задержки и обрыв связи; решение о безопасности нельзя выносить на верхний уровень.',
+    o33:'Лидарные зоны и ограничение скорости, без отдельного канала аварийного останова', f33:'Частично: скорость ограничивается, но нужен независимый аварийный останов.',
+    o41:'Жёсткие маршруты, прописанные программистом', f41:'Не подходит: маршруты меняются каждый день, каждое изменение — доработка программы.',
+    o42:'Планировщик на карте склада: поиск маршрута с обходом препятствий, оптимизация очерёдности', f42:'Верно: маршруты строятся автоматически; сложные настройки можно отрабатывать в симуляторе (слайды 18–19).',
+    o43:'Планировщик есть, но маршруты вручную задаёт оператор', f43:'Допустимо, но трудоёмко: интеллект ограничен, оператор становится узким местом.',
+    o51:'SCADA показывает состояние, MES выдаёт задания, ИИ прогнозирует загрузку и оптимизирует очередь заказов', f51:'Верно: верхние уровни ставят цели и анализируют данные, не вмешиваясь в быстрые контуры (слайды 10, 11, 21).',
+    o52:'Связи с MES нет, задания вводит оператор вручную', f52:'Работает, но нет автоматического учёта и оптимизации; растёт число ошибок.',
+    o53:'ERP напрямую задаёт скорость AGV', f53:'Неверный уровень: стратегическая система слишком медленная для управления движением.',
+    pick:'Выберите решение, чтобы увидеть обоснование.', pts:'балла', best:'эталон', score:'Баллы', chosen:'Выбрано',
+    v3:'Отличная архитектура: быстрые и безопасные функции внизу, интеллект сверху.', v2:'Рабочий вариант, но есть риски: проверьте решения, отмеченные красным или жёлтым.', v1:'Нужно пересмотреть: часть решений нарушает требования кейса.',
+    ref:'Показать эталон', refH:'Скрыть эталон', rs:'Сначала', tmL:'Обсуждение в группах:', tr:'Сброс', go:'Старт', pa:'Пауза'
+  },
+  uz: {
+    tag:'Slayd 23', title:'Amaliy muhandislik keysi', ch:'Ombor AGV si',
+    cp:'Ombor AGV si 10–900 kg li paletalarni odamlar ishlaydigan sexda tashiydi. Pol ayrim joylarda sirpanchiq, marshrutlar har kuni oʻzgaradi, maʼlumotlar MES ga kerak. Arxitekturani tanlang: besh bandning har birida bittadan qaror.',
+    r1:'Yuk 10 dan 900 kg gacha', r2:'Yonida odamlar: xavfsizlik eng muhim', r3:'Sirpanchiq pol: ilashish oʻzgaradi', r4:'Marshrutlar har kuni oʻzgaradi', r5:'MES bilan maʼlumot va topshiriq almashinuvi',
+    d1:'Dala darajasi: datchiklar', d2:'Lokal boshqaruv: yuritma', d3:'Xavfsizlik', d4:'Marshrutlarni rejalashtirish', d5:'Yuqori darajalar: SCADA va MES',
+    o11:'Gʻildirak enkoderlari, IMU, lidar, yuk datchigi, avariyaviy bamper', f11:'Toʻgʻri: yuk oʻlchanadi, sirpanish enkoder va IMU orqali koʻrinadi, lidar va bamper odamlarni himoya qiladi.',
+    o12:'Faqat gʻildirak enkoderlari', f12:'Yetarli emas: odamlar va toʻsiqlar koʻrinmaydi, yuk massasi nomaʼlum, sirpanish yomon seziladi.',
+    o13:'Enkoderlar va kamera, lidarsiz va yuk datchigisiz', f13:'Qisman: kamera navigatsiyaga yordam beradi, lekin yuk oʻlchanmaydi, faqat neyron kameraga tayangan xavfsizlikni asoslash qiyin.',
+    o21:'Qatʼiy koeffitsiyentli PID', f21:'Xavf: bitta yukka sozlangan; 10 va 900 kg da sifat keskin farq qiladi (3 va 13-slaydlar).',
+    o22:'Yuk massasi va ilashishga moslashuvchi PID', f22:'Toʻgʻri: klassik kontur asos boʻlib qoladi, koeffitsiyentlar yuk va polga moslashadi.',
+    o23:'PID koeffitsiyentlarini qoidalar boʻyicha norav sozlash', f23:'Mumkin: tajribaga asoslangan qoidalar aniq modelsiz ishlaydi, lekin ularni qoʻlda sozlash kerak (15-slayd).',
+    o31:'Lidar zonalari, tezlikni cheklash va xavfsizlik PLK sida avariyaviy toʻxtatish', f31:'Toʻgʻri: himoya quyi darajada millisekundlarda ishlaydi va tarmoq hamda SI ga bogʻliq emas (9, 11, 21-slaydlar).',
+    o32:'Tormozlash qarorini masofaviy serverdagi neyron tarmoq qabul qiladi', f32:'Xavfli: kechikishlar va aloqa uzilishi; xavfsizlik qarorini yuqori darajaga chiqarib boʻlmaydi.',
+    o33:'Lidar zonalari va tezlikni cheklash, alohida avariyaviy toʻxtatish kanalisiz', f33:'Qisman: tezlik cheklanadi, lekin mustaqil avariyaviy toʻxtatish kanali kerak.',
+    o41:'Dasturchi yozgan qatʼiy marshrutlar', f41:'Mos emas: marshrutlar har kuni oʻzgaradi, har bir oʻzgarish dasturni qayta ishlashni talab qiladi.',
+    o42:'Ombor xaritasida rejalashtirgich: toʻsiqlardan oʻtib marshrut izlash, navbatni optimallashtirish', f42:'Toʻgʻri: marshrutlar avtomatik quriladi; murakkab sozlamalarni simulyatorda sinash mumkin (18–19-slaydlar).',
+    o43:'Rejalashtirgich bor, lekin marshrutlarni operator qoʻlda belgilaydi', f43:'Mumkin, ammo mehnat talab qiladi: intellekt cheklangan, operator tor joyga aylanadi.',
+    o51:'SCADA holatni koʻrsatadi, MES topshiriq beradi, SI yuklamani bashorat qiladi va buyurtmalar navbatini optimallashtiradi', f51:'Toʻgʻri: yuqori darajalar maqsad qoʻyadi va maʼlumotlarni tahlil qiladi, tezkor konturlarga aralashmaydi (10, 11, 21-slaydlar).',
+    o52:'MES bilan aloqa yoʻq, topshiriqlarni operator qoʻlda kiritadi', f52:'Ishlaydi, lekin avtomatik hisob va optimallashtirish yoʻq; xatolar soni oshadi.',
+    o53:'ERP AGV tezligini toʻgʻridan-toʻgʻri belgilaydi', f53:'Daraja notoʻgʻri: strategik tizim harakatni boshqarish uchun juda sekin.',
+    pick:'Asoslashni koʻrish uchun qarorni tanlang.', pts:'ball', best:'etalon', score:'Ball', chosen:'Tanlandi',
+    v3:'Ajoyib arxitektura: tezkor va xavfsiz funksiyalar pastda, intellekt yuqorida.', v2:'Ishlaydigan variant, lekin xavflar bor: qizil yoki sariq belgilangan qarorlarni tekshiring.', v1:'Qayta koʻrib chiqish kerak: ayrim qarorlar keys talablarini buzadi.',
+    ref:'Etalonni koʻrsatish', refH:'Etalonni yashirish', rs:'Boshidan', tmL:'Guruhlarda muhokama:', tr:'Tozalash', go:'Boshlash', pa:'Pauza'
+  }
+});
+
+(function () {
+  const $ = id => document.getElementById(id);
+  const T = k => I18N.t('s23', k);
+  const SC = [[2, 0, 1], [0, 2, 1], [2, 0, 1], [0, 2, 1], [2, 1, 0]];       // баллы вариантов по решениям D1..D5
+  const REQ = { 1: 2, 2: 3, 3: 1, 4: 4, 5: 5 };                              // требование → решение, которое его закрывает
+  const CLS = s => ['r', 'a', 'g'][s];
+  let ch = [null, null, null, null, null], cur = 0, reveal = false;
+  let left = 480, timer = null;
+
+  function render() {
+    // требования
+    $('s23-rq').innerHTML = [1, 2, 3, 4, 5].map(r => { const c = ch[REQ[r] - 1], k = c === null ? '' : CLS(SC[REQ[r] - 1][c]); return '<div class="rq ' + k + '"><b>R' + r + '</b><span>' + T('r' + r) + '</span></div>'; }).join('');
+    // вкладки
+    $('s23-tabs').innerHTML = [0, 1, 2, 3, 4].map(d => { const c = ch[d]; return '<button class="tb ' + (c === null ? '' : CLS(SC[d][c])) + '" data-d="' + d + '" aria-pressed="' + (d === cur) + '">' + (d + 1) + '. ' + T('d' + (d + 1)) + '</button>'; }).join('');
+    $('s23-tabs').querySelectorAll('.tb').forEach(b => b.onclick = () => { cur = +b.dataset.d; render(); });
+    // варианты
+    $('s23-h').textContent = (cur + 1) + '. ' + T('d' + (cur + 1));
+    $('s23-ops').innerHTML = [0, 1, 2].map(i => '<button class="op' + (ch[cur] === i ? ' sel' : '') + '" data-i="' + i + '"><i>' + 'ABC'[i] + '</i><span>' + T('o' + (cur + 1) + (i + 1)) + '</span>' +
+      (reveal ? '<span class="st">' + SC[cur][i] + ' ' + T('pts') + (SC[cur][i] === 2 ? ' ★ ' + T('best') : '') + '</span>' : '') + '</button>').join('');
+    $('s23-ops').querySelectorAll('.op').forEach(b => b.onclick = () => { ch[cur] = +b.dataset.i; render(); });
+    // обоснование
+    const f = $('s23-fb'), c = ch[cur];
+    f.className = 'fb ' + (c === null ? '' : CLS(SC[cur][c])); f.textContent = c === null ? T('pick') : T('f' + (cur + 1) + (c + 1));
+    // итог
+    const done = ch.filter(x => x !== null).length, sum = ch.reduce((a, x, d) => a + (x === null ? 0 : SC[d][x]), 0);
+    $('s23-sc').textContent = done < 5 ? T('chosen') + ': ' + done + ' / 5' : T('score') + ': ' + sum + ' / 10';
+    $('s23-vd').textContent = done < 5 ? '' : T(sum >= 9 ? 'v3' : sum >= 6 ? 'v2' : 'v1');
+    $('s23-ref').textContent = reveal ? T('refH') : T('ref'); $('s23-ref').setAttribute('aria-pressed', reveal);
+    // таймер
+    $('s23-tm').textContent = String(left / 60 | 0).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+    $('s23-tg').textContent = timer ? T('pa') : T('go');
+  }
+
+  function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+  $('s23-tg').onclick = () => { if (timer) { stopTimer(); } else { if (left <= 0) left = 480; timer = setInterval(() => { left--; if (left <= 0) { left = 0; stopTimer(); } render(); }, 1000); } render(); };
+  $('s23-tr').onclick = () => { stopTimer(); left = 480; render(); };
+  $('s23-ref').onclick = () => { reveal = !reveal; render(); };
+  $('s23-rs').onclick = () => { ch = [null, null, null, null, null]; cur = 0; reveal = false; render(); };
+  document.addEventListener('langchange', render);
+  document.addEventListener('slidechange', e => { if (e.detail.n !== 23) { stopTimer(); render(); } });
+  render();
+})();
+</script>
