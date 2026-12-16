@@ -1,0 +1,20 @@
+<?php
+return [
+    ['Титульный слайд. Цель и задачи', 'Sarlavha. Maqsad va vazifalar'],
+    ['План лекции', 'Maʼruza rejasi'],
+    ['Проблемная ситуация', 'Muammoli vaziyat'],
+    ['Основные понятия надежности', 'Ishonchlilikning asosiy tushunchalari'],
+    ['Понятие и классификация отказов', 'Nosozlik tushunchasi va tasnifi'],
+    ['Отказы мехатронных систем', 'Mexatron tizimlar nosozliklari'],
+    ['Характеристики надежности и долговечности', 'Ishonchlilik va chidamlilik tavsiflari'],
+    ['Вероятностные показатели надежности', 'Ishonchlilikning ehtimoliy koʻrsatkichlari'],
+    ['Интенсивность отказов', 'Nosozliklar jadalligi'],
+    ['Экспоненциальная модель', 'Eksponensial model'],
+    ['Нормальная модель', 'Normal taqsimot modeli'],
+    ['Надежность сложных систем', 'Murakkab tizimlar ishonchliligi'],
+    ['Последовательное соединение', 'Ketma-ket ulash'],
+    ['Параллельное соединение', 'Parallel ulash'],
+    ['Резервирование', 'Zaxiralash'],
+    ['Практическое задание', 'Amaliy topshiriq'],
+    ['Контроль знаний, выводы, домашнее задание', 'Bilim nazorati, xulosalar, uy vazifasi'],
+];

@@ -1,0 +1,100 @@
+<!-- ===== Тема 15. Слайд 17. Контроль знаний, выводы, домашнее задание (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет общий скрипт из slide01.html -->
+<style>
+  #s17 .wrap{display:grid;grid-template-columns:1fr 500px;gap:26px}
+  #s17 .box{background:#fff;border-radius:10px;border-top:5px solid var(--blue);padding:12px 18px}
+  #s17 h3{font-size:20px;margin:0 0 6px;color:var(--blue-d)}
+  #s17 .qt{font-size:21px;font-weight:700;line-height:1.35;min-height:58px;margin:8px 0}
+  #s17 button{font:inherit;font-size:18px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+  #s17 .opts button{display:block;width:100%;text-align:left;margin-bottom:8px}
+  #s17 .opts button.y{background:#d5f0e4;border-color:var(--green)}
+  #s17 .opts button.n{background:#fbe3d6;border-color:#c0492b}
+  #s17 .fb{font-size:17px;line-height:1.4;min-height:48px;margin:4px 0 8px;color:var(--blue-d)}
+  #s17 ul,#s17 ol{margin:0;padding-left:22px}
+  #s17 .box li,#s17 .box p{font-size:17px;line-height:1.4}
+  #s17 .hw{border-top-color:var(--amber);margin-top:12px}
+</style>
+
+<div class="wrap">
+  <div class="box">
+    <h3><span data-t="test"></span> <span id="s17-num"></span></h3>
+    <p class="qt" id="s17-q"></p>
+    <div class="opts"><button></button><button></button><button></button></div>
+    <p class="fb" id="s17-fb"></p>
+    <button id="s17-next"></button>
+  </div>
+  <div>
+    <div class="box">
+      <h3 data-t="ch"></h3>
+      <ul><li data-t="c1"></li><li data-t="c2"></li><li data-t="c3"></li><li data-t="c4"></li></ul>
+    </div>
+    <div class="box hw">
+      <h3 data-t="hh"></h3>
+      <ol><li data-t="h1"></li><li data-t="h2"></li><li data-t="h3"></li></ol>
+      <p data-t="lit"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Формат вопроса: вопрос|верный ответ|неверный|неверный|пояснение
+I18N.add('s17', {
+  ru: {
+    test:'Тест: вопрос', next:'Следующий вопрос →', again:'Пройти заново', score:'Результат:',
+    q0:'Что такое отказ?|Полная или частичная утрата работоспособности|Любое отклонение от документации|Плановая остановка на обслуживание|Отклонение без потери работоспособности это неисправность.',
+    q1:'Когда применяют P(t) = e^(−λt)?|В период нормальной эксплуатации|В период износа|Только при хранении|Здесь λ постоянна, отказы внезапные.',
+    q2:'3 элемента по p = 0,9 соединены последовательно. P = ?|0,729|0,999|0,900|0,9³ = 0,729.',
+    q3:'2 элемента по p = 0,8 соединены параллельно. P = ?|0,96|0,64|0,80|1 − 0,2² = 0,96.',
+    q4:'Наработка объекта до предельного состояния это…|технический ресурс|срок сохраняемости|время восстановления|Срок службы измеряют календарным временем.',
+    ch:'Основные выводы', c1:'Надежность включает безотказность, долговечность, ремонтопригодность и сохраняемость.', c2:'Внезапные отказы описывает экспоненциальная модель, постепенные нормальная.', c3:'Последовательная цепь слабее любого своего элемента.', c4:'Резерв повышает надежность, но увеличивает массу и стоимость.',
+    hh:'Домашнее задание', h1:'Выберите 5 элементов мехатронного узла из табл. 18.1.', h2:'Рассчитайте P(t) для t = 1000, 5000, 10 000 ч при k = 10 и 25.', h3:'Предложите резервирование и оцените выигрыш.',
+    lit:'Литература: глава 18 «Надежность роботов», с. 404–413.'
+  },
+  uz: {
+    test:'Test: savol', next:'Keyingi savol →', again:'Qaytadan', score:'Natija:',
+    q0:'Nosozlik (rad etish) nima?|Ishga layoqatlilikning toʻliq yoki qisman yoʻqolishi|Hujjatlardan har qanday chetlanish|Xizmat uchun rejali toʻxtash|Ishga layoqatlilik saqlangan chetlanish nosoz holat hisoblanadi.',
+    q1:'P(t) = e^(−λt) qachon qoʻllanadi?|Meʼyoriy ekspluatatsiya davrida|Yeyilish davrida|Faqat saqlashda|Bu davrda λ oʻzgarmas, nosozliklar toʻsatdan.',
+    q2:'p = 0,9 boʻlgan 3 element ketma-ket ulangan. P = ?|0,729|0,999|0,900|0,9³ = 0,729.',
+    q3:'p = 0,8 boʻlgan 2 element parallel ulangan. P = ?|0,96|0,64|0,80|1 − 0,2² = 0,96.',
+    q4:'Obyektning chegaraviy holatgacha ishlash hajmi bu…|texnik resurs|saqlanish muddati|tiklash vaqti|Xizmat muddati kalendar vaqt bilan oʻlchanadi.',
+    ch:'Asosiy xulosalar', c1:'Ishonchlilik buzilmaslik, uzoq muddatlilik, taʼmirga yaroqlilik va saqlanuvchanlikni oʻz ichiga oladi.', c2:'Toʻsatdan nosozliklarni eksponensial, asta-sekin nosozliklarni normal model ifodalaydi.', c3:'Ketma-ket zanjir oʻzining istalgan elementidan zaifroq.', c4:'Zaxira ishonchlilikni oshiradi, lekin massa va narxni ham oshiradi.',
+    hh:'Uy vazifasi', h1:'18.1-jadvaldan mexatron uzelning 5 ta elementini tanlang.', h2:'k = 10 va 25 boʻlganda t = 1000, 5000, 10 000 soat uchun P(t) ni hisoblang.', h3:'Zaxiralashni taklif qiling va yutuqni baholang.',
+    lit:'Adabiyot: 18-bob «Robotlar ishonchliligi», 404–413-betlar.'
+  }
+});
+
+(function () {
+  const el = id => document.getElementById('s17-' + id);
+  const opts = [...document.querySelectorAll('#s17 .opts button')], next = el('next');
+  let n = 0, pick = -1, score = 0;
+  const render = () => {
+    const t = k => I18N.t('s17', k);
+    const [q, ...rest] = t('q' + n).split('|'), note = rest.pop();
+    // верный ответ стоит на позиции n % 3
+    const right = n % 3, list = rest.slice(1);
+    list.splice(right, 0, rest[0]);
+    el('num').textContent = `${n + 1} / 5`;
+    el('q').textContent = q;
+    opts.forEach((b, i) => {
+      b.textContent = list[i];
+      b.className = pick < 0 ? '' : i === right ? 'y' : i === pick ? 'n' : '';
+    });
+    el('fb').textContent = pick < 0 ? '' : note + (n === 4 ? ` ${t('score')} ${score} / 5.` : '');
+    next.textContent = t(n === 4 ? 'again' : 'next');
+    next.hidden = pick < 0;
+  };
+  opts.forEach((b, i) => b.addEventListener('click', () => {
+    b.blur();
+    if (pick >= 0) return;
+    pick = i;
+    if (i === n % 3) score++;
+    render();
+  }));
+  next.addEventListener('click', () => {
+    if (n === 4) { n = 0; score = 0; } else n++;
+    pick = -1; next.blur(); render();
+  });
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

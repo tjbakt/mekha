@@ -1,0 +1,98 @@
+<!-- ===== Тема 15. Слайд 6. Отказы мехатронных систем (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет общий скрипт из slide01.html -->
+<style>
+  #s6 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  #s6 .col{background:#fff;border-top:5px solid var(--c);border-radius:10px;padding:10px 14px;text-align:center}
+  #s6 h3{font-size:21px;margin:0}
+  #s6 svg{width:100%;height:140px;stroke-linecap:round;stroke-linejoin:round}
+  #s6 .mark{stroke:#c0492b;stroke-width:4}
+  #s6 button{display:block;width:100%;margin-top:6px;padding:7px;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;cursor:pointer}
+  #s6 button.on{background:var(--c);border-color:var(--c);color:#fff}
+  #s6 .info{margin-top:12px;min-height:106px;background:#eef4fa;border-radius:10px;padding:10px 20px;font-size:18px;line-height:1.55}
+</style>
+
+<div class="cols">
+  <div class="col" style="--c:#1f5fa8">
+    <h3 data-t="h0"></h3>
+    <svg viewBox="0 0 200 140">
+      <circle cx="90" cy="72" r="38"/><circle cx="90" cy="72" r="12"/>
+      <path d="M82 34V18h16v16M82 110v16h16v-16M52 64H36v16h16M63 45L51 33L39 45L52 56M63 99L51 111L39 99L52 88M117 99l12 12l12-12l-13-11"/>
+      <path class="mark" d="M117 45l8-7l-2 14l6 3M148 30l14-12l-3 16l14 2"/>
+    </svg>
+    <button data-k="0" data-t="b0"></button><button data-k="1" data-t="b1"></button><button data-k="2" data-t="b2"></button>
+  </div>
+  <div class="col" style="--c:#b86e00">
+    <h3 data-t="h1"></h3>
+    <svg viewBox="0 0 200 140">
+      <rect x="35" y="35" width="110" height="75" rx="8"/><path d="M145 72h35M55 110v15h70v-15M50 55q10-18 20 0t20 0t20 0t20 0M50 90q10-18 20 0t20 0t20 0t20 0"/>
+      <path class="mark" d="M112 8L96 38h18l-12 28M130 22l14-10M132 40h20"/>
+    </svg>
+    <button data-k="3" data-t="b3"></button><button data-k="4" data-t="b4"></button><button data-k="5" data-t="b5"></button>
+  </div>
+  <div class="col" style="--c:#2a8466">
+    <h3 data-t="h2"></h3>
+    <svg viewBox="0 0 200 140">
+      <rect x="20" y="25" width="160" height="100" rx="6"/><rect x="40" y="55" width="55" height="45"/>
+      <path d="M50 55V45M67 55V45M84 55V45M50 100v10M67 100v10M84 100v10M95 77h25"/><path d="M120 100V60q20-22 40 0v40z"/>
+      <path class="mark" d="M132 50l-6-16M142 47V30M152 50l8-14"/>
+    </svg>
+    <button data-k="6" data-t="b6"></button><button data-k="7" data-t="b7"></button><button data-k="8" data-t="b8"></button>
+  </div>
+</div>
+
+<div class="info" id="s6-info"></div>
+
+<script>
+I18N.add('s6', {
+  ru: {
+    h0:'Механические', h1:'Электрические', h2:'Электронные',
+    b0:'Подшипник качения', b1:'Зубчатая передача', b2:'Уплотнение вращающееся',
+    b3:'Электродвигатель', b4:'Контакт', b5:'Кабель',
+    b6:'Конденсатор', b7:'Диод', b8:'Паяное соединение',
+    hint:'<b>Выберите элемент:</b> увидите признак отказа, причину, профилактику и интенсивность отказов по табл. 18.1.',
+    s:'Признак', p:'Причина', m:'Профилактика', l:'Средняя интенсивность отказов', u:'ч⁻¹',
+    d0:'шум, вибрация, нагрев|износ, выкрашивание, недостаток смазки|смазка, контроль вибрации',
+    d1:'удары, люфт, потеря точности|перегрузка, усталость, износ зубьев|защита от перегрузки, осмотр, смазка',
+    d2:'утечка смазки или рабочей жидкости|износ и старение материала|своевременная замена',
+    d3:'перегрев, остановка привода|перегрузка, повреждение изоляции или подшипников|тепловая защита, контроль тока',
+    d4:'прерывистый сигнал, искрение|загрязнение, ослабление, окисление|чистка, подтяжка, защита от влаги',
+    d5:'пропадание сигнала или питания|многократные изгибы, повреждение оболочки|гибкие кабель-каналы, осмотр',
+    d6:'пульсации напряжения, вздутие корпуса|перегрев, перенапряжение, старение|запас по напряжению, охлаждение',
+    d7:'нет выпрямления или защиты|пробой, перегрузка по току|защита от перенапряжений, запас по току',
+    d8:'плавающий отказ, пропадающий контакт|вибрация, циклы нагрева, дефект пайки|контроль качества, защита от вибрации'
+  },
+  uz: {
+    h0:'Mexanik', h1:'Elektr', h2:'Elektron',
+    b0:'Dumalash podshipnigi', b1:'Tishli uzatma', b2:'Aylanuvchi zichlagich',
+    b3:'Elektr dvigatel', b4:'Kontakt', b5:'Kabel',
+    b6:'Kondensator', b7:'Diod', b8:'Kavsharlangan birikma',
+    hint:'<b>Elementni tanlang:</b> nosozlik belgisi, sababi, profilaktikasi va 18.1-jadval boʻyicha nosozliklar jadalligi koʻrsatiladi.',
+    s:'Belgisi', p:'Sababi', m:'Profilaktika', l:'Nosozliklarning oʻrtacha jadalligi', u:'soat⁻¹',
+    d0:'shovqin, titrash, qizish|yeyilish, uvalanish, moy yetishmasligi|moylash, titrashni nazorat qilish',
+    d1:'zarbalar, lyuft, aniqlikning yoʻqolishi|ortiqcha yuklama, toliqish, tishlar yeyilishi|ortiqcha yuklamadan himoya, koʻrik, moylash',
+    d2:'moy yoki ishchi suyuqlik sizishi|material yeyilishi va eskirishi|oʻz vaqtida almashtirish',
+    d3:'qizib ketish, yuritmaning toʻxtashi|ortiqcha yuklama, izolyatsiya yoki podshipnik shikasti|issiqlik himoyasi, tokni nazorat qilish',
+    d4:'uzuq signal, uchqunlanish|ifloslanish, boʻshashish, oksidlanish|tozalash, qotirish, namlikdan himoya',
+    d5:'signal yoki taʼminot yoʻqolishi|koʻp marta egilish, qobiq shikasti|egiluvchan kabel kanallari, koʻrik',
+    d6:'kuchlanish pulsatsiyasi, korpusning shishishi|qizish, ortiqcha kuchlanish, eskirish|kuchlanish boʻyicha zaxira, sovitish',
+    d7:'toʻgʻrilash yoki himoya yoʻqoladi|teshilish, tok boʻyicha ortiqcha yuklama|oʻta kuchlanishdan himoya, tok zaxirasi',
+    d8:'beqaror nosozlik, uzilib turuvchi kontakt|titrash, qizish sikllari, kavsharlash nuqsoni|sifat nazorati, titrashdan himoya'
+  }
+});
+
+(function () {
+  const info = document.getElementById('s6-info'), btns = [...document.querySelectorAll('#s6 button')];
+  const rate = ['0,50', '0,12', '0,7', '0,62', '0,25', '0,020', '1,6', '0,2', '0,0040'];
+  let pick = -1;
+  const t = k => I18N.t('s6', k);
+  const render = () => {
+    btns.forEach((b, i) => b.classList.toggle('on', i === pick));
+    if (pick < 0) { info.innerHTML = t('hint'); return; }
+    const [s, p, m] = t('d' + pick).split('|');
+    info.innerHTML = `<b>${t('s')}:</b> ${s}<br><b>${t('p')}:</b> ${p}<br><b>${t('m')}:</b> ${m}<br><b>${t('l')}:</b> λ = ${rate[pick]}·10⁻⁶ ${t('u')}`;
+  };
+  btns.forEach((b, i) => b.addEventListener('click', () => { pick = i; b.blur(); render(); }));
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

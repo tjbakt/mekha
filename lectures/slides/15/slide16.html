@@ -1,0 +1,102 @@
+<!-- ===== Тема 15. Слайд 16. Практическое задание (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет общий скрипт из slide01.html -->
+<style>
+  #s16 .lead{font-size:18px;line-height:1.4;margin:0 0 10px}
+  #s16 .wrap{display:grid;grid-template-columns:430px 1fr;gap:24px}
+  #s16 table{font-size:17px}
+  #s16 td,#s16 th{font-size:17px;padding:4px 10px}
+  #s16 .q16{display:grid;grid-template-columns:1fr 100px 30px;gap:10px;align-items:center;margin-bottom:8px;font-size:17px;line-height:1.3}
+  #s16 input[type=text]{font:inherit;font-size:18px;width:100%;box-sizing:border-box;padding:4px 8px;border:2px solid var(--line);border-radius:6px}
+  #s16 .q16 b{font-size:22px}
+  #s16 button{font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid var(--blue);border-radius:8px;padding:6px 14px;margin-right:8px;cursor:pointer}
+  #s16 .sol{background:#fff;border-left:5px solid var(--amber);border-radius:8px;padding:8px 16px;margin-top:10px;font-size:16px;line-height:1.5}
+  #s16 .own{font-size:18px;color:var(--blue-d);margin:8px 0 0}
+</style>
+
+<p class="lead" data-t="lead"></p>
+<div class="wrap">
+  <div>
+    <table>
+      <tr><th data-t="el"></th><th>λ₀·10⁶</th><th data-t="res"></th></tr>
+      <tr><td data-t="e0"></td><td>0,62</td><td><input type="checkbox" data-l="0.62"></td></tr>
+      <tr><td data-t="e1"></td><td>0,12</td><td><input type="checkbox" data-l="0.12"></td></tr>
+      <tr><td data-t="e2"></td><td>0,50</td><td><input type="checkbox" data-l="0.5"></td></tr>
+      <tr><td data-t="e3"></td><td>0,50</td><td><input type="checkbox" data-l="0.5"></td></tr>
+      <tr><td data-t="e4"></td><td>0,20</td><td><input type="checkbox" data-l="0.2"></td></tr>
+      <tr><td data-t="e5"></td><td>0,17</td><td><input type="checkbox" data-l="0.17"></td></tr>
+    </table>
+    <p class="own" id="s16-own"></p>
+  </div>
+  <div>
+    <div class="q16"><span data-t="q1"></span><input type="text" inputmode="decimal" data-a="21.1" data-e="0.05"><b></b></div>
+    <div class="q16"><span data-t="q2"></span><input type="text" inputmode="decimal" data-a="0.900" data-e="0.002"><b></b></div>
+    <div class="q16"><span data-t="q3"></span><input type="text" inputmode="decimal" data-a="0.927" data-e="0.002"><b></b></div>
+    <div class="q16"><span data-t="q4"></span><input type="text" inputmode="decimal" data-a="0.945" data-e="0.002"><b></b></div>
+    <button id="s16-check" data-t="check"></button><button id="s16-show" data-t="show"></button><button id="s16-timer"></button>
+    <div class="sol" hidden data-t="sol"></div>
+  </div>
+</div>
+
+<script>
+I18N.add('s16', {
+  ru: {
+    lead:'<b>Работа в группах, 10 минут.</b> Мехатронный привод: все 6 элементов соединены последовательно, k = 10, t = 5000 ч. Резерв: одна такая же копия элемента (нагруженный резерв).',
+    el:'Элемент', res:'Резерв', e0:'Электродвигатель', e1:'Зубчатая передача', e2:'Подшипник качения 1', e3:'Подшипник качения 2', e4:'Реле электромагнитное', e5:'Штепсельный разъем',
+    q1:'1. Интенсивность отказов системы λ, ·10⁻⁶ ч⁻¹', q2:'2. P(t) без резервирования', q3:'3. P(t) с резервом двигателя', q4:'4. P(t) с резервом обоих подшипников',
+    check:'Проверить', show:'Решение', timer:'⏱ Таймер 10:00', own:'Ваш вариант (отметьте резерв): P =',
+    sol:'1) λ = 10·(0,62+0,12+0,50+0,50+0,20+0,17) = 21,1.<br>2) P = e<sup>−0,1055</sup> = 0,900.<br>3) p<sub>дв</sub> = 0,9695; P = 0,900·(2 − 0,9695) = 0,927.<br>4) p<sub>п</sub> = 0,9753; P = 0,900·(2 − 0,9753)² = 0,945.<br><b>Вывод:</b> резерв подшипников эффективнее: их суммарная λ₀ (1,00) больше, чем у двигателя (0,62).'
+  },
+  uz: {
+    lead:'<b>Guruhlarda ishlash, 10 daqiqa.</b> Mexatron yuritma: 6 ta element ketma-ket ulangan, k = 10, t = 5000 soat. Zaxira: elementning xuddi shunday bitta nusxasi (yuklangan zaxira).',
+    el:'Element', res:'Zaxira', e0:'Elektr dvigatel', e1:'Tishli uzatma', e2:'Dumalash podshipnigi 1', e3:'Dumalash podshipnigi 2', e4:'Elektromagnit rele', e5:'Shtepselli ulagich',
+    q1:'1. Tizim nosozliklari jadalligi λ, ·10⁻⁶ soat⁻¹', q2:'2. Zaxirasiz P(t)', q3:'3. Dvigatel zaxiralangandagi P(t)', q4:'4. Ikkala podshipnik zaxiralangandagi P(t)',
+    check:'Tekshirish', show:'Yechim', timer:'⏱ Taymer 10:00', own:'Sizning variantingiz (zaxirani belgilang): P =',
+    sol:'1) λ = 10·(0,62+0,12+0,50+0,50+0,20+0,17) = 21,1.<br>2) P = e<sup>−0,1055</sup> = 0,900.<br>3) p<sub>dv</sub> = 0,9695; P = 0,900·(2 − 0,9695) = 0,927.<br>4) p<sub>p</sub> = 0,9753; P = 0,900·(2 − 0,9753)² = 0,945.<br><b>Xulosa:</b> podshipniklarni zaxiralash samaraliroq: ularning umumiy λ₀ qiymati (1,00) dvigatelnikidan (0,62) katta.'
+  }
+});
+
+(function () {
+  const boxes = [...document.querySelectorAll('#s16 input[type=checkbox]')];
+  const rows = [...document.querySelectorAll('#s16 .q16')];
+  const btn = id => document.getElementById('s16-' + id);
+  let left = 600, timer = null;
+  const own = () => {
+    const P = boxes.reduce((acc, c) => {
+      const p = Math.exp(-c.dataset.l * 1e-5 * 5000);
+      return acc * (c.checked ? 1 - (1 - p) ** 2 : p);
+    }, 1);
+    btn('own').textContent = I18N.t('s16', 'own') + ' ' + P.toFixed(3).replace('.', ',');
+  };
+  const clock = () => {
+    const mm = Math.floor(left / 60), ss = String(left % 60).padStart(2, '0');
+    btn('timer').textContent = left === 600 ? I18N.t('s16', 'timer') : `⏱ ${mm}:${ss}`;
+  };
+  boxes.forEach(c => c.addEventListener('change', () => { own(); c.blur(); }));
+  btn('check').addEventListener('click', e => {
+    rows.forEach(r => {
+      const i = r.querySelector('input'), mark = r.querySelector('b');
+      const v = parseFloat(i.value.replace(',', '.'));
+      const ok = Math.abs(v - i.dataset.a) <= +i.dataset.e;
+      mark.textContent = i.value ? (ok ? '✔' : '✘') : '';
+      mark.style.color = ok ? '#2a8466' : '#c0492b';
+    });
+    e.target.blur();
+  });
+  btn('show').addEventListener('click', e => {
+    const s = document.querySelector('#s16 .sol');
+    s.hidden = !s.hidden;
+    e.target.blur();
+  });
+  btn('timer').addEventListener('click', e => {
+    if (timer) { clearInterval(timer); timer = null; }
+    else {
+      if (!left) left = 600;
+      timer = setInterval(() => { left--; clock(); if (!left) { clearInterval(timer); timer = null; } }, 1000);
+    }
+    e.target.blur();
+  });
+  document.addEventListener('langchange', () => { own(); clock(); });
+  own();
+  clock();
+})();
+</script>

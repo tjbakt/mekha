@@ -1,0 +1,81 @@
+<!-- ===== Тема 15. Слайд 8. Вероятностные показатели надежности (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет общий скрипт из slide01.html -->
+<style>
+  #s8 .wrap{display:grid;grid-template-columns:1fr 540px;gap:30px}
+  #s8 .f8{background:#fff;border-left:5px solid var(--c);border-radius:8px;padding:8px 16px;margin-bottom:10px;font-size:17px;line-height:1.35}
+  #s8 .f8 b{display:block;font:24px Cambria,serif;margin-top:4px}
+  #s8 .sim{display:grid;grid-template-columns:210px 1fr;gap:18px;align-items:center}
+  #s8 .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+  #s8 .grid i{aspect-ratio:1;border-radius:3px;background:var(--green)}
+  #s8 .grid i.x{background:#c0492b}
+  #s8 .out{font-size:20px;line-height:1.7}
+  #s8 input{width:100%;margin:10px 0 4px}
+  #s8 label{font-size:18px}
+  #s8 svg{width:100%;height:auto;stroke:none}
+  #s8 svg path{fill:none;stroke-width:4}
+  #s8 svg .ax{stroke:var(--ink);stroke-width:2}
+</style>
+
+<div class="wrap">
+  <div>
+    <div class="f8" style="--c:var(--green)"><span data-t="p"></span><b>P(t) = N<sub>р</sub>/N = 1 − n/N</b></div>
+    <div class="f8" style="--c:#c0492b"><span data-t="q"></span><b>Q(t) = F(t) = n/N = ∫₀ᵗ f(t)dt</b></div>
+    <div class="f8" style="--c:var(--amber)"><span data-t="f"></span><b>f(t) = dQ(t)/dt = −dP(t)/dt</b></div>
+    <div class="f8" style="--c:var(--blue)"><span data-t="s"></span><b>P(t) + Q(t) = 1</b><span data-t="lim"></span></div>
+  </div>
+  <div>
+    <label><span data-t="test"></span> <strong id="s8-t"></strong></label>
+    <input type="range" min="0" max="15000" step="500" value="5000">
+    <div class="sim"><div class="grid"></div><div class="out" id="s8-out"></div></div>
+    <svg viewBox="0 0 520 200">
+      <path class="ax" d="M40 10V170H505"/>
+      <path id="s8-p" stroke="#2a8466"/><path id="s8-q" stroke="#c0492b"/>
+      <path id="s8-m" stroke="#d98a0b" stroke-dasharray="6"/>
+      <text x="6" y="26">1</text><text x="6" y="174">0</text><text x="470" y="192" data-t="h"></text>
+      <text x="455" y="38">P(t)</text><text x="455" y="160">Q(t)</text>
+    </svg>
+  </div>
+</div>
+
+<script>
+I18N.add('s8', {
+  ru: {
+    p:'Вероятность безотказной работы: отказ в пределах наработки t не возникнет',
+    q:'Вероятность отказа, она же функция распределения наработки до отказа',
+    f:'Плотность распределения отказов',
+    s:'События противоположны', lim:'При t = 0: P = 1, Q = 0. При t → ∞: P → 0, Q → 1.',
+    test:'Испытание 100 приводов. Наработка t =', h:'t, ч', u:'ч',
+    n:'Отказали n =', w:'Работают N<sub>р</sub> ='
+  },
+  uz: {
+    p:'Buzilmasdan ishlash ehtimoli: t ishlash hajmi ichida nosozlik yuz bermaydi',
+    q:'Nosozlik ehtimoli, ya’ni nosozlikkacha ishlashning taqsimot funksiyasi',
+    f:'Nosozliklar taqsimoti zichligi',
+    s:'Hodisalar qarama-qarshi', lim:'t = 0 da: P = 1, Q = 0. t → ∞ da: P → 0, Q → 1.',
+    test:'100 ta yuritma sinovi. Ishlash vaqti t =', h:'t, soat', u:'soat',
+    n:'Ishdan chiqdi n =', w:'Ishlayapti N<sub>р</sub> ='
+  }
+});
+
+(function () {
+  const root = document.getElementById('s8-t').closest('#s8') || document.getElementById('s8');
+  const input = root.querySelector('input'), grid = root.querySelector('.grid');
+  const cells = Array.from({ length: 100 }, () => grid.appendChild(document.createElement('i')));
+  const P = t => Math.exp(-t / 5000), x = t => 40 + t / 15000 * 460, y = v => 170 - v * 150;
+  const curve = fn => 'M' + Array.from({ length: 61 }, (_, i) => x(i * 250) + ' ' + y(fn(i * 250))).join('L');
+  document.getElementById('s8-p').setAttribute('d', curve(P));
+  document.getElementById('s8-q').setAttribute('d', curve(t => 1 - P(t)));
+  const render = () => {
+    const t = +input.value, n = Math.round(100 * (1 - P(t)));
+    cells.forEach((c, i) => c.classList.toggle('x', (i * 37) % 100 < n));
+    document.getElementById('s8-t').textContent = t + ' ' + I18N.t('s8', 'u');
+    document.getElementById('s8-out').innerHTML =
+      `${I18N.t('s8', 'n')} ${n}<br>${I18N.t('s8', 'w')} ${100 - n}<br><b style="color:#2a8466">P = ${((100 - n) / 100).toFixed(2)}</b><br><b style="color:#c0492b">Q = ${(n / 100).toFixed(2)}</b>`;
+    document.getElementById('s8-m').setAttribute('d', `M${x(t)} 10V170`);
+  };
+  input.addEventListener('input', render);
+  input.addEventListener('change', () => input.blur());
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

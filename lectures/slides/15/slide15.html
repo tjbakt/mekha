@@ -1,0 +1,86 @@
+<!-- ===== Тема 15. Слайд 15. Резервирование элементов (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет общий скрипт из slide01.html -->
+<style>
+  #s15 .lead{font-size:19px;line-height:1.4;margin:0 0 10px}
+  #s15 .scheme{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  #s15 .col{background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center;min-height:178px}
+  #s15 .col b{display:block;font-size:17px;margin-bottom:4px}
+  #s15 button{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid var(--blue);border-radius:6px;cursor:pointer}
+  #s15 .blk{display:block;width:70%;margin:4px auto;padding:3px}
+  #s15 .blk.res{border-style:dashed}
+  #s15 .blk.off{background:#c0492b;border-color:#c0492b;color:#fff}
+  #s15 .add{border-color:var(--amber);padding:2px 12px;margin-top:4px}
+  #s15 .top{background:var(--blue);color:#fff;border-radius:10px;padding:8px;margin:10px 0;text-align:center;font:23px Cambria,serif}
+  #s15 .res-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;font-size:17px}
+  #s15 .res-row div{background:#fff;border-radius:8px;border-top:5px solid var(--amber);padding:6px}
+  #s15 .res-row strong{display:block;font-size:26px;color:var(--blue-d)}
+  #s15 .note{font-size:16px;color:var(--mute);line-height:1.4;margin:10px 0 0}
+</style>
+
+<p class="lead"><span data-t="lead"></span> <b id="s15-state"></b></p>
+<div class="scheme"></div>
+<div class="top">P<sub>рез</sub>(t) = ∏ᵢ₌₁ⁿ [1 − Qᵢ(t) · ∏ⱼ₌₁ᵐ Qᵢⱼ(t)]</div>
+<div class="res-row">
+  <div><span data-t="none"></span><strong id="s15-a"></strong></div>
+  <div><span data-t="sep"></span><strong id="s15-b"></strong></div>
+  <div><span data-t="gen"></span><strong id="s15-c"></strong></div>
+</div>
+<p class="note" data-t="note"></p>
+
+<script>
+I18N.add('s15', {
+  ru: {
+    lead:'<b>Назначение:</b> повысить надежность системы. <b>Принцип:</b> при отказе основного элемента функцию выполняет резервный. Добавляйте резерв и «ломайте» блоки нажатием.',
+    names:'Двигатель;Редуктор;Подшипник', main:'основной', res:'резерв', add:'резерв: m =',
+    none:'Без резерва', sep:'Раздельное (по элементам)', gen:'Общее (вся цепь, 1 копия)',
+    ok:'✔ Система работает', fail:'✘ Система отказала',
+    note:'p: двигатель 0,90; редуктор 0,95; подшипник 0,85 (условные значения). m: число резервов элемента. Цена резерва: масса, габариты, стоимость, энергия.'
+  },
+  uz: {
+    lead:'<b>Vazifasi:</b> tizim ishonchliligini oshirish. <b>Ishlash prinsipi:</b> asosiy element ishdan chiqsa, funksiyani zaxiradagisi bajaradi. Zaxira qoʻshing va bloklarni bosib «buzing».',
+    names:'Dvigatel;Reduktor;Podshipnik', main:'asosiy', res:'zaxira', add:'zaxira: m =',
+    none:'Zaxirasiz', sep:'Alohida (elementlar boʻyicha)', gen:'Umumiy (butun zanjir, 1 nusxa)',
+    ok:'✔ Tizim ishlayapti', fail:'✘ Tizim ishdan chiqdi',
+    note:'p: dvigatel 0,90; reduktor 0,95; podshipnik 0,85 (shartli qiymatlar). m: element zaxiralari soni. Zaxira narxi: massa, oʻlcham, qiymat, energiya.'
+  }
+});
+
+(function () {
+  const scheme = document.querySelector('#s15 .scheme');
+  const p = [0.9, 0.95, 0.85], m = [1, 0, 0], off = new Set();
+  const num = v => v.toFixed(3).replace('.', ',');
+  const render = () => {
+    const t = k => I18N.t('s15', k), names = t('names').split(';');
+    let alive = true;
+    scheme.innerHTML = p.map((_, i) => {
+      const keys = Array.from({ length: m[i] + 1 }, (_, j) => i + '-' + j);
+      if (keys.every(k => off.has(k))) alive = false;
+      return `<div class="col"><b>${names[i]}</b>` +
+        keys.map((k, j) => `<button class="blk${j ? ' res' : ''}${off.has(k) ? ' off' : ''}" data-k="${k}">${t(j ? 'res' : 'main')}</button>`).join('') +
+        `<button class="add" data-add="${i}">${t('add')} ${m[i]} ↻</button></div>`;
+    }).join('');
+    const all = p.reduce((a, b) => a * b);
+    document.getElementById('s15-a').textContent = num(all);
+    document.getElementById('s15-b').textContent = num(p.reduce((a, v, i) => a * (1 - (1 - v) ** (m[i] + 1)), 1));
+    document.getElementById('s15-c').textContent = num(1 - (1 - all) ** 2);
+    const state = document.getElementById('s15-state');
+    state.textContent = t(alive ? 'ok' : 'fail');
+    state.style.color = alive ? '#2a8466' : '#c0492b';
+  };
+  scheme.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.add !== undefined) {
+      const i = +b.dataset.add;
+      m[i] = (m[i] + 1) % 3;
+      off.delete(i + '-1'); off.delete(i + '-2');
+    } else {
+      const k = b.dataset.k;
+      off.has(k) ? off.delete(k) : off.add(k);
+    }
+    render();
+  });
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

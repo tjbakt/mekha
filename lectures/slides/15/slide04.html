@@ -1,0 +1,103 @@
+<!-- ===== Тема 15. Слайд 4. Основные понятия надежности (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет общий скрипт из slide01.html -->
+<style>
+  #s4 .def{background:var(--blue);color:#fff;border-radius:10px;padding:14px 22px;font-size:21px;line-height:1.4;margin:0 0 14px}
+  #s4 .objs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  #s4 .obj{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 16px;font-size:18px;line-height:1.35}
+  #s4 .obj b{display:block;font-size:21px;color:var(--blue-d)}
+  #s4 button{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;cursor:pointer}
+  #s4 .view{display:flex;gap:10px;align-items:center;margin:12px 0;font-size:18px}
+  #s4 .view button{padding:6px 14px;font-size:17px}
+  #s4 .view button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  #s4 h3{font-size:20px;margin:8px 0}
+  #s4 .states{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  #s4 .st{padding:10px 14px;font-size:17px;line-height:1.35;text-align:left}
+  #s4 .st b{display:block;font-size:19px}
+  #s4 .st.y{background:#d5f0e4;border-color:var(--green)}
+  #s4 .st.n{background:#fbe3d6;border-color:#c0492b}
+  #s4 .case{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 10px;font-size:19px}
+  #s4 .next{padding:6px 14px;font-size:17px;flex:none}
+  #s4 .fb{font-size:18px;min-height:26px;margin:8px 0 0;color:var(--blue-d)}
+</style>
+
+<p class="def" data-t="def"></p>
+
+<div class="objs">
+  <div class="obj"><b data-t="n1"></b><span data-t="d1"></span></div>
+  <div class="obj"><b data-t="n2"></b><span data-t="d2"></span></div>
+  <div class="obj"><b data-t="n3"></b><span data-t="d3"></span></div>
+</div>
+
+<div class="view">
+  <button data-v="v1" data-t="b1"></button><button data-v="v2" data-t="b2"></button><span id="s4-view"></span>
+</div>
+
+<h3 data-t="h"></h3>
+<p class="case"><span id="s4-case"></span><button class="next" data-t="next"></button></p>
+<div class="states">
+  <button class="st" data-k="0"><b data-t="s0"></b><span data-t="x0"></span></button>
+  <button class="st" data-k="1"><b data-t="s1"></b><span data-t="x1"></span></button>
+  <button class="st" data-k="2"><b data-t="s2"></b><span data-t="x2"></span></button>
+</div>
+<p class="fb" id="s4-fb"></p>
+
+<script>
+I18N.add('s4', {
+  ru: {
+    def:'<b>Надежность</b> (общая): свойство объекта (изделия) сохранять во времени в установленных пределах все параметры, обеспечивающие выполнение требуемых функций в заданных условиях эксплуатации.',
+    n1:'Изделие', d1:'Единица выпускаемой продукции: подшипник, электродвигатель, робот.',
+    n2:'Элемент', d2:'Простейшая при данном рассмотрении часть изделия из одной или нескольких деталей.',
+    n3:'Система', d3:'Совместно действующие элементы для самостоятельного выполнения заданных функций.',
+    b1:'Изучаем робота', b2:'Изучаем комплекс',
+    v1:'Робот здесь <b>система</b>: его элементы это механизмы и детали.',
+    v2:'Тот же робот здесь <b>элемент</b> роботизированного комплекса.',
+    h:'Определите состояние робота', next:'Другой пример →',
+    s0:'Исправен', x0:'отвечает всем требованиям, основным и вспомогательным',
+    s1:'Неисправен, но работоспособен', x1:'нарушено требование, но заданные функции выполняются',
+    s2:'Неработоспособен', x2:'не может нормально выполнять заданные функции',
+    c0:'На корпусе поцарапана краска, все функции выполняются.',
+    c1:'Сломан привод схвата: робот не может взять деталь.',
+    c2:'Все параметры и внешний вид соответствуют документации.',
+    ok:'Верно!', no:'Неверно. Подумайте: выполняются ли функции и все ли требования соблюдены?'
+  },
+  uz: {
+    def:'<b>Ishonchlilik</b> (umumiy): obyektning (buyumning) berilgan ekspluatatsiya sharoitida talab etilgan funksiyalarni bajarishni taʼminlovchi barcha parametrlarni vaqt davomida belgilangan chegarada saqlash xossasi.',
+    n1:'Buyum', d1:'Ishlab chiqariladigan mahsulot birligi: podshipnik, elektr dvigatel, robot.',
+    n2:'Element', d2:'Mazkur tahlilda buyumning bir yoki bir nechta detaldan iborat eng sodda qismi.',
+    n3:'Tizim', d3:'Berilgan funksiyalarni mustaqil bajarish uchun birgalikda ishlaydigan elementlar.',
+    b1:'Robotni oʻrganamiz', b2:'Kompleksni oʻrganamiz',
+    v1:'Bu yerda robot <b>tizim</b>: uning elementlari mexanizm va detallardir.',
+    v2:'Oʻsha robot bu yerda robotlashtirilgan kompleksning <b>elementi</b>.',
+    h:'Robot holatini aniqlang', next:'Boshqa misol →',
+    s0:'Soz', x0:'barcha asosiy va yordamchi talablarga javob beradi',
+    s1:'Nosoz, lekin ishga layoqatli', x1:'talab buzilgan, ammo berilgan funksiyalar bajariladi',
+    s2:'Ishga layoqatsiz', x2:'berilgan funksiyalarni meʼyorida bajara olmaydi',
+    c0:'Korpus boʻyogʻi tirnalgan, barcha funksiyalar bajarilmoqda.',
+    c1:'Qisqich yuritmasi singan: robot detalni ola olmaydi.',
+    c2:'Barcha parametrlar va tashqi koʻrinish hujjatlarga mos.',
+    ok:'Toʻgʻri!', no:'Notoʻgʻri. Oʻylab koʻring: funksiyalar bajarilyaptimi va barcha talablar bajarilganmi?'
+  }
+});
+
+(function () {
+  const $ = q => document.querySelector('#s4 ' + q);
+  const views = [...document.querySelectorAll('#s4 .view button')], states = [...document.querySelectorAll('#s4 .st')];
+  const answers = [1, 2, 0];
+  let view = 'v1', n = 0, pick = -1;
+  const render = () => {
+    $('#s4-view').innerHTML = I18N.t('s4', view);
+    views.forEach(b => b.classList.toggle('on', b.dataset.v === view));
+    $('#s4-case').textContent = I18N.t('s4', 'c' + n);
+    states.forEach((b, i) => {
+      b.classList.toggle('y', i === pick && i === answers[n]);
+      b.classList.toggle('n', i === pick && i !== answers[n]);
+    });
+    $('#s4-fb').textContent = pick < 0 ? '' : I18N.t('s4', pick === answers[n] ? 'ok' : 'no');
+  };
+  views.forEach(b => b.addEventListener('click', () => { view = b.dataset.v; b.blur(); render(); }));
+  states.forEach((b, i) => b.addEventListener('click', () => { pick = i; b.blur(); render(); }));
+  $('.next').addEventListener('click', e => { n = (n + 1) % 3; pick = -1; e.target.blur(); render(); });
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

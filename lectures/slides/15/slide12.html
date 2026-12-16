@@ -1,0 +1,75 @@
+<!-- ===== Тема 15. Слайд 12. Надежность сложных мехатронных систем (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет общий скрипт из slide01.html -->
+<style>
+  #s12 .lead{font-size:20px;line-height:1.4;margin:0 0 12px}
+  #s12 .chain{display:grid;grid-template-columns:repeat(6,1fr);gap:24px}
+  #s12 .el{position:relative;min-height:138px;padding:8px;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:10px;cursor:pointer}
+  #s12 .el:not(:last-child)::after{content:"→";position:absolute;right:-21px;top:56px;color:var(--mute)}
+  #s12 .el b{display:block;font-size:24px;margin-top:8px;color:var(--blue-d)}
+  #s12 .el small{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+  #s12 .el.weak{border-color:#c0492b;background:#fbe3d6}
+  #s12 .el.up{border-style:dashed;border-color:var(--green);background:#d5f0e4}
+  #s12 label{display:block;font-size:19px;margin:14px 0 4px}
+  #s12 input{width:100%}
+  #s12 .sys{background:var(--blue);color:#fff;border-radius:10px;padding:10px;text-align:center;font:28px Cambria,serif;margin:8px 0}
+  #s12 .notes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  #s12 .note{background:#fff;border-left:5px solid var(--amber);border-radius:8px;padding:8px 16px;font-size:17px;line-height:1.4}
+</style>
+
+<p class="lead" data-t="lead"></p>
+<div class="chain">
+  <button class="el"></button><button class="el"></button><button class="el"></button>
+  <button class="el"></button><button class="el"></button><button class="el"></button>
+</div>
+
+<label><span data-t="time"></span> <strong id="s12-t"></strong></label>
+<input type="range" min="500" max="30000" step="500" value="5000">
+<div class="sys" id="s12-sys"></div>
+
+<div class="notes">
+  <div class="note" data-t="a"></div>
+  <div class="note" data-t="b"></div>
+</div>
+
+<script>
+I18N.add('s12', {
+  ru: {
+    lead:'<b>Структурная модель привода робота</b> (k = 10). Красным выделено слабое звено. Нажмите на блок, чтобы вдвое снизить его λ.',
+    names:'Кабель и разъем;Реле;Сервомеханизм;Электродвигатель;Зубчатая передача;Подшипник качения',
+    time:'Наработка t =', u:'ч', sys:'Система',
+    a:'<b>Связь элементов и системы:</b> при отказе любого звена этой цепи отказывает весь привод, поэтому P<sub>сист</sub> = ∏Pᵢ и она меньше надежности самого слабого элемента.',
+    b:'<b>Внезапные и постепенные отказы вместе:</b><br>P(t) = P<sub>в</sub>(t) · P<sub>п</sub>(t), где P<sub>в</sub> = e<sup>−λt</sup>, P<sub>п</sub> = P<sub>п</sub>(t₀+t) / P<sub>п</sub>(t₀).'
+  },
+  uz: {
+    lead:'<b>Robot yuritmasining strukturaviy modeli</b> (k = 10). Zaif boʻgʻin qizil bilan ajratilgan. λ ni ikki marta kamaytirish uchun blok ustiga bosing.',
+    names:'Kabel va ulagich;Rele;Servomexanizm;Elektr dvigatel;Tishli uzatma;Dumalash podshipnigi',
+    time:'Ishlash vaqti t =', u:'soat', sys:'Tizim',
+    a:'<b>Element va tizim bogʻliqligi:</b> bu zanjirning istalgan boʻgʻini ishdan chiqsa, butun yuritma ishdan chiqadi, shuning uchun P<sub>tiz</sub> = ∏Pᵢ va u eng zaif element ishonchliligidan past.',
+    b:'<b>Toʻsatdan va asta-sekin nosozliklar birgalikda:</b><br>P(t) = P<sub>t</sub>(t) · P<sub>a</sub>(t), bunda P<sub>t</sub> = e<sup>−λt</sup>, P<sub>a</sub> = P<sub>a</sub>(t₀+t) / P<sub>a</sub>(t₀).'
+  }
+});
+
+(function () {
+  const input = document.querySelector('#s12 input'), els = [...document.querySelectorAll('#s12 .el')];
+  const base = [0.19, 0.2, 2.0, 0.62, 0.12, 0.5], up = base.map(() => false);
+  const num = (v, d) => v.toFixed(d).replace('.', ',');
+  const render = () => {
+    const t = +input.value, u = I18N.t('s12', 'u'), names = I18N.t('s12', 'names').split(';');
+    const rate = base.map((l, i) => up[i] ? l / 2 : l);
+    const P = rate.map(l => Math.exp(-l * 1e-5 * t));
+    const min = Math.min(...P);
+    els.forEach((e, i) => {
+      e.innerHTML = `${names[i]}<b>${num(P[i], 3)}</b><small>λ₀ = ${num(rate[i], 2)}·10⁻⁶</small>`;
+      e.classList.toggle('weak', P[i] === min);
+      e.classList.toggle('up', up[i]);
+    });
+    document.getElementById('s12-t').textContent = t + ' ' + u;
+    document.getElementById('s12-sys').innerHTML = `${I18N.t('s12', 'sys')}: P = ∏Pᵢ = <b>${num(P.reduce((a, b) => a * b), 3)}</b>`;
+  };
+  els.forEach((e, i) => e.addEventListener('click', () => { up[i] = !up[i]; e.blur(); render(); }));
+  input.addEventListener('input', render);
+  input.addEventListener('change', () => input.blur());
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

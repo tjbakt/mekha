@@ -1,0 +1,54 @@
+<!-- ===== Тема 15. Слайд 2. План лекции (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет общий скрипт из slide01.html (текст берётся из titles.php) -->
+<style>
+  #s2 .block{display:grid;grid-template-columns:56px 1fr 170px;gap:18px;align-items:center;width:100%;margin-bottom:12px;
+    padding:12px 18px;font:inherit;text-align:left;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+  #s2 .block:hover,#s2 .block:focus-visible{border-color:var(--blue);background:#eef4fa}
+  #s2 .num{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font-size:22px;font-weight:700;
+    display:flex;align-items:center;justify-content:center}
+  #s2 b{display:block;font-size:21px}
+  #s2 small{display:block;font-size:17px;color:var(--mute);margin-top:2px}
+  #s2 .time{font-size:17px;text-align:right;color:var(--mute)}
+  #s2 .foot{font-size:18px;color:var(--mute);margin:8px 0 0}
+</style>
+
+<button class="block" data-slide="4"><span class="num">1</span>
+  <span><b data-t="t1"></b><small data-t="q1"></small></span><span class="time" data-t="m1"></span></button>
+<button class="block" data-slide="7"><span class="num">2</span>
+  <span><b data-t="t2"></b><small data-t="q2"></small></span><span class="time" data-t="m2"></span></button>
+<button class="block" data-slide="10"><span class="num">3</span>
+  <span><b data-t="t3"></b><small data-t="q3"></small></span><span class="time" data-t="m3"></span></button>
+<button class="block" data-slide="12"><span class="num">4</span>
+  <span><b data-t="t4"></b><small data-t="q4"></small></span><span class="time" data-t="m4"></span></button>
+<button class="block" data-slide="16"><span class="num">5</span>
+  <span><b data-t="t5"></b><small data-t="q5"></small></span><span class="time" data-t="m5"></span></button>
+
+<p class="foot" data-t="foot"></p>
+
+<script>
+I18N.add('s2', {
+  ru: {
+    t1:'Основные понятия надежности и отказы', q1:'Что такое отказ и какими бывают отказы мехатронных систем?',
+    t2:'Характеристики и показатели надежности', q2:'Как измерить надежность: P(t), Q(t), λ(t)?',
+    t3:'Математические модели отказов', q3:'Когда применять экспоненциальную, а когда нормальную модель?',
+    t4:'Надежность сложных систем и резервирование', q4:'Как схема соединения элементов влияет на систему?',
+    t5:'Практическое задание и контроль знаний', q5:'Насколько резерв повысит надежность мехатронной системы?',
+    m1:'15 мин', m2:'15 мин', m3:'15 мин', m4:'13 мин', m5:'15 мин',
+    foot:'Нажмите на блок, чтобы перейти к нему.'
+  },
+  uz: {
+    t1:'Ishonchlilikning asosiy tushunchalari va nosozliklar', q1:'Nosozlik nima va mexatron tizimlarda qanday nosozliklar boʻladi?',
+    t2:'Ishonchlilik tavsiflari va koʻrsatkichlari', q2:'Ishonchlilik qanday oʻlchanadi: P(t), Q(t), λ(t)?',
+    t3:'Nosozliklarning matematik modellari', q3:'Qachon eksponensial, qachon normal model qoʻllanadi?',
+    t4:'Murakkab tizimlar ishonchliligi va zaxiralash', q4:'Elementlarni ulash sxemasi tizimga qanday taʼsir qiladi?',
+    t5:'Amaliy topshiriq va bilim nazorati', q5:'Zaxira mexatron tizim ishonchliligini qanchaga oshiradi?',
+    m1:'15 daqiqa', m2:'15 daqiqa', m3:'15 daqiqa', m4:'13 daqiqa', m5:'15 daqiqa',
+    foot:'Blokka oʻtish uchun ustiga bosing.'
+  }
+});
+
+document.querySelectorAll('#s2 .block').forEach(b => b.addEventListener('click', () => {
+  b.blur();
+  Presentation.go(+b.dataset.slide);
+}));
+</script>

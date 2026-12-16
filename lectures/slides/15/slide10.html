@@ -1,0 +1,78 @@
+<!-- ===== Тема 15. Слайд 10. Экспоненциальная модель надежности (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет общий скрипт из slide01.html -->
+<style>
+  #s10 .top{background:var(--blue);color:#fff;border-radius:10px;padding:10px;text-align:center;font:30px Cambria,serif}
+  #s10 .mean{font-size:19px;line-height:1.4;margin:10px 0}
+  #s10 .wrap{display:grid;grid-template-columns:1fr 520px;gap:24px}
+  #s10 .box{background:#fff;border-radius:10px;border-left:5px solid var(--amber);padding:10px 18px;font-size:18px;line-height:1.5}
+  #s10 select,#s10 input{font:inherit;font-size:17px}
+  #s10 input{width:100%}
+  #s10 .sol{font:21px/1.6 Cambria,serif;color:var(--blue-d);margin-top:6px}
+  #s10 table{margin-top:10px;font-size:17px;text-align:center}
+  #s10 td,#s10 th{font-size:17px;padding:4px 8px}
+  #s10 svg{width:100%;height:auto;stroke:none}
+  #s10 svg path{fill:none;stroke:var(--blue);stroke-width:4}
+  #s10 svg .ax{stroke:var(--ink);stroke-width:2}
+</style>
+
+<div class="top">P(t) = e<sup>−λt</sup>, &nbsp; λ = const, &nbsp; T = 1/λ</div>
+<p class="mean" data-t="mean"></p>
+
+<div class="wrap">
+  <div class="box">
+    <b data-t="ex"></b><br>
+    <label>λ₀ (10⁻⁶): <select id="s10-l"><option value="0.15">0,15 (min)</option><option value="0.62" selected>0,62</option><option value="7.5">7,5 (max)</option></select></label>
+    &nbsp; <label>k: <select id="s10-k"><option>1</option><option selected>10</option><option>25</option><option>120</option></select></label>
+    <div data-t="kk"></div>
+    <label><span data-t="time"></span><input type="range" min="0" max="100000" step="1000" value="10000"></label>
+    <div class="sol" id="s10-sol"></div>
+  </div>
+  <div>
+    <svg viewBox="0 0 520 210">
+      <path class="ax" d="M40 10V180H505"/><path id="s10-c"/>
+      <circle id="s10-d" r="8" fill="#d98a0b"/>
+      <text x="6" y="24">1</text><text x="6" y="184">0</text><text x="10" y="105">P</text>
+      <text x="400" y="202">100 000 h</text>
+    </svg>
+    <table>
+      <tr><th>λt</th><td>1</td><td>0,1</td><td>0,01</td><td>0,001</td></tr>
+      <tr><th>P(t)</th><td>0,368</td><td>0,905</td><td>0,990</td><td>0,999</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+I18N.add('s10', {
+  ru: {
+    mean:'<b>Физический смысл:</b> отказы внезапные, вероятность отказа за следующий интервал не зависит от прошлой наработки. λ это число отказов в час. При λt ≤ 0,1 можно считать P ≈ 1 − λt.',
+    ex:'Пример: электродвигатель (табл. 18.1)',
+    kk:'k: 1 лаборатория, 10 стационар, 25 автотранспорт, 120 летательный аппарат',
+    time:'Наработка t', u:'ч', n:'Из 100 двигателей в среднем откажут:'
+  },
+  uz: {
+    mean:'<b>Fizik maʼnosi:</b> nosozliklar toʻsatdan yuz beradi, keyingi oraliqdagi nosozlik ehtimoli oldingi ishlash vaqtiga bogʻliq emas. λ bu bir soatdagi nosozliklar soni. λt ≤ 0,1 boʻlsa, P ≈ 1 − λt deb olish mumkin.',
+    ex:'Misol: elektr dvigatel (18.1-jadval)',
+    kk:'k: 1 laboratoriya, 10 statsionar, 25 avtotransport, 120 uchish apparati',
+    time:'Ishlash vaqti t', u:'soat', n:'100 ta dvigateldan oʻrtacha ishdan chiqadi:'
+  }
+});
+
+(function () {
+  const el = id => document.getElementById(id), input = document.querySelector('#s10 input');
+  const x = t => 40 + t / 100000 * 460, y = p => 180 - p * 160;
+  const render = () => {
+    const l = el('s10-l').value * el('s10-k').value * 1e-6, t = +input.value, P = Math.exp(-l * t), u = I18N.t('s10', 'u');
+    const num = (v, d) => v.toFixed(d).replace('.', ',');
+    el('s10-c').setAttribute('d', 'M' + Array.from({ length: 101 }, (_, i) => x(i * 1000) + ' ' + y(Math.exp(-l * i * 1000))).join('L'));
+    el('s10-d').setAttribute('cx', x(t));
+    el('s10-d').setAttribute('cy', y(P));
+    el('s10-sol').innerHTML = `λ = ${num(l * 1e6, 2)}·10⁻⁶ ${u}⁻¹, t = ${t} ${u}<br>λt = ${num(l * t, 3)}, <b>P = ${num(P, 3)}</b><br>T = ${Math.round(1 / l)} ${u}<br>${I18N.t('s10', 'n')} ${Math.round(100 * (1 - P))}`;
+  };
+  document.querySelectorAll('#s10 select, #s10 input').forEach(c => {
+    c.addEventListener('input', render);
+    c.addEventListener('change', () => { render(); c.blur(); });
+  });
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

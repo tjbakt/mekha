@@ -1,0 +1,85 @@
+<!-- ===== Тема 15. Слайд 13. Последовательное соединение элементов (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет общий скрипт из slide01.html -->
+<style>
+  #s13 .lead{font-size:19px;margin:0 0 8px}
+  #s13 .chain{display:flex;align-items:center;justify-content:center;height:54px;background:#fff;border-radius:10px}
+  #s13 .chain i{font-style:normal;min-width:40px;padding:6px 0;text-align:center;border:2px solid var(--blue);border-radius:6px;font-size:17px}
+  #s13 .chain s{width:18px;height:2px;background:var(--ink)}
+  #s13 .top{background:var(--blue);color:#fff;border-radius:10px;padding:8px;margin:10px 0;text-align:center;font:23px Cambria,serif}
+  #s13 .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  #s13 label{display:block;font-size:17px}
+  #s13 input{width:100%}
+  #s13 .res{font:22px/1.5 Cambria,serif;color:var(--blue-d)}
+  #s13 .bars{display:flex;align-items:flex-end;gap:6px;height:130px;border-bottom:2px solid var(--ink)}
+  #s13 .bars b{flex:1;background:#b9cde2;border-radius:4px 4px 0 0}
+  #s13 .bars b.on{background:var(--amber)}
+  #s13 .cap{font-size:15px;color:var(--mute);text-align:center;margin:4px 0}
+  #s13 .ex{background:#fff;border-left:5px solid var(--amber);border-radius:8px;padding:8px 16px;margin-top:8px;font-size:17px;line-height:1.45}
+  #s13 button{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;padding:4px 12px;cursor:pointer}
+</style>
+
+<p class="lead" data-t="lead"></p>
+<div class="chain" id="s13-chain"></div>
+<div class="top">P<sub>п</sub>(t) = ∏Pᵢ(t) ≈ 1 − ΣQᵢ(t); &emsp; P<sub>п</sub>(t) = e<sup>−t·Σλᵢ</sup></div>
+
+<div class="wrap">
+  <div>
+    <label><span data-t="n"></span> n = <b></b><input type="range" min="1" max="15" value="3"></label>
+    <label><span data-t="p"></span> p = <b></b><input type="range" min="0.8" max="0.99" step="0.01" value="0.9"></label>
+    <div class="res" id="s13-res"></div>
+  </div>
+  <div>
+    <div class="bars"></div>
+    <p class="cap" data-t="cap"></p>
+  </div>
+</div>
+
+<div class="ex">
+  <span data-t="ex"></span> <button data-t="show"></button>
+  <div hidden data-t="ans"></div>
+</div>
+
+<script>
+I18N.add('s13', {
+  ru: {
+    lead:'Отказ <b>одного</b> элемента приводит к отказу всей системы (элементы независимы).',
+    n:'Число элементов', p:'Надежность каждого', cap:'P системы при n от 1 до 15',
+    exact:'Точно: pⁿ =', approx:'Приближенно: 1 − nQ =', bad:'не годится: ΣQ велика',
+    ex:'<b>Пример.</b> Привод: двигатель, зубчатая передача, подшипник качения; λ₀ = 0,62; 0,12; 0,50 (·10⁻⁶ ч⁻¹), k = 10, t = 10 000 ч.',
+    show:'Решение',
+    ans:'λ = 10·(0,62 + 0,12 + 0,50)·10⁻⁶ = 12,4·10⁻⁶ ч⁻¹; P = e<sup>−0,124</sup> = <b>0,883</b>.'
+  },
+  uz: {
+    lead:'<b>Bitta</b> elementning ishdan chiqishi butun tizimning ishdan chiqishiga olib keladi (elementlar mustaqil).',
+    n:'Elementlar soni', p:'Har birining ishonchliligi', cap:'n = 1 dan 15 gacha boʻlganda tizim P qiymati',
+    exact:'Aniq: pⁿ =', approx:'Taqribiy: 1 − nQ =', bad:'yaroqsiz: ΣQ katta',
+    ex:'<b>Misol.</b> Yuritma: dvigatel, tishli uzatma, dumalash podshipnigi; λ₀ = 0,62; 0,12; 0,50 (·10⁻⁶ soat⁻¹), k = 10, t = 10 000 soat.',
+    show:'Yechim',
+    ans:'λ = 10·(0,62 + 0,12 + 0,50)·10⁻⁶ = 12,4·10⁻⁶ soat⁻¹; P = e<sup>−0,124</sup> = <b>0,883</b>.'
+  }
+});
+
+(function () {
+  const inputs = [...document.querySelectorAll('#s13 input')], bars = document.querySelector('#s13 .bars');
+  const cols = Array.from({ length: 15 }, () => bars.appendChild(document.createElement('b')));
+  const num = v => v.toFixed(3).replace('.', ',');
+  const render = () => {
+    const [n, p] = inputs.map(i => +i.value), t = k => I18N.t('s13', k);
+    inputs.forEach(i => { i.previousElementSibling.textContent = i.value.replace('.', ','); });
+    const items = Array.from({ length: n }, (_, i) => `<i>${i + 1}</i>`);
+    document.getElementById('s13-chain').innerHTML = `<s></s>${items.join('<s></s>')}<s></s>`;
+    cols.forEach((c, i) => { c.style.height = Math.pow(p, i + 1) * 100 + '%'; c.classList.toggle('on', i === n - 1); });
+    const a = 1 - n * (1 - p);
+    document.getElementById('s13-res').innerHTML =
+      `${t('exact')} <b>${num(Math.pow(p, n))}</b><br>${t('approx')} ${a > 0.5 ? num(a) : t('bad')}`;
+  };
+  inputs.forEach(i => { i.addEventListener('input', render); i.addEventListener('change', () => i.blur()); });
+  document.querySelector('#s13 button').addEventListener('click', e => {
+    const a = document.querySelector('#s13 [data-t="ans"]');
+    a.hidden = !a.hidden;
+    e.target.blur();
+  });
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

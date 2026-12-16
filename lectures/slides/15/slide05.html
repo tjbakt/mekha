@@ -1,0 +1,87 @@
+<!-- ===== Тема 15. Слайд 5. Понятие и классификация отказов (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет общий скрипт из slide01.html -->
+<style>
+  #s5 .def{background:var(--blue);color:#fff;border-radius:10px;padding:12px 22px;font-size:21px;line-height:1.4;margin:0 0 14px}
+  #s5 button{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;cursor:pointer}
+  #s5 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  #s5 .tabs button{padding:7px 14px;font-size:17px}
+  #s5 .tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  #s5 .cards{display:flex;gap:16px;min-height:142px}
+  #s5 .card{flex:1;background:#fff;border-top:5px solid var(--amber);border-radius:8px;padding:12px 16px;font-size:18px;line-height:1.35}
+  #s5 .card b{display:block;font-size:20px;margin-bottom:8px}
+  #s5 .check{margin-top:14px}
+  #s5 .ex{font-size:19px;margin:0 0 8px}
+  #s5 .opts{display:flex;gap:12px}
+  #s5 .opts button{flex:1;padding:10px;font-size:18px}
+  #s5 .opts button.y{background:#d5f0e4;border-color:var(--green)}
+  #s5 .opts button.n{background:#fbe3d6;border-color:#c0492b}
+</style>
+
+<p class="def" data-t="def"></p>
+<div class="tabs"></div>
+<div class="cards"></div>
+
+<div class="check">
+  <p class="ex" id="s5-ex"></p>
+  <div class="opts"><button></button><button></button><button></button></div>
+</div>
+
+<script>
+I18N.add('s5', {
+  ru: {
+    def:'<b>Отказ</b>: событие, заключающееся в полной или частичной утрате работоспособности.',
+    k0:'По характеру', g0:'Функционирования|выполнение функций прекращается: поломка зубьев;Параметрические|параметры выходят за допуск: падает точность робота',
+    k1:'По развитию', g1:'Внезапные|поломка от перегрузки, заедание;Постепенные по развитию, внезапные по проявлению|усталостное разрушение, замыкание из-за старения изоляции;Постепенные|износ, старение, коррозия, залипание',
+    k2:'По причинам', g2:'Конструкционные|недостатки конструкции;Технологические|несовершенство или нарушение технологии;Эксплуатационные|неправильная эксплуатация',
+    k3:'По природе', g3:'С разрушением|поломки, выкрашивание, износ, коррозия;Без разрушения|засорение каналов, ослабление соединений и контактов',
+    k4:'По последствиям', g4:'Полные|работа невозможна до устранения;Частичные|изделие можно использовать частично',
+    k5:'По времени', g5:'Приработочные|нет приработки, дефектные элементы при сборке;Нормальной эксплуатации|период до износовых отказов;Износовые|накопленный износ и старение',
+    k6:'По устранению', g6:'По сложности|при техническом обслуживании, среднем или капитальном ремонте;По месту|в эксплуатационных или стационарных условиях',
+    e0:'<b>Проверка 1.</b> Робот движется, но точность позиционирования вышла за допуск. Какой это отказ?', a0:'Параметрический;Функционирования;Приработочный',
+    e1:'<b>Проверка 2.</b> Изоляция старела годами, и однажды произошло замыкание.', a1:'Внезапный по развитию;Постепенный по развитию, внезапный по проявлению;Только постепенный',
+    e2:'<b>Проверка 3.</b> Загрязнились электроконтакты, сигнал пропадает.', a2:'С разрушением;Конструкционный;Без разрушения'
+  },
+  uz: {
+    def:'<b>Nosozlik (rad etish)</b>: ishga layoqatlilikning toʻliq yoki qisman yoʻqolishidan iborat hodisa.',
+    k0:'Xususiyatiga koʻra', g0:'Funksional|funksiyalar bajarilishi toʻxtaydi: tishlarning sinishi;Parametrik|parametrlar ruxsat etilgan chegaradan chiqadi: robot aniqligi pasayadi',
+    k1:'Rivojlanishiga koʻra', g1:'Toʻsatdan|ortiqcha yuklamadan sinish, tiqilish;Asta rivojlanib, toʻsatdan namoyon boʻladigan|toliqishdan yemirilish, izolyatsiya eskirishidan qisqa tutashuv;Asta-sekin|yeyilish, eskirish, korroziya, yopishib qolish',
+    k2:'Sababiga koʻra', g2:'Konstruktiv|konstruksiya kamchiliklari;Texnologik|texnologiyaning nomukammalligi yoki buzilishi;Ekspluatatsion|notoʻgʻri foydalanish',
+    k3:'Tabiatiga koʻra', g3:'Yemirilish bilan|sinish, uvalanish, yeyilish, korroziya;Yemirilishsiz|kanallar tiqilishi, birikma va kontaktlar boʻshashi',
+    k4:'Oqibatiga koʻra', g4:'Toʻliq|bartaraf etilguncha ishlash mumkin emas;Qisman|buyumdan qisman foydalanish mumkin',
+    k5:'Vaqtiga koʻra', g5:'Moslashish davri|moslashmaganlik, yigʻishga nuqsonli elementlar tushishi;Meʼyoriy ekspluatatsiya|yeyilish nosozliklarigacha boʻlgan davr;Yeyilish|toʻplangan yeyilish va eskirish',
+    k6:'Bartaraf etishga koʻra', g6:'Murakkabligiga koʻra|texnik xizmat, oʻrta yoki kapital taʼmirlashda;Joyiga koʻra|ekspluatatsiya yoki statsionar sharoitda',
+    e0:'<b>1-tekshiruv.</b> Robot harakatlanyapti, lekin pozitsiyalash aniqligi chegaradan chiqdi. Bu qanday nosozlik?', a0:'Parametrik;Funksional;Moslashish davri',
+    e1:'<b>2-tekshiruv.</b> Izolyatsiya yillar davomida eskirdi va bir kuni qisqa tutashuv boʻldi.', a1:'Toʻsatdan rivojlangan;Asta rivojlanib, toʻsatdan namoyon boʻlgan;Faqat asta-sekin',
+    e2:'<b>3-tekshiruv.</b> Elektr kontaktlar ifloslandi, signal uzilmoqda.', a2:'Yemirilish bilan;Konstruktiv;Yemirilishsiz'
+  }
+});
+
+(function () {
+  const tabs = document.querySelector('#s5 .tabs'), cards = document.querySelector('#s5 .cards');
+  const opts = [...document.querySelectorAll('#s5 .opts button')];
+  const answers = [0, 1, 2];
+  let tab = 0, q = 0, pick = -1;
+  const t = k => I18N.t('s5', k);
+  const render = () => {
+    [...tabs.children].forEach((b, i) => { b.textContent = t('k' + i); b.classList.toggle('on', i === tab); });
+    cards.innerHTML = t('g' + tab).split(';').map(c => { const [h, x] = c.split('|'); return `<div class="card"><b>${h}</b>${x}</div>`; }).join('');
+    document.getElementById('s5-ex').innerHTML = t('e' + q);
+    t('a' + q).split(';').forEach((a, i) => {
+      opts[i].textContent = a;
+      opts[i].className = i === pick ? (i === answers[q] ? 'y' : 'n') : '';
+    });
+  };
+  for (let i = 0; i < 7; i++) {
+    const b = tabs.appendChild(document.createElement('button'));
+    b.addEventListener('click', () => { tab = i; b.blur(); render(); });
+  }
+  let timer;
+  opts.forEach((b, i) => b.addEventListener('click', () => {
+    clearTimeout(timer);
+    pick = i; b.blur(); render();
+    if (i === answers[q]) timer = setTimeout(() => { q = (q + 1) % 3; pick = -1; render(); }, 1800);
+  }));
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

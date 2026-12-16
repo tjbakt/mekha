@@ -1,0 +1,92 @@
+<!-- ===== Тема 15. Слайд 3. Проблемная ситуация (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет общий скрипт из slide01.html -->
+<style>
+  #s3 .case{font-size:20px;line-height:1.4;background:#fff;border-left:5px solid var(--amber);border-radius:6px;padding:12px 18px;margin:0 0 14px}
+  #s3 .chain{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin-bottom:12px}
+  #s3 .el,#s3 .opt{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+  #s3 .el{position:relative;min-height:66px;font-size:18px;font-weight:600}
+  #s3 .el:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:18px;color:var(--mute)}
+  #s3 .el.bad{background:#c0492b;border-color:#c0492b;color:#fff}
+  #s3 .el.hit{background:#fbe3d6;border-color:#c0492b}
+  #s3 .info{min-height:92px;font-size:19px;line-height:1.45;margin:0 0 12px}
+  #s3 .ask{font-size:20px;font-weight:700;margin:0 0 8px}
+  #s3 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  #s3 .opt{font-size:18px;padding:12px}
+  #s3 .opt.y{background:#d5f0e4;border-color:var(--green)}
+  #s3 .opt.n{background:#fbe3d6;border-color:#c0492b}
+  #s3 .fb{font-size:18px;min-height:50px;margin:10px 0 0;color:var(--blue-d)}
+</style>
+
+<p class="case" data-t="case"></p>
+
+<div class="chain">
+  <button class="el" data-t="e1"></button>
+  <button class="el" data-t="e2"></button>
+  <button class="el" data-t="e3"></button>
+  <button class="el" data-t="e4"></button>
+  <button class="el" data-t="e5"></button>
+</div>
+<p class="info" id="s3-info"></p>
+
+<p class="ask" data-t="ask"></p>
+<div class="opts">
+  <button class="opt" data-t="o1"></button>
+  <button class="opt" data-t="o2"></button>
+  <button class="opt" data-t="o3"></button>
+</div>
+<p class="fb" id="s3-fb"></p>
+
+<script>
+I18N.add('s3', {
+  ru: {
+    case:'<b>Ситуация.</b> Робот сваривает кузова на конвейере. Ночью в приводе одного звена отказал всего один элемент, и остановилась вся линия.',
+    e1:'Разъем', e2:'Электродвигатель', e3:'Подшипник', e4:'Редуктор', e5:'Схват с горелкой',
+    hint:'<b>Выберите элемент, который «откажет»,</b> и проследите последствия по цепи.',
+    i1:'<b>Ослаб контакт разъема:</b> питание или сигнал пропадают, привод останавливается. Дефект трудно найти.',
+    i2:'<b>Замыкание обмотки:</b> звено не движется, робот стоит до замены двигателя.',
+    i3:'<b>Разрушился подшипник:</b> вибрация, заклинивание, возможна поломка редуктора и двигателя.',
+    i4:'<b>Сломан зуб колеса:</b> точность теряется, шов уходит в сторону, появляется брак.',
+    i5:'<b>Отказ горелки:</b> манипулятор движется, но деталь не сварена.',
+    ask:'Как инженеру предотвратить такую остановку?',
+    o1:'Ждать отказа и быстро ремонтировать',
+    o2:'Рассчитать надежность и заранее принять меры',
+    o3:'Сделать все детали максимально прочными',
+    f1:'Простой и брак уже произошли. Ремонт устраняет последствия, но не предотвращает их.',
+    f2:'Верно. Модель надежности показывает слабое звено, когда обслуживать и что резервировать.',
+    f3:'Это увеличивает массу и стоимость, но не исключает случайные отказы.'
+  },
+  uz: {
+    case:'<b>Vaziyat.</b> Robot konveyerda kuzovlarni payvandlaydi. Tunda bir boʻgʻin yuritmasida bor-yoʻgʻi bitta element ishdan chiqdi va butun liniya toʻxtadi.',
+    e1:'Ulagich', e2:'Elektr dvigatel', e3:'Podshipnik', e4:'Reduktor', e5:'Gorelkali qisqich',
+    hint:'<b>«Ishdan chiqadigan» elementni tanlang</b> va zanjir boʻylab oqibatlarini kuzating.',
+    i1:'<b>Ulagich kontakti boʻshadi:</b> taʼminot yoki signal yoʻqoladi, yuritma toʻxtaydi. Nuqsonni topish qiyin.',
+    i2:'<b>Chulgʻam qisqa tutashdi:</b> boʻgʻin harakatlanmaydi, dvigatel almashtirilguncha robot turadi.',
+    i3:'<b>Podshipnik yemirildi:</b> titrash, tiqilib qolish, reduktor va dvigatel shikastlanishi mumkin.',
+    i4:'<b>Gʻildirak tishi sindi:</b> aniqlik yoʻqoladi, chok siljiydi, yaroqsiz mahsulot chiqadi.',
+    i5:'<b>Gorelka ishdan chiqdi:</b> manipulyator harakatlanadi, lekin detal payvandlanmaydi.',
+    ask:'Muhandis bunday toʻxtashning oldini qanday oladi?',
+    o1:'Nosozlikni kutib, tez taʼmirlash',
+    o2:'Ishonchlilikni hisoblab, oldindan chora koʻrish',
+    o3:'Barcha detallarni maksimal mustahkam qilish',
+    f1:'Toʻxtab qolish va yaroqsiz mahsulot allaqachon yuz berdi. Taʼmirlash oqibatni bartaraf etadi, oldini olmaydi.',
+    f2:'Toʻgʻri. Ishonchlilik modeli zaif boʻgʻinni, xizmat koʻrsatish vaqtini va nimani zaxiralashni koʻrsatadi.',
+    f3:'Bu massa va narxni oshiradi, lekin tasodifiy nosozliklarni yoʻqotmaydi.'
+  }
+});
+
+(function () {
+  const info = document.getElementById('s3-info'), fb = document.getElementById('s3-fb');
+  const els = [...document.querySelectorAll('#s3 .el')], opts = [...document.querySelectorAll('#s3 .opt')];
+  let el = -1, opt = -1;
+  const render = () => {
+    info.innerHTML = I18N.t('s3', el < 0 ? 'hint' : 'i' + (el + 1));
+    fb.textContent = opt < 0 ? '' : I18N.t('s3', 'f' + (opt + 1));
+    els.forEach((b, i) => { b.classList.toggle('bad', i === el); b.classList.toggle('hit', el >= 0 && i > el); });
+    opts.forEach((b, i) => { b.classList.toggle('y', i === opt && i === 1); b.classList.toggle('n', i === opt && i !== 1); });
+  };
+  els.forEach((b, i) => b.addEventListener('click', () => { el = i; b.blur(); render(); }));
+  opts.forEach((b, i) => b.addEventListener('click', () => { opt = i; b.blur(); render(); }));
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

@@ -1,0 +1,86 @@
+<!-- ===== Тема 15. Слайд 7. Характеристики надежности и долговечности (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет общий скрипт из slide01.html -->
+<style>
+  #s7 .props{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  #s7 .props button{min-height:52px;font:inherit;font-size:19px;font-weight:600;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+  #s7 .props button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  #s7 .info{min-height:88px;background:#eef4fa;border-radius:10px;padding:10px 20px;margin:10px 0;font-size:19px;line-height:1.4}
+  #s7 .terms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  #s7 .term{background:#fff;border-top:5px solid var(--amber);border-radius:8px;padding:8px 14px;font-size:17px;line-height:1.35}
+  #s7 .term b{display:block;font-size:19px}
+  #s7 h3{font-size:20px;margin:14px 0 6px}
+  #s7 .sl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;font-size:17px}
+  #s7 input{width:100%}
+  #s7 .bar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:8px 0}
+  #s7 .res{display:flex;justify-content:space-around;font-size:21px;color:var(--blue-d)}
+</style>
+
+<div class="props">
+  <button data-t="n0"></button><button data-t="n1"></button><button data-t="n2"></button><button data-t="n3"></button>
+</div>
+<div class="info" id="s7-info"></div>
+
+<div class="terms">
+  <div class="term"><b data-t="a"></b><span data-t="ad"></span></div>
+  <div class="term"><b data-t="b"></b><span data-t="bd"></span></div>
+  <div class="term"><b data-t="c"></b><span data-t="cd"></span></div>
+</div>
+
+<h3 data-t="calc"></h3>
+<div class="sl">
+  <label><span data-t="w"></span>: <b></b><input type="range" min="100" max="2000" step="50" value="900"></label>
+  <label><span data-t="r"></span>: <b></b><input type="range" min="0" max="300" step="10" value="50"></label>
+  <label><span data-t="m"></span>: <b></b><input type="range" min="0" max="300" step="10" value="50"></label>
+</div>
+<div class="bar"><i style="background:var(--green)"></i><i style="background:#c0492b"></i><i style="background:var(--amber)"></i></div>
+<div class="res"><span id="s7-kg"></span><span id="s7-kt"></span></div>
+
+<script>
+I18N.add('s7', {
+  ru: {
+    n0:'Безотказность', n1:'Долговечность', n2:'Ремонтопригодность', n3:'Сохраняемость',
+    d0:'Свойство <b>непрерывно</b> сохранять работоспособность в течение заданного времени или наработки.<br><b>Показатели:</b> P(t), средняя наработка до отказа и на отказ, λ(t).',
+    d1:'Свойство сохранять работоспособность <b>до предельного состояния</b> с перерывами на обслуживание и ремонт.<br><b>Показатели:</b> ресурс и срок службы (средние, γ-процентные).',
+    d2:'Приспособленность к предупреждению, обнаружению и устранению отказов путем обслуживания и ремонтов.<br><b>Показатель:</b> среднее время восстановления.',
+    d3:'Свойство сохранять показатели надежности в течение и после хранения и транспортирования.<br><b>Показатели:</b> средний и γ-процентный срок сохраняемости.',
+    a:'Наработка', ad:'Продолжительность или объем выполненной объектом работы.',
+    b:'Технический ресурс', bd:'Наработка до предельного состояния: часы, км, изделия. γ-ресурс достигается с вероятностью γ %, часто 90 %.',
+    c:'Срок службы', cd:'Календарная продолжительность эксплуатации до предельного состояния, обычно в годах.',
+    calc:'Комплексные показатели: как простои влияют на готовность?',
+    w:'Работа, ч', r:'Внеплановый ремонт, ч', m:'ТО и плановый ремонт, ч',
+    kg:'Коэффициент готовности Kг', kt:'Коэффициент техн. использования Kти'
+  },
+  uz: {
+    n0:'Buzilmaslik', n1:'Uzoq muddatlilik', n2:'Taʼmirga yaroqlilik', n3:'Saqlanuvchanlik',
+    d0:'Berilgan vaqt yoki ish hajmi davomida ishga layoqatlilikni <b>uzluksiz</b> saqlash xossasi.<br><b>Koʻrsatkichlar:</b> P(t), nosozlikkacha va nosozliklar orasidagi oʻrtacha ishlash, λ(t).',
+    d1:'Xizmat va taʼmirlash tanaffuslari bilan <b>chegaraviy holatgacha</b> ishga layoqatlilikni saqlash xossasi.<br><b>Koʻrsatkichlar:</b> resurs va xizmat muddati (oʻrtacha, γ-foizli).',
+    d2:'Xizmat koʻrsatish va taʼmirlash orqali nosozliklarning oldini olish, aniqlash va bartaraf etishga moslanganlik.<br><b>Koʻrsatkich:</b> oʻrtacha tiklash vaqti.',
+    d3:'Saqlash va tashish davomida hamda undan keyin ishonchlilik koʻrsatkichlarini saqlash xossasi.<br><b>Koʻrsatkichlar:</b> oʻrtacha va γ-foizli saqlanish muddati.',
+    a:'Ishlash hajmi (narabotka)', ad:'Obyekt bajargan ishning davomiyligi yoki hajmi.',
+    b:'Texnik resurs', bd:'Chegaraviy holatgacha ishlash: soat, km, mahsulot. γ-resursga γ % ehtimol bilan erishiladi, koʻpincha 90 %.',
+    c:'Xizmat muddati', cd:'Chegaraviy holatgacha ekspluatatsiyaning kalendar davomiyligi, odatda yillarda.',
+    calc:'Kompleks koʻrsatkichlar: toʻxtab turishlar tayyorlikka qanday taʼsir qiladi?',
+    w:'Ish, soat', r:'Rejasiz taʼmir, soat', m:'TX va rejali taʼmir, soat',
+    kg:'Tayyorlik koeffitsiyenti Kt', kt:'Texnik foydalanish koeffitsiyenti Ktf'
+  }
+});
+
+(function () {
+  const btns = [...document.querySelectorAll('#s7 .props button')], inputs = [...document.querySelectorAll('#s7 input')];
+  const parts = [...document.querySelectorAll('#s7 .bar i')];
+  let pick = 0;
+  const t = k => I18N.t('s7', k);
+  const render = () => {
+    btns.forEach((b, i) => b.classList.toggle('on', i === pick));
+    document.getElementById('s7-info').innerHTML = t('d' + pick);
+    const [w, r, m] = inputs.map(x => +x.value);
+    inputs.forEach((x, i) => { x.previousElementSibling.textContent = x.value; parts[i].style.flex = x.value; });
+    document.getElementById('s7-kg').textContent = t('kg') + ' = ' + (w / (w + r)).toFixed(3);
+    document.getElementById('s7-kt').textContent = t('kt') + ' = ' + (w / (w + r + m)).toFixed(3);
+  };
+  btns.forEach((b, i) => b.addEventListener('click', () => { pick = i; b.blur(); render(); }));
+  inputs.forEach(x => { x.addEventListener('input', render); x.addEventListener('change', () => x.blur()); });
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>

@@ -1,0 +1,127 @@
+<!-- ===== Тема 15. Слайд 1. Титульный. Цель и задачи (RU / UZ) ===== -->
+<style>
+  #s1{padding:0;background:linear-gradient(135deg,#f7f9fb 0%,#e8eef4 100%)}
+  #s1 .wrap{display:grid;grid-template-columns:1fr 500px;gap:36px;height:100%;padding:40px 56px}
+  #s1 .left,#s1 .right{display:flex;flex-direction:column;justify-content:center}
+  #s1 .kicker{font-size:18px;color:var(--blue);font-weight:600;margin:0 0 12px}
+  #s1 h1{font-size:38px;line-height:1.14;margin:0 0 18px}
+  #s1 svg{width:100%;height:auto;stroke:none}
+  #s1 .axis{fill:none;stroke:var(--ink);stroke-width:2}
+  #s1 .curve{fill:none;stroke:var(--blue);stroke-width:5;pointer-events:none}
+  #s1 .zone{cursor:pointer;stroke:none;fill:transparent}
+  #s1 .zone:hover,#s1 .zone:focus,#s1 .zone.on{fill:rgba(217,138,11,.18);outline:none}
+  #s1 .hint{font-size:17px;color:var(--mute);min-height:50px;margin:8px 0 14px}
+  #s1 h3{font-size:21px;color:var(--blue-d);margin:14px 0 4px}
+  #s1 .goal{background:#fff;border-left:5px solid var(--amber);border-radius:6px;padding:12px 16px;margin:0}
+  #s1 .right p,#s1 .right li{font-size:18px;line-height:1.35}
+  #s1 ol,#s1 ul{margin:0;padding-left:22px}
+</style>
+
+<div class="wrap">
+  <div class="left">
+    <p class="kicker" data-t="kicker"></p>
+    <h1 data-t="title"></h1>
+    <svg viewBox="0 0 600 210" role="group" data-t-attr="aria-label:alt">
+      <rect class="zone" tabindex="0" data-k="z1" x="40" y="10" width="150" height="160"/>
+      <rect class="zone" tabindex="0" data-k="z2" x="190" y="10" width="240" height="160"/>
+      <rect class="zone" tabindex="0" data-k="z3" x="430" y="10" width="150" height="160"/>
+      <path class="axis" d="M40 10V170H590"/>
+      <path class="curve" d="M50 30Q85 125 190 125H430Q525 125 570 30"/>
+      <text x="14" y="24">λ(t)</text><text x="578" y="192">t</text>
+      <text x="115" y="192" text-anchor="middle" data-t="p1"></text>
+      <text x="310" y="192" text-anchor="middle" data-t="p2"></text>
+      <text x="505" y="192" text-anchor="middle" data-t="p3"></text>
+    </svg>
+    <p class="hint" id="s1-hint"></p>
+    <div><button class="btn" id="s1-start" data-t="start"></button></div>
+  </div>
+
+  <div class="right">
+    <h3 data-t="gh"></h3>
+    <p class="goal" data-t="goal"></p>
+    <h3 data-t="th"></h3>
+    <ol><li data-t="t1"></li><li data-t="t2"></li><li data-t="t3"></li><li data-t="t4"></li></ol>
+    <h3 data-t="rh"></h3>
+    <ul><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li></ul>
+  </div>
+</div>
+
+<script>
+I18N.add('s1', {
+  ru: {
+    kicker:'Основы мехатроники. Лекция 15',
+    title:'Разработка математических моделей для анализа надежности и долговечности',
+    alt:'Кривая интенсивности отказов с тремя периодами',
+    p1:'Приработка', p2:'Нормальная эксплуатация', p3:'Износ',
+    hint:'Выберите участок кривой: почему там возникают отказы?',
+    z1:'Приработка: отказы из-за конструктивных и производственных дефектов, λ(t) снижается.',
+    z2:'Нормальная эксплуатация: внезапные отказы, λ = const, P(t) = e^(−λt).',
+    z3:'Износ: постепенные отказы из-за износа и старения, λ(t) растет.',
+    start:'Начать лекцию →',
+    gh:'Цель занятия',
+    goal:'Научиться строить математические модели надежности и долговечности мехатронных систем и применять их в расчетах.',
+    th:'Задачи',
+    t1:'Изучить понятия надежности и классификацию отказов',
+    t2:'Освоить показатели P(t), Q(t), λ(t)',
+    t3:'Разобрать экспоненциальную и нормальную модели',
+    t4:'Рассчитать системы с разными схемами соединения',
+    rh:'После занятия студент сможет',
+    r1:'определить вид и причину отказа',
+    r2:'вычислить вероятность безотказной работы системы',
+    r3:'обосновать выбор резервирования'
+  },
+  uz: {
+    kicker:'Mexatronika asoslari. 15-maʼruza',
+    title:'Ishonchlilik va chidamlilikni tahlil qilish uchun matematik modellarni ishlab chiqish',
+    alt:'Uch davrli nosozliklar jadalligi egri chizigʻi',
+    p1:'Moslashish', p2:'Meʼyoriy ekspluatatsiya', p3:'Yeyilish',
+    hint:'Egri chiziq qismini tanlang: u yerda nosozliklar nega yuzaga keladi?',
+    z1:'Moslashish davri: konstruktiv va ishlab chiqarish nuqsonlari sababli nosozliklar, λ(t) kamayadi.',
+    z2:'Meʼyoriy ekspluatatsiya: toʻsatdan nosozliklar, λ = const, P(t) = e^(−λt).',
+    z3:'Yeyilish davri: yeyilish va eskirishdan asta-sekin nosozliklar, λ(t) ortadi.',
+    start:'Maʼruzani boshlash →',
+    gh:'Mashgʻulot maqsadi',
+    goal:'Mexatron tizimlar ishonchliligi va uzoq muddatliligining matematik modellarini tuzish va hisoblarda qoʻllashni oʻrganish.',
+    th:'Vazifalar',
+    t1:'Ishonchlilik tushunchalari va nosozliklar tasnifini oʻrganish',
+    t2:'P(t), Q(t), λ(t) koʻrsatkichlarini oʻzlashtirish',
+    t3:'Eksponensial va normal modellarni tahlil qilish',
+    t4:'Turli ulanish sxemali tizimlarni hisoblash',
+    rh:'Mashgʻulotdan soʻng talaba',
+    r1:'nosozlik turi va sababini aniqlay oladi',
+    r2:'tizimning buzilmasdan ishlash ehtimolini hisoblay oladi',
+    r3:'zaxiralash tanlovini asoslay oladi'
+  }
+});
+
+(function () {
+  const hint = document.getElementById('s1-hint');
+  const zones = document.querySelectorAll('#s1 .zone');
+  let current = 'hint';
+  const show = key => {
+    current = key;
+    hint.textContent = I18N.t('s1', key);
+    zones.forEach(z => z.classList.toggle('on', z.dataset.k === key));
+  };
+  zones.forEach(z => ['mouseenter', 'focus', 'click'].forEach(ev => z.addEventListener(ev, () => show(z.dataset.k))));
+  document.addEventListener('langchange', () => show(current));
+  show(current);
+  document.getElementById('s1-start').addEventListener('click', e => { e.target.blur(); Presentation.next(); });
+})();
+</script>
+
+<!-- ===== Общие стили и скрипт темы 15 (нужны слайдам 2–17) ===== -->
+<style>.slide h2{color:var(--blue-d)}.slide p,.slide li,.c,td,th{font-size:19px;line-height:1.4}
+.g{display:grid;gap:14px;margin:12px 0}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.c{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.f{font:26px Cambria,serif;text-align:center;background:#e8eff7;border-radius:8px;padding:12px;margin:12px 0}
+.q button{display:block;width:100%;text-align:left;font:18px var(--font);padding:9px 14px;margin:6px 0;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+.q button.y{background:#d5f0e4;border-color:var(--green)}.q button.n{background:#fbe3d6;border-color:#c0492b}
+table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid var(--line);padding:6px 12px}
+.b{display:inline-block;border:2px solid var(--blue);border-radius:6px;background:#fff;padding:8px 16px;margin:4px}
+output{font-weight:700;color:var(--blue-d)}summary{cursor:pointer;font-size:19px;color:var(--blue)}
+svg{fill:none;stroke:var(--ink);stroke-width:3}svg text{stroke:none;fill:var(--ink);font-size:16px}</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.slide').forEach(s=>{if(s.dataset.n==1)return;const h=document.createElement('h2');h.dataset.ru=s.dataset.titleRu;h.dataset.uz=s.dataset.titleUz;h.textContent=h.dataset.ru;s.prepend(h)});I18N.apply()});
+document.addEventListener('click',e=>{const b=e.target.closest('.q button');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('y','n'));b.classList.add(b.dataset.ok=='1'?'y':'n')});
+</script>

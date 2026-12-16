@@ -1,0 +1,92 @@
+<!-- ===== Тема 15. Слайд 9. Интенсивность отказов (RU / UZ) ===== -->
+<!-- Заголовок h2 добавляет общий скрипт из slide01.html -->
+<style>
+  #s9 .def{background:var(--blue);color:#fff;border-radius:10px;padding:10px 20px;font-size:19px;line-height:1.4;margin:0 0 12px}
+  #s9 .wrap{display:grid;grid-template-columns:1fr 600px;gap:24px}
+  #s9 .box{background:#fff;border-radius:8px;border-left:5px solid var(--amber);padding:8px 16px;margin-bottom:10px;font-size:17px;line-height:1.4}
+  #s9 .box b{display:block;font:23px Cambria,serif}
+  #s9 button{font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}
+  #s9 svg{width:100%;height:auto;stroke:none}
+  #s9 svg path{fill:none;stroke-width:3;stroke-dasharray:7}
+  #s9 svg .ax{stroke:var(--ink);stroke-width:2;stroke-dasharray:none}
+  #s9 svg .sum{stroke:var(--blue);stroke-width:5;stroke-dasharray:none}
+  #s9 input{width:100%}
+  #s9 .info{font-size:18px;line-height:1.4;min-height:52px;margin:6px 0;color:var(--blue-d)}
+</style>
+
+<p class="def" data-t="def"></p>
+<div class="wrap">
+  <div>
+    <div class="box"><span data-t="m"></span><b>λ(t) = f(t) / P(t) ≈ Δn / (N<sub>р</sub>·Δt)</b></div>
+    <div class="box"><b>P(t) = exp(−∫₀ᵗ λ(t)dt)</b></div>
+    <div class="box"><span data-t="task"></span><br><button data-t="show"></button><div id="s9-ans" hidden data-t="ans"></div></div>
+  </div>
+  <div>
+    <svg viewBox="0 0 600 210">
+      <path class="ax" d="M40 10V180H590"/>
+      <path id="s9-c0" stroke="#2a8466"/><path id="s9-c1" stroke="#777"/><path id="s9-c2" stroke="#c0492b"/>
+      <path class="sum" id="s9-sum"/>
+      <circle id="s9-dot" r="9" fill="#d98a0b"/>
+      <text x="10" y="22">λ</text><text x="578" y="200">t</text>
+      <text x="50" y="202" fill="#2a8466" data-t="l0"></text>
+      <text x="230" y="202" fill="#555" data-t="l1"></text>
+      <text x="430" y="202" fill="#c0492b" data-t="l2"></text>
+    </svg>
+    <input type="range" min="0" max="100" value="10">
+    <p class="info" id="s9-info"></p>
+    <button id="s9-parts" data-t="parts"></button>
+  </div>
+</div>
+
+<script>
+I18N.add('s9', {
+  ru: {
+    def:'<b>Интенсивность отказов λ(t)</b>: условная плотность вероятности отказа невосстанавливаемого объекта в данный момент при условии, что до него отказ не возник.',
+    m:'<b style="font:600 17px var(--font)">Физический смысл:</b> какая доля еще работающих изделий отказывает в единицу времени.',
+    task:'<b style="font:600 17px var(--font)">Задача.</b> Из 1000 изделий 800 еще работают. За следующие 100 ч отказали 16. Найдите λ.',
+    show:'Показать решение',
+    ans:'λ = 16 / (800·100) = 2·10⁻⁴ ч⁻¹.<br>Для сравнения: f = 16 / (1000·100) = 1,6·10⁻⁴ ч⁻¹.',
+    l0:'приработочные', l1:'внезапные', l2:'износовые', parts:'Составляющие кривой',
+    z0:'<b>Приработка:</b> проявляются конструктивные и производственные дефекты, λ(t) снижается.',
+    z1:'<b>Нормальная эксплуатация:</b> λ ≈ const, преобладают внезапные отказы.',
+    z2:'<b>Износ:</b> накапливаются усталость, износ и старение, λ(t) растет.'
+  },
+  uz: {
+    def:'<b>Nosozliklar jadalligi λ(t)</b>: tiklanmaydigan obyektning shu paytgacha nosozlik yuz bermagan sharti bilan ayni onda ishdan chiqishining shartli ehtimollik zichligi.',
+    m:'<b style="font:600 17px var(--font)">Fizik maʼnosi:</b> hali ishlayotgan buyumlarning qancha ulushi vaqt birligida ishdan chiqadi.',
+    task:'<b style="font:600 17px var(--font)">Masala.</b> 1000 ta buyumdan 800 tasi hali ishlayapti. Keyingi 100 soatda 16 tasi ishdan chiqdi. λ ni toping.',
+    show:'Yechimni koʻrsatish',
+    ans:'λ = 16 / (800·100) = 2·10⁻⁴ soat⁻¹.<br>Taqqoslash uchun: f = 16 / (1000·100) = 1,6·10⁻⁴ soat⁻¹.',
+    l0:'moslashish', l1:'toʻsatdan', l2:'yeyilish', parts:'Egri chiziq tashkil etuvchilari',
+    z0:'<b>Moslashish davri:</b> konstruktiv va ishlab chiqarish nuqsonlari namoyon boʻladi, λ(t) kamayadi.',
+    z1:'<b>Meʼyoriy ekspluatatsiya:</b> λ ≈ const, toʻsatdan nosozliklar ustun.',
+    z2:'<b>Yeyilish davri:</b> toliqish, yeyilish va eskirish toʻplanadi, λ(t) ortadi.'
+  }
+});
+
+(function () {
+  const el = id => document.getElementById(id), input = document.querySelector('#s9 input');
+  // Иллюстративная модель: сумма трёх составляющих в условных единицах
+  const parts = [t => 1.6 * Math.exp(-t / 8), () => 0.5, t => t > 70 ? 1.7 * ((t - 70) / 30) ** 2 : 0];
+  const sum = t => parts.reduce((s, f) => s + f(t), 0);
+  const x = t => 40 + t * 5.4, y = v => 180 - v * 68;
+  const curve = f => 'M' + Array.from({ length: 101 }, (_, t) => x(t) + ' ' + y(f(t))).join('L');
+  parts.forEach((f, i) => { el('s9-c' + i).setAttribute('d', curve(f)); el('s9-c' + i).style.display = 'none'; });
+  el('s9-sum').setAttribute('d', curve(sum));
+  const render = () => {
+    const t = +input.value;
+    el('s9-dot').setAttribute('cx', x(t));
+    el('s9-dot').setAttribute('cy', y(sum(t)));
+    el('s9-info').innerHTML = I18N.t('s9', t < 30 ? 'z0' : t <= 72 ? 'z1' : 'z2');
+  };
+  input.addEventListener('input', render);
+  input.addEventListener('change', () => input.blur());
+  el('s9-parts').addEventListener('click', e => {
+    [0, 1, 2].forEach(i => { const p = el('s9-c' + i); p.style.display = p.style.display ? '' : 'none'; });
+    e.target.blur();
+  });
+  document.querySelector('#s9 .box button').addEventListener('click', e => { el('s9-ans').hidden = !el('s9-ans').hidden; e.target.blur(); });
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>
